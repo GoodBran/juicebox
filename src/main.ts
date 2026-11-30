@@ -4,10 +4,8 @@ import { router, type Route } from './core/router';
 import { initThemeSync, subscribeTheme, toggleColorScheme } from './core/theme';
 import { soundEngine } from './core/sound';
 import { progressStore } from './core/progress';
-import { TRACKS } from './core/types';
 import { ALL_TRICKS, getAdjacentTricks, getTrickById } from './tricks/registry';
 import { mountHomeView } from './ui/homeView';
-import { mountTrackView } from './ui/trackView';
 import { mountTrickWorkbench } from './ui/workbench';
 import { mountArcadeView } from './arcade/arcadeView';
 import { mountToolkitView } from './ui/toolkitView';
@@ -41,14 +39,15 @@ let unmountCurrentView: (() => void) | null = null;
 function renderChrome(route: Route): void {
   const muted = soundEngine.isMuted();
   const studied = progressStore.getStudiedCount();
+  const isTricksActive = route.view === 'home' || route.view === 'trick';
 
   render(
     html`
       <div class="nb-shell py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
           <a
             href="/"
-            class="jb-logo-trigger inline-flex items-center gap-2 font-bold text-xl tracking-tight"
+            class="jb-logo-trigger inline-flex items-center gap-2 font-bold text-xl tracking-tight shrink-0"
             @click=${(e: Event) => {
               e.preventDefault();
               soundEngine.playBoop();
@@ -59,23 +58,20 @@ function renderChrome(route: Route): void {
             <span class="ww-display font-bold text-[1.2rem] tracking-tight">Juicebox</span>
           </a>
 
-          <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
-            ${TRACKS.map(
-              (tr) => html`
-                <a
-                  href=${`/track/${tr.id}`}
-                  class="nb-nav-link"
-                  aria-current=${route.view === 'track' && route.track === tr.id ? 'page' : 'false'}
-                  @click=${(e: Event) => {
-                    e.preventDefault();
-                    soundEngine.playClick(true);
-                    router.navigate({ view: 'track', track: tr.id });
-                  }}
-                >
-                  ${tr.shortTitle}
-                </a>
-              `,
-            )}
+          <!-- Single semantic primary navigation landmark across all viewport sizes -->
+          <nav class="flex items-center gap-1" aria-label="Primary">
+            <a
+              href="/"
+              class="nb-nav-link"
+              aria-current=${isTricksActive ? 'page' : 'false'}
+              @click=${(e: Event) => {
+                e.preventDefault();
+                soundEngine.playClick(true);
+                router.navigate({ view: 'home' });
+              }}
+            >
+              Tricks
+            </a>
             <a
               href="/arcade/curve"
               class="nb-nav-link"
@@ -146,51 +142,6 @@ function renderChrome(route: Route): void {
           </button>
         </div>
       </div>
-
-      <!-- Compact mobile nav strip -->
-      <nav
-        class="flex md:hidden items-center gap-1.5 overflow-x-auto px-3 pb-2.5 border-t pt-2"
-        style="border-color: var(--nb-border);"
-        aria-label="Mobile navigation"
-      >
-        ${TRACKS.map(
-          (tr) => html`
-            <a
-              href=${`/track/${tr.id}`}
-              class="nb-nav-link text-xs shrink-0"
-              aria-current=${route.view === 'track' && route.track === tr.id ? 'page' : 'false'}
-              @click=${(e: Event) => {
-                e.preventDefault();
-                router.navigate({ view: 'track', track: tr.id });
-              }}
-            >
-              ${tr.shortTitle}
-            </a>
-          `,
-        )}
-        <a
-          href="/arcade/curve"
-          class="nb-nav-link text-xs shrink-0"
-          aria-current=${route.view === 'arcade' ? 'page' : 'false'}
-          @click=${(e: Event) => {
-            e.preventDefault();
-            router.navigate({ view: 'arcade', tool: 'curve' });
-          }}
-        >
-          Arcade
-        </a>
-        <a
-          href="/toolkit"
-          class="nb-nav-link text-xs shrink-0"
-          aria-current=${route.view === 'toolkit' ? 'page' : 'false'}
-          @click=${(e: Event) => {
-            e.preventDefault();
-            router.navigate({ view: 'toolkit' });
-          }}
-        >
-          Toolkit
-        </a>
-      </nav>
     `,
     mastheadHost,
   );
@@ -237,10 +188,6 @@ function renderRoute(route: Route): void {
   if (route.view === 'home') {
     document.title = 'Juicebox // 34 Interactive Animation Tricks';
     unmountCurrentView = mountHomeView(viewHost);
-  } else if (route.view === 'track') {
-    const tr = TRACKS.find((t) => t.id === route.track)!;
-    document.title = `${tr.shortTitle} // Juicebox`;
-    unmountCurrentView = mountTrackView(viewHost, route.track);
   } else if (route.view === 'trick') {
     const trick = getTrickById(route.id);
     if (!trick) {

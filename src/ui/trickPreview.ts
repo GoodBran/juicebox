@@ -62,8 +62,8 @@ export function renderTrickPreview(id: string): TemplateResult {
             <line x1="24" y1="80" x2="68" y2="-10" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 2"/>
             <line x1="156" y1="16" x2="108" y2="16" stroke="#FB7185" stroke-width="1.5" stroke-dasharray="3 2"/>
             <path d="M 24 80 C 68 -10, 108 16, 156 16" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="68" cy="-10" r="4.5" fill="#38BDF8" stroke="#1E1A30" stroke-width="1.5"/>
-            <circle cx="108" cy="16" r="4.5" fill="#FB7185" stroke="#1E1A30" stroke-width="1.5"/>
+            <circle cx="68" cy="-10" r="4.5" fill="#38BDF8" stroke="#09090B" stroke-width="1.5"/>
+            <circle cx="108" cy="16" r="4.5" fill="#FB7185" stroke="#09090B" stroke-width="1.5"/>
             <rect x="24" y="84" width="14" height="8" rx="4" fill="#FB7185" class="pv-overshoot-slide"/>
           </svg>
         </div>

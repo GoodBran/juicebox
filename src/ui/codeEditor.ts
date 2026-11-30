@@ -39,8 +39,8 @@ const darkHighlight = HighlightStyle.define([
   { tag: [t.tagName, t.typeName, t.className], color: '#7DD3FC', fontWeight: '600' },
   { tag: [t.attributeName, t.propertyName], color: '#C4B5FD' },
   { tag: [t.function(t.variableName), t.function(t.propertyName)], color: '#FDBA74', fontWeight: '600' },
-  { tag: [t.comment], color: '#8E84A8', fontStyle: 'italic' },
-  { tag: [t.punctuation, t.bracket], color: '#D7D0E8' },
+  { tag: [t.comment], color: '#71717A', fontStyle: 'italic' },
+  { tag: [t.punctuation, t.bracket], color: '#D4D4D8' },
 ]);
 
 function makeThemeExtension(dark: boolean) {
@@ -48,8 +48,8 @@ function makeThemeExtension(dark: boolean) {
     EditorView.theme(
       {
         '&': {
-          backgroundColor: dark ? '#181426' : '#FFFDF9',
-          color: dark ? '#FAF6EE' : '#241E2E',
+          backgroundColor: dark ? '#0C0C0F' : '#FFFDF9',
+          color: dark ? '#FAFAFA' : '#241E2E',
         },
         '.cm-content': {
           caretColor: dark ? '#FB7185' : '#E11D48',
@@ -60,9 +60,9 @@ function makeThemeExtension(dark: boolean) {
           borderLeftWidth: '2px',
         },
         '.cm-gutters': {
-          backgroundColor: dark ? '#201B32' : '#F4EFE4',
-          color: dark ? '#8E84A8' : '#7A7088',
-          borderRight: dark ? '1px solid rgba(216, 196, 255, 0.14)' : '1px solid rgba(96, 72, 48, 0.14)',
+          backgroundColor: dark ? '#131316' : '#F4EFE4',
+          color: dark ? '#71717A' : '#7A7088',
+          borderRight: dark ? '1px solid rgba(255, 255, 255, 0.10)' : '1px solid rgba(96, 72, 48, 0.14)',
         },
         '.cm-activeLineGutter': {
           backgroundColor: dark ? 'rgba(251, 113, 133, 0.16)' : '#FFE4E6',

@@ -7,7 +7,6 @@ export const particleBasicTricks: TrickDefinition[] = [
   {
     id: 'particle-lifecycle',
     number: 1,
-    track: 'particles',
     title: 'Particle Cleanup',
     subtitle: 'Spawn procedural DOM nodes and clean them up reliably without leaking memory.',
     badge: 'CORE',
@@ -19,29 +18,6 @@ export const particleBasicTricks: TrickDefinition[] = [
       'Always remove spawned particles after their animation finishes (`particle.remove()`).',
       'Check `el.getAnimations().length === 0` so reduced-motion users do not leak nodes when `animationend` never fires.',
       'Flip between "Leaky (No Cleanup)" and "Cleaned Up" to watch the live DOM node counter.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'X (Twitter)',
-        where: 'Heart like burst cleanup',
-        detail:
-          'Every like spawns a ring and radial confetti around the heart icon, then tears down those temporary elements on animation end so long timeline scrolling never leaks DOM nodes.',
-        url: 'https://x.com',
-      },
-      {
-        product: 'Duolingo',
-        where: 'Lesson XP & combo spark bursts',
-        detail:
-          'Correct answers fire celebratory spark bursts around the progress bar and remove each particle node immediately on `animationend` to keep mobile webviews smooth.',
-        url: 'https://www.duolingo.com',
-      },
-      {
-        product: 'Khan Academy',
-        where: 'Exercise mastery confetti',
-        detail:
-          'Completing a practice streak spawns dozens of DOM confetti pieces and cleans them up reliably (with reduced-motion fallbacks) so students move to the next problem with zero DOM bloat.',
-        url: 'https://www.khanacademy.org',
-      },
     ],
     tags: ['dom', 'cleanup', 'animationend', 'memory', 'particles'],
     hasNaiveMode: true,
@@ -104,7 +80,7 @@ btn.addEventListener('click', () => {
       ctx.container.innerHTML = `
         <div class="relative flex flex-col items-center gap-5 w-full">
           <div class="relative flex items-center justify-center w-72 h-44 rounded-2xl border border-dashed border-white/20"
-               style="background: rgba(30, 26, 48, 0.65); box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.28);" data-arena>
+               style="background: rgba(20, 20, 24, 0.65); box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.28);" data-arena>
             <button type="button" class="nb-btn nb-btn-yellow nb-btn-pill text-base px-6 py-3 relative z-10" data-trigger>
               ★ Click to Spawn
             </button>
@@ -196,7 +172,6 @@ btn.addEventListener('click', () => {
   {
     id: 'containment-strategies',
     number: 2,
-    track: 'particles',
     title: 'Containment Strategies',
     subtitle: 'Prevent particles positioned at 0%–100% from overflowing right and bottom edges.',
     badge: 'QUICK WIN',
@@ -208,29 +183,6 @@ btn.addEventListener('click', () => {
       'Naive `0%–100%` causes lopsided overflow on right & bottom borders.',
       '`translate(-50%, -50%)` centers the anchor so particles straddle all 4 edges equally.',
       '`calc(var(--t) * (100% - var(--size)))` guarantees every pixel stays inside the container.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Slack',
-        where: 'Emoji reaction bursts inside message rows',
-        detail:
-          'Message rows clip overflow to protect layout alignment, so micro-sparkles and badges use centered `translate(-50%, -50%)` or `calc(100% - size)` containment to stay crisply framed.',
-        url: 'https://slack.com',
-      },
-      {
-        product: 'Discord',
-        where: 'Profile banner & Nitro card sparkles',
-        detail:
-          'Ambient sparkles floating inside rounded user cards map random offsets into `calc(100% - var(--size))` so stars never poke unevenly past the right or bottom edge.',
-        url: 'https://discord.com',
-      },
-      {
-        product: 'Stripe Checkout',
-        where: 'Bounded card badges & tooltip accents',
-        detail:
-          'Floating indicators and celebratory dots inside checkout surfaces stay symmetrically positioned on all four edges instead of colliding with right/bottom clipping boundaries.',
-        url: 'https://stripe.com/payments/checkout',
-      },
     ],
     tags: ['containment', 'positioning', 'calc', 'transform', 'quick-win'],
     hasNaiveMode: true,
@@ -376,7 +328,6 @@ scatter();`,
   {
     id: 'partial-keyframes',
     number: 3,
-    track: 'particles',
     title: 'Partial Keyframes',
     subtitle: 'Omit `from` or `to` so CSS interpolates smoothly from each element’s current value.',
     badge: 'QUICK WIN',
@@ -388,29 +339,6 @@ scatter();`,
       'A `fadeToTransparent` utility keyframe (`to { opacity: 0 }`) works on elements starting at opacity 1.0, 0.6, or 0.25.',
       'No sudden brightness pop before fading out.',
       'Works in reverse too: omit `to` to animate into whatever destination CSS value an element already has.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Notion',
-        where: 'Subtle toast & inline callout dismissals',
-        detail:
-          'Toasts and contextual menus at varying resting opacities fade out smoothly with a single `to { opacity: 0 }` keyframe instead of flashing bright first.',
-        url: 'https://www.notion.so',
-      },
-      {
-        product: 'Linear',
-        where: 'Command palette & status hint fade-outs',
-        detail:
-          'Secondary UI hints resting at muted opacity (`0.6`–`0.8`) share one reusable fade-out utility keyframe that inherits each element’s computed opacity automatically.',
-        url: 'https://linear.app',
-      },
-      {
-        product: 'Apple iOS / Web',
-        where: 'Dynamic banner & overlay opacity transitions',
-        detail:
-          'Translucent media captions and transient notification banners animate straight from their current opacity to zero without abrupt brightness jumps.',
-        url: 'https://www.apple.com',
-      },
     ],
     tags: ['keyframes', 'css', 'opacity', 'utility', 'quick-win'],
     hasNaiveMode: true,
@@ -517,7 +445,6 @@ document.getElementById('run').addEventListener('click', () => {
   {
     id: 'transform-vs-layout',
     number: 4,
-    track: 'particles',
     title: 'Transform vs. Layout',
     subtitle: 'Why animating `transform` is silky smooth while `top`/`left` stutters at whole pixels.',
     badge: 'CORE',
@@ -529,29 +456,6 @@ document.getElementById('run').addEventListener('click', () => {
       'Always animate `transform` and `opacity` for particle flight paths.',
       'Layout properties (`left`/`top`) snap to whole CSS pixels and force layout recalculation.',
       'Slow-motion mode exposes subpixel stair-stepping instantly.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Linear',
-        where: 'Issue board drags & sidebar transitions',
-        detail:
-          'Kanban cards and sliding panels animate strictly with `transform: translate3d()` so high-refresh displays glide smoothly with zero main-thread layout thrash.',
-        url: 'https://linear.app',
-      },
-      {
-        product: 'Vercel',
-        where: 'Dashboard card hover lifts & tab indicators',
-        detail:
-          'Active navigation underlines and elevated preview cards rely on GPU-composited transforms for subpixel-smooth movement across Retina screens.',
-        url: 'https://vercel.com',
-      },
-      {
-        product: 'Stripe',
-        where: 'Interactive hero cards & pricing sliders',
-        detail:
-          'Continuous hover and scroll choreography stays on `transform` and `opacity` to eliminate visible pixel stair-stepping during gentle easing tails.',
-        url: 'https://stripe.com',
-      },
     ],
     tags: ['transform', 'performance', 'subpixel', 'gpu', 'compositor'],
     hasAutoMotion: true,
@@ -643,7 +547,6 @@ document.getElementById('run').addEventListener('click', () => {
   {
     id: 'timing-bezier-curves',
     number: 5,
-    track: 'particles',
     title: 'Timing & Bézier Curves',
     subtitle: 'Shape acceleration, deceleration, and playful overshoot with cubic-bezier(x1, y1, x2, y2).',
     badge: 'CORE',
@@ -655,29 +558,6 @@ document.getElementById('run').addEventListener('click', () => {
       'Steep slope = fast speed; flat slope = slow speed.',
       'Push y1 or y2 above 1 (or below 0) for overshoot & anticipation.',
       'Try the full "Match That Curve!" mini-game in the Arcade to train your eye.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Material Design 3',
-        where: 'Emphasized Decelerate & Standard easing tokens',
-        detail:
-          'M3’s signature `cubic-bezier(0.05, 0.7, 0.1, 1)` accelerates immediately and glides softly to rest so sheets, dialogs, and transitions feel brisk yet calm.',
-        url: 'https://m3.material.io/styles/motion/easing-and-duration/tokens-specs',
-      },
-      {
-        product: 'Stripe Checkout',
-        where: 'Payment form step & Express Checkout reveals',
-        detail:
-          'Custom ease-out Bézier curves give field expansions and validation states crisp responsiveness without feeling robotic or overly bouncy.',
-        url: 'https://stripe.com/payments/checkout',
-      },
-      {
-        product: 'Apple macOS & iOS',
-        where: 'Popover, notification & focus transitions',
-        detail:
-          'System sheets and interactive controls pair rapid initial velocity with an extended deceleration tail to create Apple’s hallmark tactile weight.',
-        url: 'https://developer.apple.com/design/human-interface-guidelines/motion',
-      },
     ],
     tags: ['easing', 'cubic-bezier', 'timing-function', 'curves'],
     controls: [
@@ -721,7 +601,7 @@ document.getElementById('go').addEventListener('click', () => {
       ctx.container.innerHTML = `
         <div class="w-full max-w-lg flex flex-col gap-4 items-center">
           <div class="flex flex-col sm:flex-row items-center gap-6 w-full justify-center">
-            <svg viewBox="-20 -65 240 280" class="w-48 h-52 rounded-2xl border border-white/15 bg-[#1E1A30]/85 shadow-lg shrink-0" data-graph>
+            <svg viewBox="-20 -65 240 280" class="w-48 h-52 rounded-2xl border border-white/15 bg-[#141418]/85 shadow-lg shrink-0" data-graph>
               <rect x="0" y="0" width="200" height="200" rx="8" fill="none" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 4"/>
               <line x1="0" y1="200" x2="200" y2="0" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
               <line data-h1-line stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 3"/>
@@ -729,8 +609,8 @@ document.getElementById('go').addEventListener('click', () => {
               <path data-curve fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" style="filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));"/>
               <circle cx="0" cy="200" r="3.5" fill="#FAF7F0" opacity="0.7"/>
               <circle cx="200" cy="0" r="3.5" fill="#FAF7F0" opacity="0.7"/>
-              <circle data-h1-dot r="6.5" fill="#38BDF8" stroke="#1E1A30" stroke-width="2"/>
-              <circle data-h2-dot r="6.5" fill="#FB7185" stroke="#1E1A30" stroke-width="2"/>
+              <circle data-h1-dot r="6.5" fill="#38BDF8" stroke="#141418" stroke-width="2"/>
+              <circle data-h2-dot r="6.5" fill="#FB7185" stroke="#141418" stroke-width="2"/>
             </svg>
             <div class="flex-1 w-full flex flex-col gap-4">
               <div>
@@ -842,7 +722,6 @@ document.getElementById('go').addEventListener('click', () => {
   {
     id: 'dynamic-keyframes',
     number: 6,
-    track: 'particles',
     title: 'Dynamic CSS-Var Keyframes',
     subtitle: 'Parameterize a single `@keyframes` rule with CSS custom properties driven from JS.',
     badge: 'QUICK WIN',
@@ -854,29 +733,6 @@ document.getElementById('go').addEventListener('click', () => {
       'Declare one reusable `@keyframes` rule using `var(--x)` / `var(--y)` / `var(--osc)`.',
       'Assign custom properties per element with `el.style.setProperty("--osc", value)`.',
       'Updating the CSS variable updates the running animation seamlessly without restarting it.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Josh W. Comeau',
-        where: 'Dynamic particle & sparkle burst keyframes',
-        detail:
-          'One shared `@keyframes` rule reads per-element `--x` and `--y` custom properties so dozens of unique particle trajectories run purely in CSS with zero stylesheet generation.',
-        url: 'https://www.joshwcomeau.com',
-      },
-      {
-        product: 'Spotify',
-        where: 'Now-playing animated equalizer bars',
-        detail:
-          'Animated audio level bars share a single scale keyframe while per-bar CSS variables vary amplitude and cadence effortlessly.',
-        url: 'https://open.spotify.com',
-      },
-      {
-        product: 'Apple Music',
-        where: 'Live playback wave & ambient glow modulation',
-        detail:
-          'CSS custom properties tied to playback controls update animation amplitude and energy on the fly without resetting the running loop.',
-        url: 'https://music.apple.com',
-      },
     ],
     tags: ['css-variables', 'keyframes', 'dynamic', 'sliders', 'quick-win'],
     hasAutoMotion: true,

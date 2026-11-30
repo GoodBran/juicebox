@@ -1,4 +1,4 @@
-import type { TrackId, TrickDefinition } from '../core/types';
+import type { TrickDefinition } from '../core/types';
 import { track1Tricks } from './particles';
 import { track2Tricks } from './svg';
 import { track3Tricks } from './design';
@@ -11,10 +11,6 @@ export const ALL_TRICKS: TrickDefinition[] = [
 
 export function getTrickById(id: string): TrickDefinition | undefined {
   return ALL_TRICKS.find((t) => t.id === id);
-}
-
-export function getTricksByTrack(track: TrackId): TrickDefinition[] {
-  return ALL_TRICKS.filter((t) => t.track === track);
 }
 
 export function getAdjacentTricks(id: string): {

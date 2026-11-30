@@ -10,8 +10,8 @@ export function buildSandboxSrcdoc(
 ): string {
   const safeCss = code.css.replace(/<\/style/gi, '<\\/style');
   const safeJs = code.js.replace(/<\/script/gi, '<\\/script');
-  const bg = opts.dark ? '#181426' : '#FAF7F0';
-  const fg = opts.dark ? '#FAF6EE' : '#241E2E';
+  const bg = opts.dark ? '#0c0c0f' : '#FAF7F0';
+  const fg = opts.dark ? '#FAFAFA' : '#241E2E';
   const btnBg = opts.dark ? '#FB7185' : '#E11D48';
   const btnFg = opts.dark ? '#1C0C14' : '#FFFFFF';
 

@@ -7,7 +7,6 @@ export const designChoreographyAndSoundTricks: TrickDefinition[] = [
   {
     id: 'action-driven-animations',
     number: 30,
-    track: 'design',
     title: 'Action-Driven Animations',
     subtitle: 'Give the same closing state different exit choreography depending on *which action* triggered it.',
     badge: 'CRAFT',
@@ -19,29 +18,6 @@ export const designChoreographyAndSoundTricks: TrickDefinition[] = [
       'State-based animations only ask "where am I?"; action-driven animations ask "how did I get here?"',
       'Confirm floats upward with green confirmation; Cancel drops downward quietly.',
       'Re-open mid-exit to verify clean interrupt recovery!',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Apple Mail (iOS)',
-        where: 'Send vs. Delete Draft Exit',
-        detail:
-          'Sending a message lifts it cleanly upward toward the outbox, whereas trashing it shrinks and drops downward—two distinct exits for the same closed state.',
-        url: 'https://www.apple.com/ios/',
-      },
-      {
-        product: 'Things 3',
-        where: 'Task Confirm vs. Quick-Entry Cancel',
-        detail:
-          'Submitting a new to-do animates forward with crisp confirmation momentum, while canceling settles softly back down to where the sheet opened.',
-        url: 'https://culturedcode.com/things/',
-      },
-      {
-        product: 'Linear & Stripe',
-        where: 'Confirmation & Command Modals',
-        detail:
-          'Differentiate primary submission exits (upward lift with success feedback) from Escape or backdrop dismissals (quiet downward fade-out).',
-        url: 'https://linear.app',
-      },
     ],
     tags: ['action-driven', 'dialog', 'confirm', 'cancel', 'ux', 'craft'],
     controls: [
@@ -150,7 +126,6 @@ document.getElementById('confirm').addEventListener('click', () => {
   {
     id: 'nested-transforms',
     number: 31,
-    track: 'design',
     title: 'Nested Transforms',
     subtitle: 'Layer independent `transform-origin`s and delayed spring physics on parent & child elements.',
     badge: 'CRAFT',
@@ -162,28 +137,6 @@ document.getElementById('confirm').addEventListener('click', () => {
       'Parent `<g class="bomb">` pivots at bottom-center with snappy easing.',
       'Child `<g class="fuse">` pivots where the cord exits the cap with extra overshoot & delay.',
       'Crank up the Magnitude slider and switch to 0.2× Slow-Mo to see the secondary whip!',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Juicebox',
-        where: 'Carton & Straw Hover Logo',
-        detail:
-          'Nests the drinking straw and sparkle inside the tilting carton with independent transform-origins and a 45ms delay so the straw whips with organic follow-through.',
-      },
-      {
-        product: 'Duolingo',
-        where: 'Character & Achievement Badge Motion',
-        detail:
-          'Layers head, wing, and accessory transforms inside parent body groups so celebratory jumps propagate with overlapping secondary action.',
-        url: 'https://www.duolingo.com',
-      },
-      {
-        product: 'Apple iOS & macOS',
-        where: 'Interactive Weather & App Badges',
-        detail:
-          'Composes parent container tilt with delayed inner child elements (clouds, sun rays, compass needles) for tactile layered depth.',
-        url: 'https://www.apple.com',
-      },
     ],
     tags: ['nested-transforms', 'follow-through', 'transform-origin', 'svg', 'craft'],
     hasNaiveMode: true,
@@ -198,7 +151,7 @@ document.getElementById('confirm').addEventListener('click', () => {
       html: `<button class="bomb-btn" id="bomb">
   <svg viewBox="0 0 100 100" width="90" height="90">
     <g class="bomb-body">
-      <circle cx="48" cy="62" r="28" fill="#282242" stroke="#FAF7F0" stroke-width="3"/>
+      <circle cx="48" cy="62" r="28" fill="#1E1E24" stroke="#FAF7F0" stroke-width="3"/>
       <rect x="40" y="29" width="16" height="10" rx="3" fill="#6366F1" stroke="#FAF7F0" stroke-width="2.5"/>
       <g class="fuse">
         <path d="M 48 29 Q 54 12 72 15" fill="none" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
@@ -207,7 +160,7 @@ document.getElementById('confirm').addEventListener('click', () => {
     </g>
   </svg>
 </button>`,
-      css: `.bomb-btn { background: #1E1A30; padding: 14px; border-radius: 20px; }
+      css: `.bomb-btn { background: #141418; padding: 14px; border-radius: 20px; }
 .bomb-body {
   transform-box: fill-box; transform-origin: 50% 90%;
   transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -224,12 +177,12 @@ document.getElementById('confirm').addEventListener('click', () => {
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-5">
           <button type="button" class="w-44 h-44 rounded-3xl border border-white/15 flex items-center justify-center cursor-pointer overflow-visible"
-                  style="background: linear-gradient(145deg, #282242 0%, #1E1A30 100%); box-shadow: 0 16px 36px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12);" data-bomb-btn aria-label="Shake bomb icon">
+                  style="background: linear-gradient(145deg, #1E1E24 0%, #141418 100%); box-shadow: 0 16px 36px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12);" data-bomb-btn aria-label="Shake bomb icon">
             <svg viewBox="0 0 120 120" class="w-32 h-32 overflow-visible">
               <defs>
                 <radialGradient id="ww-bomb-grad" cx="38%" cy="32%" r="68%">
                   <stop offset="0%" stop-color="#4A4173"/>
-                  <stop offset="55%" stop-color="#282242"/>
+                  <stop offset="55%" stop-color="#1E1E24"/>
                   <stop offset="100%" stop-color="#141026"/>
                 </radialGradient>
                 <radialGradient id="ww-spark-glow" cx="50%" cy="50%" r="50%">
@@ -325,7 +278,6 @@ document.getElementById('confirm').addEventListener('click', () => {
   {
     id: 'staggered-animations',
     number: 32,
-    track: 'design',
     title: 'Staggered Animations',
     subtitle: 'Choreograph dropdowns and lists using CSS `--index` + `calc(var(--index) * var(--stagger))`.',
     badge: 'QUICK WIN',
@@ -337,29 +289,6 @@ document.getElementById('confirm').addEventListener('click', () => {
       'Keep staggers tight (30–65ms per item) and cap max delay so long lists never feel sluggish.',
       'Always use `animation-fill-mode: backwards` (or `both`) so items don’t flash visible before their delay.',
       'Try **0.2× Slow-Mo** above to inspect the container → list → badge choreography!',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Apple.com',
-        where: 'Global Search Dropdown Results',
-        detail:
-          'Reveals quick-link suggestions in a tight ~25ms cascade right after the search panel opens, guiding the eye downward without feeling sluggish.',
-        url: 'https://www.apple.com',
-      },
-      {
-        product: 'Linear',
-        where: 'Feature Grids & Roadmap Lists',
-        detail:
-          'Staggers entering cards with tight 25–40ms steps capped to a small max delay so long lists feel orchestrated instead of delayed.',
-        url: 'https://linear.app',
-      },
-      {
-        product: 'Clerk',
-        where: 'Menu Popovers & Component Showcases',
-        detail:
-          'Choreographs container scale, row arrival, and footer accents using backwards fill-mode so delayed elements stay invisible until their cue.',
-        url: 'https://clerk.com',
-      },
     ],
     tags: ['stagger', 'choreography', 'dropdown', 'css-variables', 'quick-win'],
     hasNaiveMode: true,
@@ -490,7 +419,6 @@ menu.classList.add('open');`,
   {
     id: 'personalized-animations',
     number: 33,
-    track: 'design',
     title: 'Adaptive Animations',
     subtitle: 'Reward first-time visitors with rich delight, then automatically speed up for power users.',
     badge: 'CRAFT',
@@ -502,29 +430,6 @@ menu.classList.add('open');`,
       'Track interaction frequency locally in `localStorage` (zero backend needed!).',
       'Use `clampedNormalize(count, 1, 8, 750, 140)` to compress duration smoothly.',
       'Click "Open Command Palette" 8 times below and feel it adapt to your mastery!',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Path of Exile 2',
-        where: 'Repeated Crafting & Orb Animations',
-        detail:
-          'Speeds up crafting visual feedback on consecutive rapid clicks so first-time reveals feel weighty while experienced players can craft quickly without waiting.',
-        url: 'https://pathofexile2.com',
-      },
-      {
-        product: 'Tinkersynth',
-        where: 'Rapid Generative Parameter Controls',
-        detail:
-          'Balances expressive first-interaction transitions with brisk repeat velocity as users rapidly iterate through creative variations.',
-        url: 'https://tinkersynth.com',
-      },
-      {
-        product: 'Raycast & Command Palettes',
-        where: 'Power-User Shortcut Invocations',
-        detail:
-          'Compresses entrance flourishes for frequent keyboard invocations so high-frequency daily commands feel instantaneous.',
-        url: 'https://www.raycast.com',
-      },
     ],
     tags: ['personalized', 'adaptive', 'localStorage', 'normalize', 'ux'],
     controls: [
@@ -631,7 +536,6 @@ document.getElementById('go').addEventListener('click', () => {
   {
     id: 'sound-design-tips',
     number: 34,
-    track: 'design',
     title: 'Web Sound Design',
     subtitle: 'Make audio feel physical—not robotic—using multi-sample variation, on/off pairs, and pitch ramps.',
     badge: 'CRAFT',
@@ -644,29 +548,6 @@ document.getElementById('go').addEventListener('click', () => {
       'Tip #2: On/Off pairs — slightly brighter pitch for ON/down, warmer lower pitch for OFF/up.',
       'Tip #3: Pitch ramps — raise playback pitch as a user drags a slider or builds a combo streak!',
       'Tip #4: Always provide a clean mute toggle (see the masthead speaker icon).',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Duolingo',
-        where: 'Lesson Chimes & Streak Fanfare',
-        detail:
-          'Pairs consecutive correct answers with ascending harmonic chimes and soft tactile pops, turning repetitive exercises into musical momentum.',
-        url: 'https://www.duolingo.com',
-      },
-      {
-        product: 'Josh W. Comeau',
-        where: 'Interactive Blog Switches & Boop Audio',
-        detail:
-          'Uses pitch-varied pops, distinct rising/falling switch pairs, and a prominent global mute control built around his use-sound library.',
-        url: 'https://www.joshwcomeau.com/react/announcing-use-sound-react-hook/',
-      },
-      {
-        product: 'Apple iOS',
-        where: 'Keyboard Ticks & Picker Wheel Audio',
-        detail:
-          'Varies subtle click timbre between regular keys, delete, and return while synchronizing crisp micro-ticks to scroll wheel detents and haptics.',
-        url: 'https://www.apple.com/ios/',
-      },
     ],
     tags: ['sound', 'web-audio', 'howler', 'pitch', 'tactile', 'craft'],
     hasNaiveMode: true,
@@ -728,19 +609,19 @@ document.getElementById('dial').addEventListener('input', (e) => {
 
       ctx.container.innerHTML = `
         <div class="w-full max-w-lg grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col items-center gap-3"
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#141418]/90 shadow-lg flex flex-col items-center gap-3"
                style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);">
             <span class="font-mono text-[11px] font-semibold tracking-wide text-[#FBBF24]">TIP 1 · VARIATION</span>
             <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm nb-btn-pill w-full" data-tap>Tap Fast!</button>
             <span class="font-mono text-[11px] text-white/75" data-tap-info>Ready</span>
           </div>
-          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col items-center gap-3"
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#141418]/90 shadow-lg flex flex-col items-center gap-3"
                style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);">
             <span class="font-mono text-[11px] font-semibold tracking-wide text-[#38BDF8]">TIP 2 · ON / OFF</span>
             <button type="button" class="nb-btn nb-btn-sm nb-btn-pill w-full" data-switch>OFF ○</button>
             <span class="font-mono text-[11px] text-white/75">Rising vs Falling</span>
           </div>
-          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col items-center gap-3"
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#141418]/90 shadow-lg flex flex-col items-center gap-3"
                style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);">
             <span class="font-mono text-[11px] font-semibold tracking-wide text-[#FB7185]">TIP 3 · PITCH STREAK</span>
             <button type="button" class="nb-btn nb-btn-pink nb-btn-sm nb-btn-pill w-full" data-streak>Combo ×0</button>

@@ -6,7 +6,6 @@ export const svgGeometryTricks: TrickDefinition[] = [
   {
     id: 'svg-primitives-gotchas',
     number: 13,
-    track: 'svg',
     title: 'SVG Primitives & Gotchas',
     subtitle: 'Presentational CSS attributes, `overflow: visible`, DOM paint order (no `z-index`), and `createElementNS`.',
     badge: 'GOTCHA',
@@ -18,29 +17,6 @@ export const svgGeometryTricks: TrickDefinition[] = [
       'SVG ignores `z-index` — reorder DOM elements (or append last) to bring shapes to front.',
       'Add `overflow: visible` to `<svg>` so thick strokes and sparks aren’t chopped off at the box edge.',
       'Use `document.createElementNS("http://www.w3.org/2000/svg", "circle")` instead of `createElement("circle")`.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Lucide Icons',
-        where: 'Open-source 24×24 SVG icon system',
-        detail:
-          'Uses consistent `stroke-linecap="round"`, `stroke-linejoin="round"`, and `stroke="currentColor"` so icons inherit text color and scale cleanly across themes.',
-        url: 'https://lucide.dev',
-      },
-      {
-        product: 'Heroicons',
-        where: 'Tailwind CSS official icon library',
-        detail:
-          'Relies on presentational SVG attributes so utility classes like `text-amber-400` or `stroke-2` style inline icons directly from CSS without touching path markup.',
-        url: 'https://heroicons.com',
-      },
-      {
-        product: 'Figma Dev Mode',
-        where: 'Vector SVG export & DOM handoff',
-        detail:
-          'Exported illustrations frequently clip outer strokes or glows until engineers add `overflow="visible"` and rely on DOM order (matching Figma’s layer stack) instead of `z-index`.',
-        url: 'https://www.figma.com',
-      },
     ],
     tags: ['svg', 'primitives', 'stroke', 'z-index', 'createElementNS', 'gotcha'],
     hasNaiveMode: true,
@@ -101,10 +77,10 @@ document.getElementById('add').addEventListener('click', () => {
       const uid = `emo-${Math.random().toString(36).slice(2, 7)}`;
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-5">
-          <div class="p-7 rounded-2xl border border-white/15 bg-[#1E1A30]/75 shadow-[0_14px_30px_rgba(0,0,0,0.34)] relative flex items-center justify-center">
+          <div class="p-7 rounded-2xl border border-white/15 bg-[#141418]/75 shadow-[0_14px_30px_rgba(0,0,0,0.34)] relative flex items-center justify-center">
             <svg viewBox="0 0 140 140" class="w-44 h-44 rounded-xl" style="outline: 1.5px dashed rgba(250, 247, 240, 0.28); outline-offset: 2px;" data-svg></svg>
           </div>
-          <p class="font-mono text-xs text-[#FAF7F0]/80 m-0 text-center max-w-md px-3.5 py-2 rounded-xl border border-white/15 bg-[#1E1A30]/75" data-note></p>
+          <p class="font-mono text-xs text-[#FAF7F0]/80 m-0 text-center max-w-md px-3.5 py-2 rounded-xl border border-white/15 bg-[#141418]/75" data-note></p>
         </div>
       `;
       const svg = ctx.container.querySelector<SVGSVGElement>('[data-svg]')!;
@@ -175,7 +151,6 @@ document.getElementById('add').addEventListener('click', () => {
   {
     id: 'outlined-text-paint-order',
     number: 14,
-    track: 'svg',
     title: 'Outlined Text (paint-order)',
     subtitle: 'Stop thick SVG & CSS strokes from eating into thin letterforms using `paint-order: stroke fill`.',
     badge: 'QUICK WIN',
@@ -187,29 +162,6 @@ document.getElementById('add').addEventListener('click', () => {
       'Works on SVG `<text>` AND standard HTML text combined with `-webkit-text-stroke`!',
       'Pair with `stroke-linejoin: round` to prevent jagged miter spikes on sharp letters like W, M, and A.',
       'Double your desired visual outline thickness since the inner half hides under the fill.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Duolingo',
-        where: 'XP bursts & streak celebration badges',
-        detail:
-          'Pairs chunky display typography with `paint-order: stroke fill` and `stroke-linejoin: round` so bold sticker-style outlines never crush inner letterforms.',
-        url: 'https://www.duolingo.com',
-      },
-      {
-        product: 'YouTube & Twitch Overlays',
-        where: 'Creator alerts & live captions',
-        detail:
-          'Browser-source overlays combine `paint-order: stroke fill` with `-webkit-text-stroke` so bold subtitles and subscriber alerts stay legible over fast-moving video.',
-        url: 'https://www.twitch.tv',
-      },
-      {
-        product: 'Mapbox & Web Cartography',
-        where: 'Street & city name halos',
-        detail:
-          'Interactive maps paint crisp high-contrast halos strictly behind label fills so geographic text stays sharp over busy terrain and road layers.',
-        url: 'https://www.mapbox.com',
-      },
     ],
     tags: ['svg', 'text', 'paint-order', 'stroke', 'quick-win'],
     hasNaiveMode: true,
@@ -251,7 +203,7 @@ document.getElementById('add').addEventListener('click', () => {
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-5 w-full">
-          <div class="w-full max-w-md rounded-2xl border border-white/15 bg-[#1E1A30]/75 px-4 py-3 shadow-[0_12px_28px_rgba(0,0,0,0.32)] flex items-center justify-center">
+          <div class="w-full max-w-md rounded-2xl border border-white/15 bg-[#141418]/75 px-4 py-3 shadow-[0_12px_28px_rgba(0,0,0,0.32)] flex items-center justify-center">
             <svg viewBox="0 0 420 130" class="w-full h-36 overflow-visible">
               <text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle"
                     font-size="68" font-weight="800" fill="#FBBF24" stroke="#F43F5E"
@@ -288,7 +240,6 @@ document.getElementById('add').addEventListener('click', () => {
   {
     id: 'viewbox-aspect-ratio',
     number: 15,
-    track: 'svg',
     title: 'viewBox & Aspect Ratio',
     subtitle: 'Think of `viewBox` as a camera lens cropping and zooming into an infinite vector plane.',
     badge: 'CORE',
@@ -300,29 +251,6 @@ document.getElementById('add').addEventListener('click', () => {
       'Smaller `viewBox` width/height = zoomed IN; larger = zoomed OUT.',
       '`xMidYMid meet` fits everything inside (like CSS `object-fit: contain`).',
       '`xMidYMid slice` fills the entire box by cropping edges (like `object-fit: cover`).',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Datadog & Grafana',
-        where: 'Responsive time-series SVG charts',
-        detail:
-          'Recalculate `viewBox` dimensions on container resize and brush-zoom interactions so dense vector telemetry plots stay sharp without re-computing every shape.',
-        url: 'https://www.datadoghq.com',
-      },
-      {
-        product: 'Excalidraw & Miro',
-        where: 'Zoomable architectural vector diagrams',
-        detail:
-          'Panning and zooming across an infinite canvas maps directly to shifting `viewBox` `min-x`/`min-y` and scaling its width and height like a camera lens.',
-        url: 'https://excalidraw.com',
-      },
-      {
-        product: 'Mapbox & Editorial Graphics',
-        where: 'Responsive choropleth & hero map embeds',
-        detail:
-          'Uses `preserveAspectRatio="xMidYMid meet"` for contained data maps and `xMidYMid slice` for full-bleed decorative backdrops that crop cleanly across aspect ratios.',
-        url: 'https://www.mapbox.com',
-      },
     ],
     tags: ['svg', 'viewBox', 'preserveAspectRatio', 'scaling', 'responsive'],
     supportsSlowMo: false,
@@ -346,7 +274,7 @@ document.getElementById('add').addEventListener('click', () => {
     ],
     code: {
       html: `<svg id="flag" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet">
-  <rect x="0" y="0" width="300" height="200" rx="12" fill="#FAF7F0" stroke="#282242" stroke-width="5"/>
+  <rect x="0" y="0" width="300" height="200" rx="12" fill="#FAF7F0" stroke="#1E1E24" stroke-width="5"/>
   <circle cx="150" cy="96" r="52" fill="#FB7185" />
   <path d="M 24 176 L 92 114 L 146 156 L 214 90 L 276 176 Z" fill="#38BDF8" opacity="0.82"/>
 </svg>`,
@@ -355,7 +283,7 @@ document.getElementById('add').addEventListener('click', () => {
   height: 150px;
   border-radius: 14px;
   border: 2px dashed #FBBF24;
-  background: #1E1A30;
+  background: #141418;
 }`,
       js: `console.log('Change preserveAspectRatio to "xMidYMid slice" or "none" to compare!');`,
     },
@@ -426,7 +354,6 @@ document.getElementById('add').addEventListener('click', () => {
   {
     id: 'non-scaling-stroke',
     number: 16,
-    track: 'svg',
     title: 'Non-Scaling Stroke',
     subtitle: 'Squish and stretch responsive SVG dividers without distorting stroke thickness.',
     badge: 'QUICK WIN',
@@ -437,29 +364,6 @@ document.getElementById('add').addEventListener('click', () => {
     keyTakeaways: [
       'Essential for responsive wave dividers, swoop borders, and resizable chart lines.',
       'Drag the Width slider down to 20% and flip Naive vs. Non-Scaling Stroke to see the difference instantly.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Stripe',
-        where: 'Responsive curved & angled section dividers',
-        detail:
-          'Full-bleed decorative divider curves stretch edge-to-edge (`preserveAspectRatio="none"`) while keeping crisp 1.5px hairlines uniform with `vector-effect="non-scaling-stroke"`.',
-        url: 'https://stripe.com',
-      },
-      {
-        product: 'Figma',
-        where: 'Vector selection outlines & CAD-style overlays',
-        detail:
-          'Node bounds and bezier guides maintain a constant 1px CSS thickness even when zooming deeply into an artboard or stretching frames asynchronously.',
-        url: 'https://www.figma.com',
-      },
-      {
-        product: 'Vercel & Linear Dashboards',
-        where: 'Fluid sparkline metric cards',
-        detail:
-          'Resizable analytics sparklines stay cleanly stroked across narrow mobile tiles and wide desktop monitors without vertical peaks turning razor-thin.',
-        url: 'https://linear.app',
-      },
     ],
     tags: ['svg', 'vector-effect', 'non-scaling-stroke', 'responsive', 'quick-win'],
     hasNaiveMode: true,
@@ -483,14 +387,14 @@ document.getElementById('add').addEventListener('click', () => {
     />
   </svg>
 </div>`,
-      css: `.card { width: 140px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.18); padding: 14px; background: #282242; color: #FAF7F0; resize: horizontal; overflow: auto; }
+      css: `.card { width: 140px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.18); padding: 14px; background: #1E1E24; color: #FAF7F0; resize: horizontal; overflow: auto; }
 svg { width: 100%; height: 90px; display: block; }`,
       js: `console.log('Drag the card resize handle or remove vector-effect="non-scaling-stroke"!');`,
     },
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="w-full max-w-md flex flex-col items-center gap-4">
-          <div class="rounded-2xl border border-white/15 bg-[#282242]/90 p-5 shadow-[0_14px_30px_rgba(0,0,0,0.34)] transition-none" data-card>
+          <div class="rounded-2xl border border-white/15 bg-[#1E1E24]/90 p-5 shadow-[0_14px_30px_rgba(0,0,0,0.34)] transition-none" data-card>
             <div class="font-mono text-[11px] tracking-wider uppercase text-[#FAF7F0]/65 mb-2.5 truncate">Responsive Swoop Card</div>
             <svg viewBox="0 0 300 100" preserveAspectRatio="none" class="w-full h-32 block overflow-visible">
               <path d="M 8 85 C 65 5, 125 95, 185 20 S 255 85, 292 18"
@@ -500,7 +404,7 @@ svg { width: 100%; height: 90px; display: block; }`,
                       style="filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.3));" data-circle />
             </svg>
           </div>
-          <p class="font-mono text-xs text-[#FAF7F0]/80 m-0 text-center px-3.5 py-2 rounded-xl border border-white/15 bg-[#1E1A30]/75 max-w-md" data-note></p>
+          <p class="font-mono text-xs text-[#FAF7F0]/80 m-0 text-center px-3.5 py-2 rounded-xl border border-white/15 bg-[#141418]/75 max-w-md" data-note></p>
         </div>
       `;
       const card = ctx.container.querySelector<HTMLElement>('[data-card]')!;
@@ -537,7 +441,6 @@ svg { width: 100%; height: 90px; display: block; }`,
   {
     id: 'svg-path-arcs',
     number: 17,
-    track: 'svg',
     title: 'SVG Path & Arcs',
     subtitle: 'Demystify `M`, `L`, `Q`, `C`, and the notorious 7-argument elliptical `A` arc command.',
     badge: 'CORE',
@@ -549,29 +452,6 @@ svg { width: 100%; height: 90px; display: block; }`,
       '`large-arc-flag` (0 or 1): choose the shorter (< 180°) or longer (> 180°) arc.',
       '`sweep-flag` (0 or 1): choose counter-clockwise (0) or clockwise (1) direction.',
       'Visit **PathStepper Studio** in the Arcade to step through full multi-command paths!',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Apple Fitness+',
-        where: 'Circular Activity progress rings',
-        detail:
-          'Renders crisp Move, Exercise, and Stand gauges using elliptical SVG arcs with rounded caps, flipping `large-arc-flag` automatically once progress passes 180°.',
-        url: 'https://www.apple.com/apple-fitness-plus/',
-      },
-      {
-        product: 'Stripe Dashboard',
-        where: 'Radial KPI gauges & donut charts',
-        detail:
-          'Computes proportional arc paths from live billing ratios, toggling `large-arc-flag` and `sweep-flag` so partial rings and breakdown slices connect accurately.',
-        url: 'https://stripe.com',
-      },
-      {
-        product: 'D3.js (d3.arc)',
-        where: 'Production pie, donut & sunburst charts',
-        detail:
-          'Compiles start/end angles and inner/outer radii straight into SVG `M` + `A` commands for interactive visualizations across Observable and newsroom graphics.',
-        url: 'https://d3js.org',
-      },
     ],
     tags: ['svg', 'path', 'arcs', 'bezier', 'commands'],
     supportsSlowMo: false,
@@ -586,16 +466,16 @@ svg { width: 100%; height: 90px; display: block; }`,
       html: `<svg viewBox="0 0 260 200" width="260" height="200">
   <path id="arc" d="M 70 110 A 70 50 0 1 1 190 110"
         fill="none" stroke="#FB7185" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="70" cy="110" r="6" fill="#FBBF24" stroke="#1E1A30" stroke-width="2"/>
-  <circle cx="190" cy="110" r="6" fill="#38BDF8" stroke="#1E1A30" stroke-width="2"/>
+  <circle cx="70" cy="110" r="6" fill="#FBBF24" stroke="#141418" stroke-width="2"/>
+  <circle cx="190" cy="110" r="6" fill="#38BDF8" stroke="#141418" stroke-width="2"/>
 </svg>`,
-      css: `svg { border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: #1E1A30; box-shadow: 0 10px 24px rgba(0,0,0,0.3); }`,
+      css: `svg { border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: #141418; box-shadow: 0 10px 24px rgba(0,0,0,0.3); }`,
       js: `console.log('Flip the two 0/1 flags in "A 70 50 0 [large] [sweep] 190 110"!');`,
     },
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-4 w-full">
-          <svg viewBox="0 0 320 220" class="w-full max-w-sm h-56 rounded-2xl border border-white/15 bg-[#1E1A30]/85 shadow-[inset_0_2px_10px_rgba(0,0,0,0.35),0_10px_24px_rgba(0,0,0,0.3)]">
+          <svg viewBox="0 0 320 220" class="w-full max-w-sm h-56 rounded-2xl border border-white/15 bg-[#141418]/85 shadow-[inset_0_2px_10px_rgba(0,0,0,0.35),0_10px_24px_rgba(0,0,0,0.3)]">
             <line x1="95" y1="115" x2="225" y2="115" stroke="rgba(250,247,240,0.1)" stroke-width="1.5" stroke-dasharray="3 4"/>
             <path data-ghost-00 fill="none" stroke="rgba(192,132,252,0.26)" stroke-width="2" stroke-dasharray="5 5"/>
             <path data-ghost-01 fill="none" stroke="rgba(192,132,252,0.26)" stroke-width="2" stroke-dasharray="5 5"/>
@@ -604,9 +484,9 @@ svg { width: 100%; height: 90px; display: block; }`,
             <path data-active fill="none" stroke="#FB7185" stroke-width="7" stroke-linecap="round"
                   style="filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.55));"/>
             <circle cx="95" cy="115" r="12" fill="rgba(251,191,36,0.18)"/>
-            <circle cx="95" cy="115" r="7" fill="#FBBF24" stroke="#1E1A30" stroke-width="2.5"/>
+            <circle cx="95" cy="115" r="7" fill="#FBBF24" stroke="#141418" stroke-width="2.5"/>
             <circle cx="225" cy="115" r="12" fill="rgba(56,189,248,0.18)"/>
-            <circle cx="225" cy="115" r="7" fill="#38BDF8" stroke="#1E1A30" stroke-width="2.5"/>
+            <circle cx="225" cy="115" r="7" fill="#38BDF8" stroke="#141418" stroke-width="2.5"/>
             <text x="80" y="140" fill="#FBBF24" font-size="11" font-weight="600" font-family="monospace">Start</text>
             <text x="212" y="140" fill="#38BDF8" font-size="11" font-weight="600" font-family="monospace">End</text>
           </svg>
@@ -649,7 +529,6 @@ svg { width: 100%; height: 90px; display: block; }`,
   {
     id: 'svg-motion-animations',
     number: 18,
-    track: 'svg',
     title: 'SVG & Motion Library',
     subtitle: 'Animate SVG attributes, Hamburger ↔ X morphs, and Play ↔ Stop transitions using `motion`.',
     badge: 'CORE',
@@ -661,29 +540,6 @@ svg { width: 100%; height: 90px; display: block; }`,
       'Click the 3 classic SVG micro-interactions below: Hamburger ↔ X, Play ↔ Stop, and Blinking Emoji.',
       'All three are animated live using the real `motion` package bundled in this app.',
       'CSS is great for simple state flips; JS (`motion`) shines for springs and dynamic attribute choreography.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Spotify & Apple Music',
-        where: 'Play/Pause & transport control morphs',
-        detail:
-          'Smoothly springs SVG icon paths and transforms between playback states so tapping feels physical instead of abruptly swapping static icons.',
-        url: 'https://open.spotify.com',
-      },
-      {
-        product: 'Motion (Framer Motion)',
-        where: 'Hamburger-to-close nav & animated UI icons',
-        detail:
-          'Drives interruptible spring choreography on SVG lines, checkmarks, and brand marks across Linear, Vercel, and modern React apps.',
-        url: 'https://motion.dev',
-      },
-      {
-        product: 'iOS Camera & Voice Memos',
-        where: 'Record circle ↔ Stop square shutter button',
-        detail:
-          'Morphs a coral circle smoothly into a rounded square via spring-scaled `rx` and `scale` transitions for unmistakable recording feedback.',
-        url: 'https://www.apple.com/ios/',
-      },
     ],
     tags: ['svg', 'motion', 'hamburger', 'morph', 'javascript', 'waapi'],
     controls: [

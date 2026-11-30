@@ -1,17 +1,21 @@
 import { html, render } from 'lit-html';
-import type {
-  ControlSpec,
-  ControlValues,
-  StageContext,
-  StageState,
-  TrickDefinition,
+import {
+  BADGE_PALETTE,
+  getDefaultParams,
+  type ControlSpec,
+  type ControlValues,
+  type StageContext,
+  type StageState,
+  type TrickDefinition,
 } from '../core/types';
-import { TRACKS, getDefaultParams } from '../core/types';
+import { HOW_IT_WORKS } from '../tricks/howItWorks';
 import { soundEngine } from '../core/sound';
 import { progressStore } from '../core/progress';
 import { buildSandboxSrcdoc } from '../core/sandbox';
 import { getRenderedScheme, subscribeTheme } from '../core/theme';
 import { mountCodeMirrorEditor, type CodeMirrorController, type CodeTab } from './codeEditor';
+import { renderTrickIllustration } from './trickIllustrations';
+import { renderRichText } from './richText';
 import { router } from '../core/router';
 
 interface ConsoleEntry {
@@ -26,14 +30,14 @@ export function mountTrickWorkbench(opts: {
   nextTrick?: TrickDefinition;
 }): () => void {
   const { container, trick, prevTrick, nextTrick } = opts;
-  const trackMeta = TRACKS.find((t) => t.id === trick.track)!;
+  const badgePalette = BADGE_PALETTE[trick.badge];
+  const guide = HOW_IT_WORKS[trick.id];
 
   let params: ControlValues = getDefaultParams(trick.controls);
   let timeScale = 1;
   let mode: 'trick' | 'naive' = 'trick';
   let paused = false;
   let activeCodeTab: CodeTab = trick.code.js.trim() ? 'js' : 'css';
-  let lowerPanel: 'sandbox' | 'notes' | 'examples' = 'sandbox';
   let copiedToast = false;
   let metrics: Array<{ label: string; value: string }> = [];
   let consoleEntries: ConsoleEntry[] = [];
@@ -214,15 +218,6 @@ export function mountTrickWorkbench(opts: {
     `;
   }
 
-  function syncLowerPanels(): void {
-    const sbPanel = container.querySelector<HTMLElement>('[data-panel-sandbox]');
-    const notesPanel = container.querySelector<HTMLElement>('[data-panel-notes]');
-    const examplesPanel = container.querySelector<HTMLElement>('[data-panel-examples]');
-    if (sbPanel) sbPanel.hidden = lowerPanel !== 'sandbox';
-    if (notesPanel) notesPanel.hidden = lowerPanel !== 'notes';
-    if (examplesPanel) examplesPanel.hidden = lowerPanel !== 'examples';
-  }
-
   function renderChrome(): void {
     const studied = progressStore.isStudied(trick.id);
     const bookmarked = progressStore.isBookmarked(trick.id);
@@ -235,18 +230,22 @@ export function mountTrickWorkbench(opts: {
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2.5 min-w-0">
               <a
-                href=${`/track/${trick.track}`}
-                class="nb-badge shrink-0"
-                style=${`background: ${trackMeta.softBg}; color: ${trackMeta.softText}; border-color: transparent;`}
+                href="/"
+                class="nb-badge shrink-0 hover:opacity-85 transition-opacity"
+                style="background: var(--nb-surface-alt); color: var(--nb-ink);"
                 @click=${(e: Event) => {
                   e.preventDefault();
-                  router.navigate({ view: 'track', track: trick.track });
+                  soundEngine.playClick(true);
+                  router.navigate({ view: 'home' });
                 }}
               >
-                ← ${trackMeta.shortTitle}
+                ← All Tricks
               </a>
-              <span class="font-mono text-sm font-semibold opacity-60">
-                #${String(trick.number).padStart(2, '0')}
+              <span
+                class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0"
+                style=${`background: ${badgePalette.softBg}; color: ${badgePalette.softText};`}
+              >
+                #${String(trick.number).padStart(2, '0')} · ${trick.badge}
               </span>
               <h1 class="ww-display text-2xl sm:text-3xl font-bold tracking-tight m-0 truncate">
                 ${trick.title}
@@ -254,6 +253,26 @@ export function mountTrickWorkbench(opts: {
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
+              <a
+                href="#how-it-works"
+                class="nb-btn nb-btn-sm nb-btn-pill hidden sm:inline-flex"
+                @click=${(e: Event) => {
+                  e.preventDefault();
+                  container.querySelector('#how-it-works')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                How It Works ↓
+              </a>
+              <a
+                href="#code-sandbox"
+                class="nb-btn nb-btn-sm nb-btn-pill hidden sm:inline-flex"
+                @click=${(e: Event) => {
+                  e.preventDefault();
+                  container.querySelector('#code-sandbox')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                Code ↓
+              </a>
               <button
                 type="button"
                 class=${`nb-btn nb-btn-sm nb-btn-pill ${studied ? 'nb-btn-mint' : ''}`}
@@ -283,6 +302,9 @@ export function mountTrickWorkbench(opts: {
               </button>
             </div>
           </div>
+          <p class="text-sm sm:text-base m-0 mt-2 max-w-3xl" style="color: var(--nb-muted);">
+            ${renderRichText(trick.subtitle)}
+          </p>
         `,
         headerHost,
       );
@@ -384,91 +406,6 @@ export function mountTrickWorkbench(opts: {
       );
     }
 
-    const lowerTabsHost = container.querySelector<HTMLElement>('[data-lower-tabs]');
-    if (lowerTabsHost) {
-      const examples = trick.realWorldExamples ?? [];
-      render(
-        html`
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div class="nb-seg" role="tablist" aria-label="Code, explanation, or real-world examples">
-              <button
-                type="button"
-                role="tab"
-                aria-selected=${String(lowerPanel === 'sandbox')}
-                @click=${() => {
-                  lowerPanel = 'sandbox';
-                  soundEngine.playClick(true);
-                  renderChrome();
-                  syncLowerPanels();
-                }}
-              >
-                Code &amp; Sandbox
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected=${String(lowerPanel === 'notes')}
-                @click=${() => {
-                  lowerPanel = 'notes';
-                  soundEngine.playClick(true);
-                  renderChrome();
-                  syncLowerPanels();
-                }}
-              >
-                How It Works
-              </button>
-              ${examples.length > 0
-                ? html`
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected=${String(lowerPanel === 'examples')}
-                      @click=${() => {
-                        lowerPanel = 'examples';
-                        soundEngine.playClick(true);
-                        renderChrome();
-                        syncLowerPanels();
-                      }}
-                    >
-                      In Production (${examples.length})
-                    </button>
-                  `
-                : ''}
-            </div>
-
-            ${examples.length > 0 && lowerPanel !== 'examples'
-              ? html`
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-mono text-[11px] uppercase tracking-wide mr-1" style="color: var(--nb-muted);">
-                      Seen in:
-                    </span>
-                    ${examples.map(
-                      (ex) => html`
-                        <button
-                          type="button"
-                          class="ww-prod-chip"
-                          title=${`${ex.product}: ${ex.where}`}
-                          @click=${() => {
-                            lowerPanel = 'examples';
-                            soundEngine.playClick(true);
-                            renderChrome();
-                            syncLowerPanels();
-                          }}
-                        >
-                          <span style="color: var(--nb-pink);">✦</span>
-                          <span>${ex.product}</span>
-                        </button>
-                      `,
-                    )}
-                  </div>
-                `
-              : ''}
-          </div>
-        `,
-        lowerTabsHost,
-      );
-    }
-
     const tabsHost = container.querySelector<HTMLElement>('[data-code-tabs]');
     if (tabsHost) {
       const tabs: Array<{ id: CodeTab; label: string }> = [
@@ -557,14 +494,14 @@ export function mountTrickWorkbench(opts: {
     }
   }
 
-  // Clean structural skeleton: Interactive Stage + Controls first, tabbed Code/Notes below
+  // Open, editorial structure: Stage + Controls → Rich Illustrated How It Works → Live Code Sandbox
   render(
     html`
       <div class="nb-shell py-5 sm:py-7">
         <div data-wb-header class="mb-5"></div>
 
-        <!-- Stage + Clean Controls -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8" aria-label="Interactive trick stage">
+        <!-- 1. Interactive Stage + Controls -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-10" aria-label="Interactive trick stage">
           <div class="lg:col-span-8 flex flex-col gap-3">
             <div data-wb-toolbar></div>
             <div class="nb-stage" data-stage-mount></div>
@@ -598,11 +535,141 @@ export function mountTrickWorkbench(opts: {
           </aside>
         </section>
 
-        <!-- Progressive Disclosure: Code & Sandbox OR How It Works -->
-        <section class="mb-8" aria-label="Code editor and explanation">
-          <div data-lower-tabs></div>
+        <!-- 2. Massively Enhanced "How It Works" — Ideas Behind It, Technical Illustration, Core Technique -->
+        <section id="how-it-works" class="mb-10" aria-labelledby="how-it-works-heading">
+          <div class="nb-card p-6 sm:p-8 flex flex-col gap-7">
+            <!-- Section Header + Core Formula -->
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b pb-5" style="border-color: var(--nb-border);">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="nb-badge nb-badge-pink">✦ How It Works</span>
+                  ${guide
+                    ? html`<span class="font-mono text-xs font-semibold" style="color: var(--nb-muted);">${renderRichText(guide.techniqueTitle)}</span>`
+                    : ''}
+                </div>
+                <h2 id="how-it-works-heading" class="ww-display text-2xl sm:text-[1.75rem] font-bold leading-snug m-0">
+                  ${guide ? renderRichText(guide.ideaHeadline) : trick.title}
+                </h2>
+              </div>
+              ${guide?.formula
+                ? html`
+                    <div class="ww-formula-pill" title="Core formula / rule">
+                      <span class="opacity-60 mr-1.5 select-none">CORE</span>
+                      <code>${guide.formula}</code>
+                    </div>
+                  `
+                : ''}
+            </div>
 
-          <div data-panel-sandbox class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Idea Behind It + Custom SVG Technical Illustration -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-5 flex flex-col gap-4">
+                <div>
+                  <h3 class="text-xs font-mono font-bold uppercase tracking-wider m-0 mb-2" style="color: var(--nb-pink);">
+                    The Idea Behind It
+                  </h3>
+                  <p class="text-[0.95rem] m-0 leading-relaxed" style="color: var(--nb-ink);">
+                    ${renderRichText(guide ? guide.ideaBody : trick.summary)}
+                  </p>
+                </div>
+
+                <div
+                  class="rounded-2xl p-4 border"
+                  style="background: var(--nb-surface-alt); border-color: var(--nb-border);"
+                >
+                  <h4 class="text-[11px] font-mono font-bold uppercase tracking-wider m-0 mb-1.5" style="color: var(--nb-muted);">
+                    Why It Feels Right
+                  </h4>
+                  <p class="text-sm m-0 leading-relaxed" style="color: var(--nb-muted);">
+                    ${renderRichText(trick.whyItWorks)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7">
+                ${guide
+                  ? renderTrickIllustration(trick.id, guide.illustrationCaption)
+                  : ''}
+              </div>
+            </div>
+
+            <!-- Core Technique Step-by-Step Breakdown -->
+            ${guide
+              ? html`
+                  <div class="flex flex-col gap-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-xs font-mono font-bold uppercase tracking-wider m-0" style="color: var(--nb-cyan);">
+                        Core Technique — Under the Hood
+                      </h3>
+                      <span class="font-mono text-[11px]" style="color: var(--nb-muted);">
+                        ${guide.steps.length} mechanical steps
+                      </span>
+                    </div>
+
+                    <ol class="m-0 p-0 list-none grid grid-cols-1 md:grid-cols-3 gap-4">
+                      ${guide.steps.map(
+                        (step, idx) => html`
+                          <li class="ww-step-card">
+                            <div class="flex items-center gap-2.5 mb-2">
+                              <span class="ww-step-num">${String(idx + 1).padStart(2, '0')}</span>
+                              <h4 class="text-sm font-bold m-0 leading-snug">${renderRichText(step.label)}</h4>
+                            </div>
+                            <p class="text-[0.84rem] m-0 leading-relaxed" style="color: var(--nb-muted);">
+                              ${renderRichText(step.detail)}
+                            </p>
+                          </li>
+                        `,
+                      )}
+                    </ol>
+                  </div>
+                `
+              : ''}
+
+            <!-- Takeaways + Watch-Out Pitfalls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div
+                class="rounded-2xl p-5 border flex flex-col gap-2.5"
+                style="background: var(--nb-surface-alt); border-color: var(--nb-border);"
+              >
+                <h3 class="text-xs font-mono font-bold uppercase tracking-wider m-0" style="color: var(--ww-emerald-ink);">
+                  ✓ Key Takeaways
+                </h3>
+                <ul class="m-0 pl-4 text-sm flex flex-col gap-2 leading-relaxed">
+                  ${trick.keyTakeaways.map((item) => html`<li>${renderRichText(item)}</li>`)}
+                </ul>
+              </div>
+
+              ${guide && guide.pitfalls.length > 0
+                ? html`
+                    <div class="ww-pitfall-box">
+                      <h3 class="text-xs font-mono font-bold uppercase tracking-wider m-0" style="color: var(--ww-amber-ink);">
+                        ⚠ Subtle Gotchas &amp; Tradeoffs
+                      </h3>
+                      <ul class="m-0 pl-4 text-sm flex flex-col gap-2 leading-relaxed">
+                        ${guide.pitfalls.map((item) => html`<li>${renderRichText(item)}</li>`)}
+                      </ul>
+                    </div>
+                  `
+                : ''}
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Live Code & Sandbox -->
+        <section id="code-sandbox" class="mb-10" aria-labelledby="sandbox-heading">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="nb-badge nb-badge-cyan">⌨ Interactive Code</span>
+              <h2 id="sandbox-heading" class="ww-display text-xl sm:text-2xl font-bold m-0">
+                Remix &amp; Live Sandbox
+              </h2>
+            </div>
+            <span class="font-mono text-xs" style="color: var(--nb-muted);">
+              Edits auto-run inside an isolated iframe
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-7 nb-card overflow-hidden flex flex-col">
               <div data-code-tabs></div>
               <div class="nb-cm-host" data-cm-mount></div>
@@ -626,51 +693,9 @@ export function mountTrickWorkbench(opts: {
               <div
                 data-console-host
                 class="px-3.5 py-2 font-mono text-xs border-t max-h-24 overflow-y-auto"
-                style="background: #171326; color: #faf6ee; border-color: var(--nb-border);"
+                style="background: #09090b; color: #fafafa; border-color: var(--nb-border);"
               ></div>
             </div>
-          </div>
-
-          <div data-panel-notes hidden class="nb-card p-6 max-w-3xl flex flex-col gap-4">
-            <p class="text-base m-0 leading-relaxed font-medium">${trick.summary}</p>
-            <p class="text-sm m-0 leading-relaxed" style="color: var(--nb-muted);">${trick.whyItWorks}</p>
-            <ul class="m-0 pl-5 text-sm flex flex-col gap-2">
-              ${trick.keyTakeaways.map((item) => html`<li>${item}</li>`)}
-            </ul>
-          </div>
-
-          <div data-panel-examples hidden class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${(trick.realWorldExamples ?? []).map(
-              (ex) => html`
-                <article class="nb-card p-5 flex flex-col justify-between gap-3">
-                  <div class="flex flex-col gap-2">
-                    <div class="flex items-center justify-between gap-2">
-                      <span
-                        class="nb-badge"
-                        style=${`background: ${trackMeta.softBg}; color: ${trackMeta.softText}; border-color: transparent;`}
-                      >
-                        ${ex.product}
-                      </span>
-                      ${ex.url
-                        ? html`
-                            <a
-                              href=${ex.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="font-mono text-xs font-semibold hover:text-[var(--nb-pink)] transition-colors"
-                              style="color: var(--nb-muted);"
-                            >
-                              Visit ↗
-                            </a>
-                          `
-                        : ''}
-                    </div>
-                    <h3 class="text-base font-bold m-0 leading-snug">${ex.where}</h3>
-                    <p class="text-sm m-0 leading-relaxed" style="color: var(--nb-muted);">${ex.detail}</p>
-                  </div>
-                </article>
-              `,
-            )}
           </div>
         </section>
 
@@ -730,7 +755,6 @@ export function mountTrickWorkbench(opts: {
   }
 
   renderChrome();
-  syncLowerPanels();
   renderControlsHost();
 
   // Mount interactive stage

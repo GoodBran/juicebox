@@ -14,7 +14,6 @@ export const particleAdvancedTricks: TrickDefinition[] = [
   {
     id: 'polar-coordinates',
     number: 7,
-    track: 'particles',
     title: 'Polar Coordinates',
     subtitle: 'Emit particles in natural circles and cones using `(angle, distance) → (cos θ · r, sin θ · r)`.',
     badge: 'CORE',
@@ -26,29 +25,6 @@ export const particleAdvancedTricks: TrickDefinition[] = [
       'Cartesian random `(x, y)` clusters into square corners; Polar `(angle, distance)` bursts radially.',
       'Clamp the angle window (e.g. `-110° to -70°`) for fountains, wands, and rocket thrusters.',
       'Compare Naive Cartesian vs. Polar Burst directly on the stage!',
-    ],
-    realWorldExamples: [
-      {
-        product: 'X (Twitter)',
-        where: 'Radial heart-burst particle ring',
-        detail:
-          'Clicking Like launches paired dots outward along circular polar angles (`cos θ · r`, `sin θ · r`) rather than scattering particles inside an artificial bounding box.',
-        url: 'https://x.com',
-      },
-      {
-        product: 'Figma',
-        where: 'Radial quick-action & cursor-chat pie menus',
-        detail:
-          'Circular action palettes place each tool around the pointer via polar coordinates so every action sits at an equal flick distance from the cursor.',
-        url: 'https://www.figma.com',
-      },
-      {
-        product: 'Blender',
-        where: 'Viewport radial pie menus',
-        detail:
-          'Pie menu buttons arrange themselves cleanly around `0°–360°` using polar trig, enabling fast muscle-memory directional gestures.',
-        url: 'https://www.blender.org',
-      },
     ],
     tags: ['polar', 'trigonometry', 'sin', 'cos', 'particles', 'magic-wand'],
     hasNaiveMode: true,
@@ -183,7 +159,6 @@ btn.addEventListener('click', () => {
   {
     id: 'distribution-normalize',
     number: 8,
-    track: 'particles',
     title: 'Even Spread & normalize()',
     subtitle: 'Eliminate random particle clumping with normalized angle buckets plus controlled jitter.',
     badge: 'CORE',
@@ -195,29 +170,6 @@ btn.addEventListener('click', () => {
       '`angle = normalize(index, 0, count, 0, 360) + random(-jitter, jitter)`.',
       'Wrap with `clampedNormalize()` whenever input values might overshoot the expected range.',
       'Toggle Pure Random vs. Normalized Buckets to see clumping vanish instantly.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Duolingo',
-        where: 'Streak milestone starbursts',
-        detail:
-          'Celebration bursts divide `360°` into even angular slices with gentle jitter so every milestone rings out with balanced energy instead of awkward clumped gaps.',
-        url: 'https://www.duolingo.com',
-      },
-      {
-        product: 'Discord',
-        where: 'Super Reaction confetti bursts',
-        detail:
-          'Animated emoji bursts distribute particles across normalized angular buckets so every reaction looks full and intentional on each tap.',
-        url: 'https://discord.com',
-      },
-      {
-        product: 'GitHub',
-        where: 'Sponsor & release celebration particles',
-        detail:
-          'Range normalization maps loop indices and scroll progress cleanly into evenly spaced angles and clamped scale/opacity values.',
-        url: 'https://github.com',
-      },
     ],
     tags: ['normalize', 'lerp', 'distribution', 'jitter', 'math'],
     hasNaiveMode: true,
@@ -233,7 +185,7 @@ btn.addEventListener('click', () => {
     code: {
       html: `<svg id="ring" viewBox="-120 -120 240 240" width="220" height="220"></svg>
 <button id="roll" style="margin-top:12px">Re-Roll Even Spread</button>`,
-      css: `svg { border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.16); background: #1E1A30; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }`,
+      css: `svg { border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.16); background: #141418; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }`,
       js: `const svg = document.getElementById('ring');
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -260,13 +212,13 @@ renderDots();`,
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="flex flex-col sm:flex-row items-center gap-6 w-full justify-center">
-          <svg viewBox="-130 -130 260 260" class="w-56 h-56 rounded-2xl border border-white/15 bg-[#1E1A30]/85 shadow-lg" data-svg></svg>
+          <svg viewBox="-130 -130 260 260" class="w-56 h-56 rounded-2xl border border-white/15 bg-[#141418]/85 shadow-lg" data-svg></svg>
           <div class="flex flex-col gap-3 max-w-xs w-full font-mono text-xs">
-            <div class="p-3.5 rounded-xl border border-white/15 bg-[#1E1A30]/75 shadow-md">
+            <div class="p-3.5 rounded-xl border border-white/15 bg-[#141418]/75 shadow-md">
               <div class="text-white/60 mb-1">normalize(input, 0, 100, 0, 1)</div>
               <div class="text-lg font-bold text-[#38BDF8]" data-norm-raw></div>
             </div>
-            <div class="p-3.5 rounded-xl border border-white/15 bg-[#1E1A30]/75 shadow-md">
+            <div class="p-3.5 rounded-xl border border-white/15 bg-[#141418]/75 shadow-md">
               <div class="text-white/60 mb-1">clampedNormalize(input, 0, 100, 0, 1)</div>
               <div class="text-lg font-bold text-[#34D399]" data-norm-clamped></div>
             </div>
@@ -357,7 +309,6 @@ renderDots();`,
   {
     id: 'motion-accessibility',
     number: 9,
-    track: 'particles',
     title: 'Motion Accessibility',
     subtitle: 'Default to motion-free states and opt in cleanly with `prefers-reduced-motion: no-preference`.',
     badge: 'CORE',
@@ -369,29 +320,6 @@ renderDots();`,
       'Prefer `@media (prefers-reduced-motion: no-preference)` over globally forcing `animation-duration: 0.01ms`.',
       'Replace flying particles with a gentle glow pulse or crisp color transition when reduced motion is active.',
       'Click the "Reduced Motion: ON/OFF" button in the stage toolbar above to feel both paths live!',
-    ],
-    realWorldExamples: [
-      {
-        product: 'GitHub',
-        where: 'Reduced-motion UI transitions & celebratory states',
-        detail:
-          'When `prefers-reduced-motion: reduce` is active, GitHub replaces sliding panels, shimmer sweeps, and particle bursts with calm opacity and color transitions.',
-        url: 'https://github.com',
-      },
-      {
-        product: 'Apple',
-        where: 'Product showcase scroll & hero fallbacks',
-        detail:
-          'Apple product pages gate parallax sweeps and spatial zoom animations behind `@media (prefers-reduced-motion: no-preference)`, defaulting to crisp crossfades and static compositions.',
-        url: 'https://www.apple.com',
-      },
-      {
-        product: 'Linear',
-        where: 'Workspace reduced-motion mode',
-        detail:
-          'Dialogs, popovers, and view switches substitute spatial glides with subtle opacity crossfades so vestibular-sensitive users stay comfortable without losing state feedback.',
-        url: 'https://linear.app',
-      },
     ],
     tags: ['accessibility', 'prefers-reduced-motion', 'a11y', 'media-query'],
     controls: [
@@ -508,7 +436,6 @@ btn.addEventListener('click', () => {
   {
     id: 'juice-accessories',
     number: 10,
-    track: 'particles',
     title: 'Juice & Accessories',
     subtitle: 'Layer a popping ring, swelling heart, and staggered micro-timings to make simple effects feel magical.',
     badge: 'CRAFT',
@@ -520,29 +447,6 @@ btn.addEventListener('click', () => {
       'Accessory #1: Expanding popping circle that thins its stroke as it scales outward.',
       'Accessory #2: Heart briefly squashes (`0.75`) before swelling (`1.32`) and settling.',
       'Toggle each layer off and on to feel how much each detail contributes.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'X (Twitter)',
-        where: 'Expanding ring + elastic heart swell',
-        detail:
-          'Tapping Like layers three synchronized cues—a brief squash, a thinning shockwave ring, and radial spark dots—so a single click reads as one physical pop.',
-        url: 'https://x.com',
-      },
-      {
-        product: 'Josh W. Comeau',
-        where: 'Multi-layered blog Like button choreography',
-        detail:
-          'Pairs a popping halo circle, springy heart swell, and size/timing variance across particles to transform a simple counter button into a joyful signature interaction.',
-        url: 'https://www.joshwcomeau.com',
-      },
-      {
-        product: 'Ko-fi',
-        where: 'Supporter tip & heart celebration button',
-        detail:
-          'Combines an anticipating button press, expanding accent ring, and varied confetti sparks to give creator support moments genuine celebratory warmth.',
-        url: 'https://ko-fi.com',
-      },
     ],
     tags: ['juice', 'accessories', 'popping-circle', 'like-button', 'dynamics'],
     controls: [
@@ -595,7 +499,7 @@ btn.addEventListener('click', () => {
       ctx.container.innerHTML = `
         <div class="relative flex flex-col items-center gap-6">
           <button type="button" class="relative w-24 h-24 rounded-full border border-white/20 flex items-center justify-center cursor-pointer overflow-visible transition-transform active:scale-95"
-                  style="background: radial-gradient(circle at 35% 30%, #282242, #1E1A30); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);" data-like-btn aria-label="Trigger juicy like button">
+                  style="background: radial-gradient(circle at 35% 30%, #1E1E24, #141418); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);" data-like-btn aria-label="Trigger juicy like button">
             <svg viewBox="0 0 24 24" class="w-12 h-12" style="filter: drop-shadow(0 4px 12px rgba(251, 113, 133, 0.45));" data-heart>
               <path d="M12 21s-7.5-4.8-9.5-9.2C.9 8.2 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.8 1.5-1.7 3.2-2.8 5.2-2.8 3.6 0 5.9 3.7 4.3 7.3C19.5 16.2 12 21 12 21Z"
                     fill="#FB7185" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.2"/>
@@ -701,7 +605,6 @@ btn.addEventListener('click', () => {
   {
     id: 'color-shifting',
     number: 11,
-    track: 'particles',
     title: 'Color Shifting & HSL',
     subtitle: 'Animate vibrant particle colors with `filter: hue-rotate()` and curated HSL instead of muddy random RGB.',
     badge: 'QUICK WIN',
@@ -713,29 +616,6 @@ btn.addEventListener('click', () => {
       'Avoid unconstrained `rgb(random, random, random)`—it creates muddy mid-tones.',
       'Fix high saturation/lightness in `hsl(hue 95% 60%)` or pick from a curated 4-color palette.',
       'Animate `filter: hue-rotate(var(--hue-shift))` during flight for living, iridescent sparks.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Stripe',
-        where: 'Interactive homepage mesh gradients',
-        detail:
-          'Stripe curates high-luminance harmonic hues and rotates them smoothly around the color wheel so gradients stay vibrant and never pass through muddy grays.',
-        url: 'https://stripe.com',
-      },
-      {
-        product: 'Vercel',
-        where: 'Holographic conference passes & deploy badges',
-        detail:
-          'Interactive cards animate `filter: hue-rotate()` over vibrant HSL gradients to produce iridescent prism shimmers on pointer movement.',
-        url: 'https://vercel.com',
-      },
-      {
-        product: 'Netlify',
-        where: 'Live deploy celebration & hero accents',
-        detail:
-          'Constraining saturation and lightness in HSL while shifting hue dynamically keeps animated sparks luminous and high-contrast against dark surfaces.',
-        url: 'https://www.netlify.com',
-      },
     ],
     tags: ['color', 'hsl', 'hue-rotate', 'css-filter', 'particles'],
     hasNaiveMode: true,
@@ -869,7 +749,6 @@ btn.addEventListener('click', () => {
   {
     id: 'ultimate-like-button',
     number: 12,
-    track: 'particles',
     title: 'Ultimate Juicy Like Button',
     subtitle: 'All 11 particle tricks combined: polar spread, normalize, chaos slider, hue shift, popping ring & heart swell.',
     badge: 'CAPSTONE',
@@ -881,29 +760,6 @@ btn.addEventListener('click', () => {
       'Single "Chaos" macro-parameter scales 6 sub-parameters smoothly via `normalize()`.',
       'Mixes stars, circles, and confetti squares with twinkling scale curves and staggered delays.',
       'Includes the React port reference right in the CodeMirror `React (Ref)` tab.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'X (Twitter)',
-        where: 'Signature heart reaction button',
-        detail:
-          'Combines an anticipating press, expanding ring, and multi-colored radial particle burst into one of the web’s most iconic micro-interactions.',
-        url: 'https://x.com',
-      },
-      {
-        product: 'Josh W. Comeau',
-        where: 'Escalating blog Like button',
-        detail:
-          'Scales particle count, burst distance, and chromatic energy as readers click repeatedly—the direct inspiration for this capstone’s Chaos dial.',
-        url: 'https://www.joshwcomeau.com',
-      },
-      {
-        product: 'Medium',
-        where: 'Multi-clap celebration button',
-        detail:
-          'Rewards rapid clicking with escalating spark bursts, floating count feedback, and elastic icon bounce from a subtle nod to a full ovation.',
-        url: 'https://medium.com',
-      },
     ],
     tags: ['capstone', 'like-button', 'particles', 'chaos', 'react'],
     controls: [

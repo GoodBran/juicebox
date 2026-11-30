@@ -6,7 +6,6 @@ export const designInteractionTricks: TrickDefinition[] = [
   {
     id: 'animation-categories',
     number: 25,
-    track: 'design',
     title: '4 Animation Categories',
     subtitle: 'Give every animation a clear job: Tangible, Informative, Attention-Focusing, or Joyful.',
     badge: 'CRAFT',
@@ -19,29 +18,6 @@ export const designInteractionTricks: TrickDefinition[] = [
       '2. Informative — sliding tabs & expanding panels showing where UI came from.',
       '3. Attention-focusing — gentle notification badge pulse (never spam!).',
       '4. Joyful — celebratory particle burst reserved for meaningful milestones.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Stripe',
-        where: 'Checkout Validation & Hero Mesh',
-        detail:
-          'Pairs fast tangible button presses and horizontal card-error headshakes with a barely perceptible ambient mesh gradient that never steals focus.',
-        url: 'https://stripe.com',
-      },
-      {
-        product: 'Linear',
-        where: 'Issue Workflows & Modal Transitions',
-        detail:
-          'Prioritizes snappy 120ms tangible and informative transitions for daily navigation while deliberately omitting decorative loops that slow power users down.',
-        url: 'https://linear.app',
-      },
-      {
-        product: 'Khan Academy',
-        where: 'Exercise Mastery Celebrations',
-        detail:
-          'Reserves joyful confetti bursts and chimes strictly for completing a lesson or reaching a mastery milestone, keeping routine quiz steps calm.',
-        url: 'https://www.khanacademy.org',
-      },
     ],
     tags: ['design', 'principles', 'tangible', 'informative', 'ux'],
     hasNaiveMode: true,
@@ -90,12 +66,12 @@ export const designInteractionTricks: TrickDefinition[] = [
       let activeTab = 0;
       ctx.container.innerHTML = `
         <div class="w-full max-w-lg grid grid-cols-2 gap-3.5" data-grid>
-          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200"
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#141418]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200"
                style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);" data-cat="tangible">
             <span class="font-mono text-[11px] font-semibold tracking-wide text-[#FBBF24]">1 · TANGIBLE</span>
             <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm nb-btn-pill" data-tangible-btn>Press Me</button>
           </div>
-          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200"
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#141418]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200"
                style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);" data-cat="informative">
             <span class="font-mono text-[11px] font-semibold tracking-wide text-[#38BDF8]">2 · INFORMATIVE</span>
             <div class="ww-stage-track relative flex rounded-full p-1" data-tabs>
@@ -105,7 +81,7 @@ export const designInteractionTricks: TrickDefinition[] = [
               <button type="button" class="relative z-10 flex-1 py-1 font-mono text-xs font-bold cursor-pointer bg-transparent border-0" data-tab="1">Logs</button>
             </div>
           </div>
-          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200"
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#141418]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200"
                style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);" data-cat="attention">
             <span class="font-mono text-[11px] font-semibold tracking-wide text-[#FB7185]">3 · ATTENTION</span>
             <div class="flex items-center gap-2">
@@ -115,7 +91,7 @@ export const designInteractionTricks: TrickDefinition[] = [
               </span>
             </div>
           </div>
-          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200 relative overflow-visible"
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#141418]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200 relative overflow-visible"
                style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);" data-cat="joyful">
             <span class="font-mono text-[11px] font-semibold tracking-wide text-[#34D399]">4 · JOYFUL</span>
             <button type="button" class="nb-btn nb-btn-sm nb-btn-pill relative"
@@ -239,7 +215,6 @@ export const designInteractionTricks: TrickDefinition[] = [
   {
     id: 'button-scaling-trick',
     number: 26,
-    track: 'design',
     title: 'Button Scaling Trick',
     subtitle: 'Grow ONLY the background symmetrically in pixels so button text stays razor-sharp and undistorted.',
     badge: 'QUICK WIN',
@@ -251,29 +226,6 @@ export const designInteractionTricks: TrickDefinition[] = [
       'Percentage `scale(1.1)` on a 240×48px button adds +24px width vs. only +4.8px height — awkward!',
       'Expanding a `::before` background layer with `inset: -5px` grows every edge by an exact 5px.',
       'Text stays 100% pixel-sharp with zero subpixel wobble or layout shift.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Josh W. Comeau',
-        where: 'Category Pills & Subscribe Buttons',
-        detail:
-          'Expands an inset background pseudo-element on hover so wide pill buttons grow evenly in pixels on every edge while typography stays pixel-locked.',
-        url: 'https://www.joshwcomeau.com',
-      },
-      {
-        product: 'Vercel',
-        where: 'Hero & Deploy CTA Buttons',
-        detail:
-          'Isolates hover expansion and subtle surface glow to a background layer behind the label so text never blurs or shifts baseline on hover.',
-        url: 'https://vercel.com',
-      },
-      {
-        product: 'Clerk',
-        where: 'Interactive Auth & Action Buttons',
-        detail:
-          'Applies micro-expansion and surface sheen strictly to the button backdrop, keeping label kerning and icons razor-sharp across standard DPI displays.',
-        url: 'https://clerk.com',
-      },
     ],
     tags: ['button', 'hover', 'scale', 'pseudo-element', 'quick-win'],
     hasNaiveMode: true,
@@ -313,7 +265,7 @@ export const designInteractionTricks: TrickDefinition[] = [
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-6">
-          <div class="p-9 rounded-2xl border border-dashed border-white/20 bg-[#1E1A30]/55 relative flex items-center justify-center shadow-lg">
+          <div class="p-9 rounded-2xl border border-dashed border-white/20 bg-[#141418]/55 relative flex items-center justify-center shadow-lg">
             <button type="button" class="relative bg-transparent border-0 px-9 py-4 rounded-full cursor-pointer" data-btn>
               <span class="absolute rounded-full border border-white/25"
                     style="inset:0; background: linear-gradient(135deg, #FBBF24 0%, #FB923C 100%); box-shadow: 0 10px 24px -4px rgba(251,191,36,0.42), inset 0 1px 0 rgba(255,255,255,0.4);" data-bg></span>
@@ -371,7 +323,6 @@ export const designInteractionTricks: TrickDefinition[] = [
   {
     id: 'boops',
     number: 27,
-    track: 'design',
     title: 'Boops!',
     subtitle: 'Hover-triggered transient spring nudges that snap right back instead of getting stuck tilted.',
     badge: 'QUICK WIN',
@@ -383,29 +334,6 @@ export const designInteractionTricks: TrickDefinition[] = [
       'Boops aren’t just for `rotate()` — apply them to `translateY`, `scale`, or individual SVG sub-parts!',
       'Always clear the timeout on unmount and skip the boop when `prefers-reduced-motion: reduce` is active.',
       'Compare Naive sticky `:hover` vs. Spring Boop across all 4 icons below.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Josh W. Comeau',
-        where: 'Navigation Icons & Social Links',
-        detail:
-          'Pioneered the useBoop hook: pointerenter applies a brief 150ms spring impulse to icons and SVG sub-parts that immediately snaps back to rest.',
-        url: 'https://www.joshwcomeau.com/react/boop/',
-      },
-      {
-        product: 'Discord',
-        where: 'Emoji Picker & Reaction Triggers',
-        detail:
-          'Triggers brief spring nudges on server action icons and reaction buttons so controls feel playful without staying lopsided under the cursor.',
-        url: 'https://discord.com',
-      },
-      {
-        product: 'Notion',
-        where: 'Sidebar & Page Header Icons',
-        detail:
-          'Uses subtle transient icon micro-rotations and scale pops on hover so dense workspace navigation feels tactile yet composed.',
-        url: 'https://www.notion.so',
-      },
     ],
     tags: ['boop', 'hover', 'spring', 'micro-interaction', 'react', 'quick-win'],
     hasNaiveMode: true,
@@ -581,7 +509,6 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
   {
     id: 'squash-and-stretch',
     number: 28,
-    track: 'design',
     title: 'Squash and Stretch',
     subtitle: 'Disney’s #1 animation principle applied to bouncing UI and stretchy hover arrows.',
     badge: 'CRAFT',
@@ -593,28 +520,6 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
       'Preserve volume: whenever `scaleY` shrinks by `s`, expand `scaleX` by roughly `s`.',
       'Set `transform-origin: bottom center` so the ball squashes *against* the floor instead of floating.',
       'Even subtle 10–15% stretch transforms plain UI arrows into memorable details.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'macOS Dock',
-        where: 'Application Launch Icon Bounce',
-        detail:
-          'Applies subtle vertical stretch during liftoff and horizontal squash on impact so launching apps feel elastic and weighty rather than rigid.',
-        url: 'https://www.apple.com/macos/',
-      },
-      {
-        product: 'Duolingo',
-        where: 'Duo Owl & Streak Flame Jumps',
-        detail:
-          'Uses volume-preserving squash-and-stretch curves on Duo and milestone streak flames to give learning rewards expressive cartoon charm.',
-        url: 'https://www.duolingo.com',
-      },
-      {
-        product: 'iOS Pull-to-Refresh',
-        where: 'Elastic Overscroll Droplet & Spinners',
-        detail:
-          'Applies Disney’s squash-and-stretch principle to mobile overscroll indicators, stretching the droplet proportional to pull distance before snapping back.',
-      },
     ],
     tags: ['disney', 'squash-and-stretch', 'arrows', 'bounce', 'craft'],
     hasAutoMotion: true,
@@ -658,7 +563,7 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="w-full max-w-lg grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-          <div class="h-52 rounded-2xl border border-white/15 bg-[#1E1A30]/85 shadow-lg flex flex-col items-center justify-end p-4 relative overflow-hidden"
+          <div class="h-52 rounded-2xl border border-white/15 bg-[#141418]/85 shadow-lg flex flex-col items-center justify-end p-4 relative overflow-hidden"
                style="box-shadow: 0 12px 28px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.06);">
             <div class="w-12 h-12 rounded-full border border-white/25 relative z-10"
                  style="background: radial-gradient(circle at 35% 30%, #FDA4AF 0%, #FB7185 45%, #E11D48 100%); box-shadow: 0 10px 24px rgba(244,63,94,0.42), inset 0 -3px 6px rgba(136,19,55,0.35); transform-origin: bottom center;" data-ball></div>
@@ -759,7 +664,6 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
   {
     id: 'asymmetrical-animations',
     number: 29,
-    track: 'design',
     title: 'Asymmetrical Animations',
     subtitle: 'Snap in fast on `:hover` (90–140ms) and linger smoothly on exit (450–650ms) for a silky, responsive feel.',
     badge: 'QUICK WIN',
@@ -771,29 +675,6 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
       'CSS transitions use the `transition` rule of the **destination** state.',
       'Base rule = exit speed (450–650ms); `:hover` rule = enter speed (80–130ms).',
       'Sweep your pointer swiftly across the nav bar below to feel the comet-trail difference!',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Linear',
-        where: 'Customer Cards & Navigation Hover Glow',
-        detail:
-          'Snaps hover highlights in over ~80ms for instant tactile feedback, then lets surfaces linger and fade out over ~400ms as your pointer sweeps across.',
-        url: 'https://linear.app',
-      },
-      {
-        product: 'Josh W. Comeau',
-        where: 'Dot-Grid & Popular-Content Hover Trails',
-        detail:
-          'Places the slow exit transition on the base rule and a snappy enter override inside :hover so fast pointer sweeps paint a soft comet trail.',
-        url: 'https://www.joshwcomeau.com',
-      },
-      {
-        product: 'Stripe',
-        where: 'Top Navigation & Mega-Menu Links',
-        detail:
-          'Pairs near-instant hover activation with a gentler fade-out duration so sweeping diagonally across navigation links feels fluid instead of choppy.',
-        url: 'https://stripe.com',
-      },
     ],
     tags: ['asymmetrical', 'hover', 'transitions', 'nav', 'quick-win'],
     hasNaiveMode: true,

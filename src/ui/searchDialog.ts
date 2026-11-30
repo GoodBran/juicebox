@@ -1,8 +1,8 @@
 import { html, render } from 'lit-html';
-import type { TrickDefinition } from '../core/types';
-import { TRACKS } from '../core/types';
+import { BADGE_PALETTE, type TrickDefinition } from '../core/types';
 import { router } from '../core/router';
 import { soundEngine } from '../core/sound';
+import { renderRichText } from './richText';
 
 const ARCADE_ITEMS = [
   { id: 'curve', title: 'Match That Curve!', subtitle: 'Bézier timing matching game' },
@@ -139,7 +139,7 @@ export function mountSearchDialog(
               : html`
                   <div class="flex flex-col gap-2">
                     ${tricks.map((t) => {
-                      const track = TRACKS.find((tr) => tr.id === t.track)!;
+                      const palette = BADGE_PALETTE[t.badge];
                       return html`
                         <button
                           type="button"
@@ -155,14 +155,14 @@ export function mountSearchDialog(
                               #${String(t.number).padStart(2, '0')} ${t.title}
                             </div>
                             <div class="text-xs truncate" style="color: var(--nb-muted);">
-                              ${t.subtitle}
+                              ${renderRichText(t.subtitle)}
                             </div>
                           </div>
                           <span
                             class="nb-badge shrink-0"
-                            style=${`background: ${track.softBg}; color: ${track.softText}; border-color: transparent;`}
+                            style=${`background: ${palette.softBg}; color: ${palette.softText}; border-color: transparent;`}
                           >
-                            ${track.shortTitle}
+                            ${t.badge}
                           </span>
                         </button>
                       `;

@@ -1,9 +1,10 @@
 import { html, render } from 'lit-html';
 import { ALL_TRICKS, getTrickById } from '../tricks/registry';
-import { TRACKS } from '../core/types';
+import { BADGE_PALETTE } from '../core/types';
 import { progressStore } from '../core/progress';
 import { soundEngine } from '../core/sound';
 import { router } from '../core/router';
+import { renderRichText } from './richText';
 
 interface UtilitySnippet {
   id: string;
@@ -17,7 +18,7 @@ const SNIPPETS: UtilitySnippet[] = [
   {
     id: 'math-core',
     title: 'range(), random(), clamp(), normalize(), clampedNormalize()',
-    badge: 'PART 1',
+    badge: 'MATH',
     description: 'The essential creative-coding utility belt for particle spread, sliders, and adaptive durations.',
     code: `export const range = (start, end, step = 1) => {
   const out = [];
@@ -35,7 +36,7 @@ export const clampedNormalize = (val, cMin, cMax, nMin = 0, nMax = 1) =>
   {
     id: 'polar',
     title: 'convertPolarToCartesian(angleDeg, distance)',
-    badge: 'PART 1',
+    badge: 'TRIG',
     description: 'Turn polar angles and radii into crisp radial CSS transform coordinates.',
     code: `export const convertPolarToCartesian = (angleDeg, distance) => {
   const rad = (angleDeg * Math.PI) / 180;
@@ -45,7 +46,7 @@ export const clampedNormalize = (val, cMin, cMax, nMin = 0, nMax = 1) =>
   {
     id: 'self-draw',
     title: 'Zero-JS Self-Drawing SVG Path',
-    badge: 'PART 2',
+    badge: 'SVG',
     description: 'Normalize any SVG path length to 1 so one CSS keyframe draws every stroke cleanly.',
     code: `<path pathLength="1" d="M 10 80 Q 95 10 180 80" class="self-draw" />
 
@@ -61,7 +62,7 @@ export const clampedNormalize = (val, cMin, cMax, nMin = 0, nMax = 1) =>
   {
     id: 'spring-token',
     title: '@supports CSS linear() Spring Token',
-    badge: 'PART 2',
+    badge: 'SPRINGS',
     description: 'Store both the linear() curve and its baked settling duration with a safe cubic-bezier fallback.',
     code: `:root {
   --spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -76,7 +77,7 @@ export const clampedNormalize = (val, cMin, cMax, nMin = 0, nMax = 1) =>
   {
     id: 'boop-vanilla',
     title: 'Vanilla attachBoop() Micro-Interaction',
-    badge: 'BONUS',
+    badge: 'CRAFT',
     description: 'Trigger a brief spring impulse on hover and automatically snap back to rest.',
     code: `export function attachBoop(el, transform, timing = 150) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
@@ -112,6 +113,8 @@ export function mountToolkitView(container: HTMLElement): () => void {
 
   const paint = () => {
     const studiedTotal = progressStore.getStudiedCount();
+    const pct = Math.round((studiedTotal / Math.max(1, ALL_TRICKS.length)) * 100);
+    const nextTrick = ALL_TRICKS.find((t) => !progressStore.isStudied(t.id)) ?? ALL_TRICKS[0];
     const bookmarks = progressStore
       .getBookmarks()
       .map((id) => getTrickById(id))
@@ -132,27 +135,36 @@ export function mountToolkitView(container: HTMLElement): () => void {
             </div>
           </div>
 
-          <!-- Progress by Track -->
-          <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-9">
-            ${TRACKS.map((tr) => {
-              const list = ALL_TRICKS.filter((t) => t.track === tr.id);
-              const done = list.filter((t) => progressStore.isStudied(t.id)).length;
-              const pct = Math.round((done / Math.max(1, list.length)) * 100);
-              return html`
-                <div class="nb-card p-5 flex flex-col gap-3">
-                  <div class="flex items-center justify-between">
-                    <span class="nb-badge" style=${`background:${tr.softBg}; color:${tr.softText}; border-color: transparent;`}>
-                      Track ${tr.number}
-                    </span>
-                    <span class="font-mono text-xs font-semibold" style="color: var(--nb-muted);">${done} / ${list.length}</span>
-                  </div>
-                  <div class="font-bold">${tr.title}</div>
-                  <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--nb-surface-alt);">
-                    <div class="h-full rounded-full" style=${`width:${pct}%; background:${tr.accent};`}></div>
-                  </div>
-                </div>
-              `;
-            })}
+          <!-- Unified Progress Banner -->
+          <section class="ww-hero-card p-6 mb-9 flex flex-wrap items-center justify-between gap-5">
+            <div class="flex flex-col gap-2 flex-1 min-w-[240px]">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-bold text-base">Overall Progress</span>
+                <span class="font-mono text-xs font-semibold" style="color: var(--nb-muted);">
+                  ${studiedTotal} / ${ALL_TRICKS.length} completed (${pct}%)
+                </span>
+              </div>
+              <div class="h-3 rounded-full overflow-hidden" style="background: var(--nb-surface-alt);">
+                <div
+                  class="h-full rounded-full"
+                  style=${`width:${pct}%; background: linear-gradient(90deg, var(--nb-pink), var(--nb-yellow), var(--nb-mint)); transition: width 260ms ease;`}
+                ></div>
+              </div>
+            </div>
+
+            <a
+              href=${`/trick/${nextTrick.id}`}
+              class="nb-btn nb-btn-ink nb-btn-sm nb-btn-pill shrink-0"
+              @click=${(e: Event) => {
+                e.preventDefault();
+                soundEngine.playPop();
+                router.navigate({ view: 'trick', id: nextTrick.id });
+              }}
+            >
+              ${studiedTotal < ALL_TRICKS.length
+                ? `Next: #${String(nextTrick.number).padStart(2, '0')} ${nextTrick.title} →`
+                : 'Revisit #01 →'}
+            </a>
           </section>
 
           <!-- Bookmarks -->
@@ -166,8 +178,9 @@ export function mountToolkitView(container: HTMLElement): () => void {
                 `
               : html`
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    ${bookmarks.map(
-                      (t) => html`
+                    ${bookmarks.map((t) => {
+                      const palette = BADGE_PALETTE[t.badge];
+                      return html`
                         <a
                           href=${`/trick/${t.id}`}
                           class="nb-card-interactive p-4 flex flex-col gap-1.5"
@@ -178,20 +191,25 @@ export function mountToolkitView(container: HTMLElement): () => void {
                         >
                           <div class="flex items-center justify-between">
                             <span class="font-mono text-xs font-semibold" style="color: var(--nb-muted);">#${String(t.number).padStart(2, '0')}</span>
-                            <span class="nb-badge nb-badge-yellow">${t.badge}</span>
+                            <span
+                              class="nb-badge"
+                              style=${`background:${palette.softBg}; color:${palette.softText}; border-color: transparent;`}
+                            >
+                              ${t.badge}
+                            </span>
                           </div>
                           <div class="font-bold text-base">${t.title}</div>
-                          <div class="text-xs" style="color: var(--nb-muted);">${t.subtitle}</div>
+                          <div class="text-xs" style="color: var(--nb-muted);">${renderRichText(t.subtitle)}</div>
                         </a>
-                      `,
-                    )}
+                      `;
+                    })}
                   </div>
                 `}
           </section>
 
           <!-- Reusable Copy-Ready Snippets -->
           <section>
-            <h2 class="ww-display text-2xl font-bold mb-4">Copy-Ready Production Snippets</h2>
+            <h2 class="ww-display text-2xl font-bold mb-4">Copy-Ready Helper Snippets</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
               ${SNIPPETS.map(
                 (s) => html`
@@ -213,7 +231,10 @@ export function mountToolkitView(container: HTMLElement): () => void {
                             copiedId = s.id;
                             soundEngine.playSuccess();
                             paint();
-                            window.setTimeout(() => { copiedId = null; paint(); }, 1500);
+                            window.setTimeout(() => {
+                              copiedId = null;
+                              paint();
+                            }, 1500);
                           } catch {}
                         }}
                       >
@@ -221,7 +242,7 @@ export function mountToolkitView(container: HTMLElement): () => void {
                       </button>
                     </div>
                     <p class="px-4 pt-3 pb-2.5 text-xs m-0" style="color: var(--nb-muted);">${s.description}</p>
-                    <pre class="m-0 p-4 bg-[#1c172e] text-[#faf6ee] font-mono text-xs overflow-x-auto flex-1">${s.code}</pre>
+                    <pre class="m-0 p-4 bg-[#0c0c0f] text-[#fafafa] font-mono text-xs overflow-x-auto flex-1">${s.code}</pre>
                   </article>
                 `,
               )}

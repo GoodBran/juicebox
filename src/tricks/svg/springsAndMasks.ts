@@ -7,7 +7,6 @@ export const svgSpringsAndMasksTricks: TrickDefinition[] = [
   {
     id: 'reusable-path-data',
     number: 19,
-    track: 'svg',
     title: 'Reusable Paths & IDs',
     subtitle: 'Share one `<path>` across multiple dashed rainbow layers using `<defs>`/`<use>`—without ID collisions.',
     badge: 'QUICK WIN',
@@ -19,29 +18,6 @@ export const svgSpringsAndMasksTricks: TrickDefinition[] = [
       'Define complex geometry once in `<defs><path id="arc" .../></defs>` and reuse with `<use href="#arc"/>`.',
       'Staggering `stroke-dasharray` and `stroke-dashoffset` animation speeds creates hypnotic rainbow bands.',
       'Warning: SVG `id` attributes are global across the entire page—always namespace or use `useId()`.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Vercel',
-        where: 'Animated edge-network & deployment beams',
-        detail:
-          'Declares each curved connector path once in `<defs>` and layers a soft glowing base `<use>` beneath an animated dashed pulse `<use>` sharing the exact same coordinates.',
-        url: 'https://vercel.com',
-      },
-      {
-        product: 'ClickHouse',
-        where: 'Multi-layer animated data pipeline diagrams',
-        detail:
-          'Reuses a single `<path>` across track, halo, and moving data-packet strokes while generating unique IDs per diagram so multiple SVGs on a page never collide.',
-        url: 'https://clickhouse.com',
-      },
-      {
-        product: 'React useId() Icon Systems',
-        where: 'Multi-instance SVG badges & charts',
-        detail:
-          'Design systems scope `<defs>`, `<linearGradient>`, and `<mask>` IDs with React’s `useId()` so rendering the same icon twice never hijacks another instance’s fill or clip.',
-        url: 'https://react.dev/reference/react/useId',
-      },
     ],
     tags: ['svg', 'defs', 'use', 'unique-ids', 'react', 'quick-win'],
     hasAutoMotion: true,
@@ -93,7 +69,7 @@ export function RainbowArc() {
       ];
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-4">
-          <div class="rounded-2xl border border-white/15 bg-[#1E1A30]/75 px-6 py-4 shadow-[0_12px_28px_rgba(0,0,0,0.32)]">
+          <div class="rounded-2xl border border-white/15 bg-[#141418]/75 px-6 py-4 shadow-[0_12px_28px_rgba(0,0,0,0.32)]">
             <svg viewBox="0 0 260 175" class="w-72 h-48 overflow-visible" fill="none">
               <defs>
                 <path id="${uid}" d="M 30 140 A 100 100 0 0 1 230 140"/>
@@ -155,7 +131,6 @@ export function RainbowArc() {
   {
     id: 'self-drawing-trick',
     number: 20,
-    track: 'svg',
     title: 'Self-Drawing Paths',
     subtitle: 'Make signatures, swoops, progress rings, and neon wires draw themselves using `pathLength="1"`.',
     badge: 'CORE',
@@ -167,29 +142,6 @@ export function RainbowArc() {
       'Add `pathLength="1"` directly on `<path>` or `<circle>` to skip measuring pixel length in JS.',
       'Use `stroke-dasharray: 1.05` (slightly > 1) to prevent subpixel tip peeking at 0%.',
       'Works for handwritten swoops, circular progress gauges, and electrical current pulses.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'ClickHouse',
-        where: 'Homepage self-drawing architecture diagrams',
-        detail:
-          'Normalizes curved schematic wires with `pathLength="1"` so every connector path draws cleanly on scroll without hand-measuring pixel lengths in JavaScript.',
-        url: 'https://clickhouse.com',
-      },
-      {
-        product: 'Stripe Connect',
-        where: 'Interactive payment-flow connector walkthroughs',
-        detail:
-          'Strokes curved routes between customer, platform, and merchant nodes by animating `stroke-dashoffset` from `1` to `0` for crisp directional storytelling.',
-        url: 'https://stripe.com/connect',
-      },
-      {
-        product: 'Apple Pay & Checkout',
-        where: 'Self-drawing confirmation checkmarks',
-        detail:
-          'Sequentially strokes a circular ring followed by an inner checkmark path using normalized `stroke-dashoffset` to deliver immediate, satisfying confirmation.',
-        url: 'https://www.apple.com/apple-pay/',
-      },
     ],
     tags: ['svg', 'self-drawing', 'stroke-dasharray', 'stroke-dashoffset', 'pathLength'],
     controls: [
@@ -238,7 +190,7 @@ document.getElementById('go').addEventListener('click', () => {
       const uid = `draw-${Math.random().toString(36).slice(2, 7)}`;
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-4 w-full">
-          <div class="w-full max-w-md rounded-2xl border border-white/15 bg-[#1E1A30]/75 px-5 py-3 shadow-[0_12px_28px_rgba(0,0,0,0.32)] flex items-center justify-center">
+          <div class="w-full max-w-md rounded-2xl border border-white/15 bg-[#141418]/75 px-5 py-3 shadow-[0_12px_28px_rgba(0,0,0,0.32)] flex items-center justify-center">
             <svg viewBox="0 0 340 160" class="w-full h-44 overflow-visible" fill="none" data-svg></svg>
           </div>
           <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm nb-btn-pill" data-replay>✎ Replay Self-Draw</button>
@@ -352,7 +304,6 @@ document.getElementById('go').addEventListener('click', () => {
   {
     id: 'spring-physics-intuition',
     number: 21,
-    track: 'svg',
     title: 'Spring Physics Intuition',
     subtitle: 'Feel how `stiffness`, `damping`, and `mass` replace rigid durations with organic, interruptible physics.',
     badge: 'CORE',
@@ -365,29 +316,6 @@ document.getElementById('go').addEventListener('click', () => {
       'Damping ↑ = less oscillation (damping ratio ≥ 1 = zero overshoot).',
       'Mass ↑ = sluggish start, heavier overshoot, longer settle time.',
     ],
-    realWorldExamples: [
-      {
-        product: 'Apple iOS Dynamic Island & Sheets',
-        where: 'Interruptible gesture detents & morphs',
-        detail:
-          'Every swipe-up home transition, sheet snap, and Dynamic Island expansion uses a velocity-preserving spring so grabbing or reversing mid-flight feels natural.',
-        url: 'https://developer.apple.com/videos/play/wwdc2023/10158/',
-      },
-      {
-        product: 'Linear',
-        where: 'Command palette, issue drawers & drag lists',
-        detail:
-          'Applies tuned high-stiffness springs to drawers and reordered rows so rapid keyboard or mouse interrupts redirect momentum cleanly without jitter.',
-        url: 'https://linear.app',
-      },
-      {
-        product: 'Raycast',
-        where: 'Quick-launch overlays & panel transitions',
-        detail:
-          'Balances stiffness and damping near critical damping so utility panels snap into place responsively without sluggish easing curves or excessive bounce.',
-        url: 'https://www.raycast.com',
-      },
-    ],
     tags: ['springs', 'physics', 'stiffness', 'damping', 'mass', 'rk4'],
     controls: [
       { type: 'range', key: 'stiffness', label: 'Stiffness (k)', min: 40, max: 600, step: 10, defaultValue: 220 },
@@ -398,7 +326,7 @@ document.getElementById('go').addEventListener('click', () => {
     code: {
       html: `<div class="track"><div class="mass" id="mass"></div></div>
 <button id="go" style="margin-top:16px">Launch Real Physics Spring</button>`,
-      css: `.track { width: 280px; height: 64px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.18); background: #1E1A30; position: relative; padding: 11px; }
+      css: `.track { width: 280px; height: 64px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.18); background: #141418; position: relative; padding: 11px; }
 .mass { width: 40px; height: 40px; border-radius: 12px; background: #FBBF24; box-shadow: 0 6px 16px rgba(251,191,36,0.35); }`,
       js: `const el = document.getElementById('mass');
 let x = 0, v = 0, target = 0;
@@ -434,7 +362,7 @@ requestAnimationFrame(tick);`,
               GO
             </button>
           </div>
-          <svg viewBox="0 0 320 110" class="w-full h-28 rounded-2xl border border-white/15 bg-[#1E1A30]/85 shadow-[inset_0_2px_8px_rgba(0,0,0,0.32)]" data-plot>
+          <svg viewBox="0 0 320 110" class="w-full h-28 rounded-2xl border border-white/15 bg-[#141418]/85 shadow-[inset_0_2px_8px_rgba(0,0,0,0.32)]" data-plot>
             <line x1="0" y1="95" x2="320" y2="95" stroke="rgba(250,247,240,0.1)"/>
             <line x1="0" y1="35" x2="320" y2="35" stroke="rgba(251,191,36,0.32)" stroke-dasharray="4 4"/>
             <text x="8" y="29" fill="rgba(250,247,240,0.62)" font-size="10" font-family="monospace">target (1.0)</text>
@@ -534,7 +462,6 @@ requestAnimationFrame(tick);`,
   {
     id: 'css-linear-springs',
     number: 22,
-    track: 'svg',
     title: 'CSS linear() Springs',
     subtitle: 'Bake real spring physics into pure CSS with `@supports`, `--spring-*-time`, and understand its interrupt limit.',
     badge: 'QUICK WIN',
@@ -546,29 +473,6 @@ requestAnimationFrame(tick);`,
       'Always store BOTH `--spring-name` and `--spring-name-time` together—duration is baked into the curve!',
       'Provide a `cubic-bezier()` fallback before `@supports (animation-timing-function: linear(0, 1))`.',
       'Never apply bouncy `linear()` to `opacity` (values > 1 or < 0 cause abrupt clamping).',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Sonner & Vercel Toasts',
-        where: 'Spring-eased notification stacks',
-        detail:
-          'Fire-and-forget toast entrances and dismissals get snappy spring overshoot directly in CSS without spinning up a JavaScript physics loop for every alert.',
-        url: 'https://sonner.emilkowal.ski',
-      },
-      {
-        product: 'Open Props',
-        where: 'Zero-JS CSS design-system spring tokens',
-        detail:
-          'Ships pre-baked `--ease-spring-1` through `--ease-spring-5` `linear()` tokens with progressive `@supports` fallbacks for buttons, badges, and micro-transitions.',
-        url: 'https://open-props.style',
-      },
-      {
-        product: 'Linear Easing Generator',
-        where: 'Baked CSS spring micro-interactions',
-        detail:
-          'Design engineers export physics curves and matching `--spring-*-time` tokens into CSS variables for popovers, tooltips, and playful toggle switches.',
-        url: 'https://linear-easing-generator.netlify.app',
-      },
     ],
     tags: ['linear()', 'springs', 'css', '@supports', 'toast', 'quick-win'],
     controls: [
@@ -671,7 +575,6 @@ document.getElementById('pop').addEventListener('click', () => {
   {
     id: 'svg-transforms-origin',
     number: 23,
-    track: 'svg',
     title: 'SVG Transform Origin',
     subtitle: 'Fix the infamous SVG origin bug where `rotate()` orbits the top-left corner `(0, 0)` instead of spinning in place.',
     badge: 'GOTCHA',
@@ -683,29 +586,6 @@ document.getElementById('pop').addEventListener('click', () => {
       'Always pair `transform-box: fill-box;` with `transform-origin: center;` on animated SVG children.',
       'Wrap multi-shape icons in `<g>` and apply `transform-box: fill-box` to the group to rotate them together.',
       'Toggle Naive vs. Fixed below and watch the marigold origin crosshair!',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Tinkersynth & Rive',
-        where: 'Interactive SVG gears, dials & generative toys',
-        detail:
-          'Rotating individual cogs and levers inside a shared `<svg>` canvas depends on `transform-box: fill-box; transform-origin: center;` so parts spin on their own axles.',
-        url: 'https://rive.app',
-      },
-      {
-        product: 'Notion & Slack',
-        where: 'Sidebar disclosure chevrons & rotating toggles',
-        detail:
-          'Nested `<path>` carets inside tree toggles rotate 90° smoothly in place by scoping their transform reference box to `fill-box`.',
-        url: 'https://www.notion.so',
-      },
-      {
-        product: 'GitHub Octicons',
-        where: 'Spinning sync & settings indicators',
-        detail:
-          'Multi-element SVG spinners wrap child paths in a `<g>` with `transform-box: fill-box` so `rotate(360deg)` turns symmetrically instead of orbiting `(0, 0)`.',
-        url: 'https://primer.style/octicons/',
-      },
     ],
     tags: ['svg', 'transform-box', 'fill-box', 'transform-origin', 'gotcha'],
     hasNaiveMode: true,
@@ -720,7 +600,7 @@ document.getElementById('pop').addEventListener('click', () => {
       html: `<svg viewBox="0 0 220 160" width="240" height="175">
   <rect class="star" x="80" y="50" width="60" height="60" rx="14" fill="#FBBF24" stroke="#261605" stroke-width="3"/>
 </svg>`,
-      css: `svg { border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: #1E1A30; }
+      css: `svg { border-radius: 16px; border: 1px solid rgba(255,255,255,0.16); background: #141418; }
 .star {
   /* Without fill-box, this orbits the top-left (0,0) corner! */
   transform-box: fill-box;
@@ -736,7 +616,7 @@ document.getElementById('pop').addEventListener('click', () => {
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-4">
-          <svg viewBox="0 0 280 200" class="w-72 h-52 rounded-2xl border border-white/15 bg-[#1E1A30]/85 shadow-[inset_0_2px_10px_rgba(0,0,0,0.35),0_10px_24px_rgba(0,0,0,0.3)] overflow-visible">
+          <svg viewBox="0 0 280 200" class="w-72 h-52 rounded-2xl border border-white/15 bg-[#141418]/85 shadow-[inset_0_2px_10px_rgba(0,0,0,0.35),0_10px_24px_rgba(0,0,0,0.3)] overflow-visible">
             <line x1="0" y1="100" x2="280" y2="100" stroke="rgba(250,247,240,0.08)" stroke-dasharray="4 4"/>
             <line x1="145" y1="0" x2="145" y2="200" stroke="rgba(250,247,240,0.08)" stroke-dasharray="4 4"/>
             <circle cx="145" cy="100" r="44" fill="none" stroke="rgba(192,132,252,0.18)" stroke-dasharray="4 4"/>
@@ -753,7 +633,7 @@ document.getElementById('pop').addEventListener('click', () => {
               <line x1="0" y1="-15" x2="0" y2="15" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
             </g>
           </svg>
-          <p class="font-mono text-xs text-[#FAF7F0]/80 m-0 text-center max-w-md px-3.5 py-2 rounded-xl border border-white/15 bg-[#1E1A30]/75" data-note></p>
+          <p class="font-mono text-xs text-[#FAF7F0]/80 m-0 text-center max-w-md px-3.5 py-2 rounded-xl border border-white/15 bg-[#141418]/75" data-note></p>
         </div>
       `;
       const shape = ctx.container.querySelector<SVGGElement>('[data-shape]')!;
@@ -797,7 +677,6 @@ document.getElementById('pop').addEventListener('click', () => {
   {
     id: 'svg-masks-gotchas',
     number: 24,
-    track: 'svg',
     title: 'SVG Masks & Filters',
     subtitle: 'Luminance masks (white reveals, black hides), Filling Heart, Popping Ring, `maskUnits` gotcha, and SVG filters.',
     badge: 'CORE',
@@ -809,29 +688,6 @@ document.getElementById('pop').addEventListener('click', () => {
       'Inside `<mask>`: `fill="white"` = visible, `fill="black"` = punched out (invisible).',
       'For Popping Circle Revisited: a white outer circle with a growing black inner circle creates a shrinking-stroke ring without animating `border-width`!',
       'Zero-height `<line>` disappears under default `objectBoundingBox` masks — use `maskUnits="userSpaceOnUse"`.',
-    ],
-    realWorldExamples: [
-      {
-        product: 'Josh W. Comeau',
-        where: 'Interactive liquid-filling heart "Like" button',
-        detail:
-          'Slides a white rectangle upward inside an SVG `<mask>` on every click to fill a heart icon smoothly from bottom to top with zero edge bleed.',
-        url: 'https://www.joshwcomeau.com',
-      },
-      {
-        product: 'Apple Music & Spotify',
-        where: 'Liquid waveform & synced progress reveals',
-        detail:
-          'Applies luminance masks over crisp vector waveforms and scrub bars so active color sweeps cleanly across intricate shapes at 60fps.',
-        url: 'https://music.apple.com',
-      },
-      {
-        product: 'X / Twitter Like Burst',
-        where: 'Hollow popping circle ring animation',
-        detail:
-          'Punches a growing black inner circle out of an expanding white disc inside `<mask>`, thinning the ring smoothly on the compositor without animating `border-width`.',
-        url: 'https://x.com',
-      },
     ],
     tags: ['svg', 'mask', 'maskUnits', 'filter', 'textPath', 'gotcha'],
     controls: [
@@ -860,7 +716,7 @@ document.getElementById('pop').addEventListener('click', () => {
   </defs>
   <!-- Outline behind -->
   <path d="M60 104 C20 78 10 50 18 32 C26 14 48 16 60 34 C72 16 94 14 102 32 C110 50 100 78 60 104 Z"
-        fill="#282242" stroke="#FAF7F0" stroke-width="5"/>
+        fill="#1E1E24" stroke="#FAF7F0" stroke-width="5"/>
   <!-- Masked liquid fill -->
   <path d="M60 104 C20 78 10 50 18 32 C26 14 48 16 60 34 C72 16 94 14 102 32 C110 50 100 78 60 104 Z"
         fill="#FB7185" mask="url(#heart-fill)"/>
@@ -877,10 +733,10 @@ setInterval(() => {
       const uid = `msk-${Math.random().toString(36).slice(2, 7)}`;
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-4 w-full">
-          <div class="w-full max-w-sm rounded-2xl border border-white/15 bg-[#1E1A30]/75 px-4 py-2 shadow-[inset_0_2px_10px_rgba(0,0,0,0.3),0_12px_28px_rgba(0,0,0,0.3)] flex items-center justify-center">
+          <div class="w-full max-w-sm rounded-2xl border border-white/15 bg-[#141418]/75 px-4 py-2 shadow-[inset_0_2px_10px_rgba(0,0,0,0.3),0_12px_28px_rgba(0,0,0,0.3)] flex items-center justify-center">
             <svg viewBox="0 0 260 180" class="w-full h-52 overflow-visible" data-svg></svg>
           </div>
-          <p class="font-mono text-xs text-[#FAF7F0]/80 m-0 text-center max-w-md px-3.5 py-2 rounded-xl border border-white/15 bg-[#1E1A30]/75" data-note></p>
+          <p class="font-mono text-xs text-[#FAF7F0]/80 m-0 text-center max-w-md px-3.5 py-2 rounded-xl border border-white/15 bg-[#141418]/75" data-note></p>
         </div>
       `;
       const svg = ctx.container.querySelector<SVGSVGElement>('[data-svg]')!;
@@ -909,7 +765,7 @@ setInterval(() => {
             </defs>
             <g transform="translate(70, 26)" filter="url(#${uid}-heart-glow)">
               <path d="M60 116 C14 86 2 52 12 30 C22 8 46 10 60 32 C74 10 98 8 108 30 C118 52 106 86 60 116 Z"
-                    fill="#282242" stroke="#FAF7F0" stroke-width="4.5" stroke-linejoin="round"/>
+                    fill="#1E1E24" stroke="#FAF7F0" stroke-width="4.5" stroke-linejoin="round"/>
               <path d="M60 116 C14 86 2 52 12 30 C22 8 46 10 60 32 C74 10 98 8 108 30 C118 52 106 86 60 116 Z"
                     fill="url(#${uid}-heart-grad)" mask="url(#${uid}-h)"/>
               <path d="M 24 38 C 28 24 40 22 47 28" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="3.5" stroke-linecap="round"/>

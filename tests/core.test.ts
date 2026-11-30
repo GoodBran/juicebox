@@ -85,9 +85,9 @@ describe('SVG path command parser', () => {
 });
 
 describe('SPA router & sandbox builder', () => {
-  it('parses clean paths and legacy hash paths', () => {
+  it('parses clean paths, legacy hash paths, and falls back legacy /track/* to home', () => {
     expect(parseRoute('/')).toEqual({ view: 'home' });
-    expect(parseRoute('/track/svg')).toEqual({ view: 'track', track: 'svg' });
+    expect(parseRoute('/track/svg')).toEqual({ view: 'home' });
     expect(parseRoute('/trick/boops')).toEqual({ view: 'trick', id: 'boops' });
     expect(parseRoute('/', '#/arcade/spring-baker')).toEqual({
       view: 'arcade',

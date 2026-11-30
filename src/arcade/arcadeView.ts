@@ -204,7 +204,7 @@ function mountMatchCurveGame(host: HTMLElement): () => void {
             <h2 class="text-sm font-mono font-bold uppercase m-0 self-start">Drag Control Handles (P1 & P2)</h2>
             <svg
               viewBox="-25 -95 250 380"
-              class="w-full max-w-xs h-80 rounded-2xl border border-white/10 bg-[#1E1A30] select-none touch-none cursor-crosshair"
+              class="w-full max-w-xs h-80 rounded-2xl border border-white/10 bg-[#141418] select-none touch-none cursor-crosshair"
               data-curve-svg
               @pointermove=${onPointerMove}
               @pointerup=${() => (dragging = null)}
@@ -240,7 +240,7 @@ function mountMatchCurveGame(host: HTMLElement): () => void {
                 cy=${g1.sy}
                 r="11"
                 fill="#38BDF8"
-                stroke="#1E1A30"
+                stroke="#141418"
                 stroke-width="2.5"
                 style="cursor: grab;"
                 @pointerdown=${(e: PointerEvent) => {
@@ -253,7 +253,7 @@ function mountMatchCurveGame(host: HTMLElement): () => void {
                 cy=${g2.sy}
                 r="11"
                 fill="#34D399"
-                stroke="#1E1A30"
+                stroke="#141418"
                 stroke-width="2.5"
                 style="cursor: grab;"
                 @pointerdown=${(e: PointerEvent) => {
@@ -377,11 +377,11 @@ function mountPathStepper(host: HTMLElement): () => void {
                             stroke-width=${strokeW * 0.6}
                             stroke-dasharray=${`${strokeW} ${strokeW}`}
                           />
-                          <circle cx=${cp.x} cy=${cp.y} r=${dotR} fill="#FBBF24" stroke="#1E1A30" stroke-width=${strokeW * 0.35}/>
+                          <circle cx=${cp.x} cy=${cp.y} r=${dotR} fill="#FBBF24" stroke="#141418" stroke-width=${strokeW * 0.35}/>
                         `,
                       )}
-                      <circle cx=${current.from.x} cy=${current.from.y} r=${dotR * 0.85} fill="#34D399" stroke="#1E1A30" stroke-width=${strokeW * 0.3}/>
-                      <circle cx=${current.to.x} cy=${current.to.y} r=${dotR * 1.15} fill="#FB7185" stroke="#1E1A30" stroke-width=${strokeW * 0.35}/>
+                      <circle cx=${current.from.x} cy=${current.from.y} r=${dotR * 0.85} fill="#34D399" stroke="#141418" stroke-width=${strokeW * 0.3}/>
+                      <circle cx=${current.to.x} cy=${current.to.y} r=${dotR * 1.15} fill="#FB7185" stroke="#141418" stroke-width=${strokeW * 0.35}/>
                     `
                   : ''}
               </svg>
@@ -558,11 +558,11 @@ function mountSpringBaker(host: HTMLElement): () => void {
               </button>
             </div>
 
-            <div class="h-16 rounded-2xl border border-white/10 bg-[#1E1A30] p-2.5 flex items-center">
+            <div class="h-16 rounded-2xl border border-white/10 bg-[#141418] p-2.5 flex items-center">
               <div class="w-10 h-10 rounded-xl bg-[#34D399] shadow-md" data-baked-puck></div>
             </div>
 
-            <svg viewBox="0 0 320 120" class="w-full h-32 rounded-2xl border border-white/10 bg-[#1E1A30]">
+            <svg viewBox="0 0 320 120" class="w-full h-32 rounded-2xl border border-white/10 bg-[#141418]">
               <line x1="0" y1="35" x2="320" y2="35" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 4"/>
               <path d=${pathD} fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
             </svg>
@@ -841,8 +841,8 @@ function mountSwoopBuilder(host: HTMLElement): () => void {
                   />
                   <line x1="0" y1="90" x2=${c1x} y2=${c1y} stroke="#FB7185" stroke-width="1.5" stroke-dasharray="4 4"/>
                   <line x1="400" y1="50" x2=${c2x} y2=${c2y} stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4"/>
-                  <circle cx=${c1x} cy=${c1y} r="6" fill="#FB7185" stroke="#1E1A30" stroke-width="2"/>
-                  <circle cx=${c2x} cy=${c2y} r="6" fill="#38BDF8" stroke="#1E1A30" stroke-width="2"/>
+                  <circle cx=${c1x} cy=${c1y} r="6" fill="#FB7185" stroke="#141418" stroke-width="2"/>
+                  <circle cx=${c2x} cy=${c2y} r="6" fill="#38BDF8" stroke="#141418" stroke-width="2"/>
                 </svg>
                 <div class="p-4 bg-[#FAF7F0] text-[#241E2E] font-bold text-sm">Next Section Below</div>
               </div>

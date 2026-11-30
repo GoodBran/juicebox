@@ -1,6 +1,38 @@
-export type TrackId = 'particles' | 'svg' | 'design';
-
 export type TrickBadge = 'CORE' | 'QUICK WIN' | 'GOTCHA' | 'CAPSTONE' | 'CRAFT';
+
+export interface BadgePalette {
+  softBg: string;
+  softText: string;
+  accent: string;
+}
+
+export const BADGE_PALETTE: Record<TrickBadge, BadgePalette> = {
+  CORE: {
+    softBg: 'var(--ww-amber-soft)',
+    softText: 'var(--ww-amber-ink)',
+    accent: 'var(--nb-yellow)',
+  },
+  'QUICK WIN': {
+    softBg: 'var(--ww-emerald-soft)',
+    softText: 'var(--ww-emerald-ink)',
+    accent: 'var(--nb-mint)',
+  },
+  GOTCHA: {
+    softBg: 'var(--ww-coral-soft)',
+    softText: 'var(--ww-coral-ink)',
+    accent: 'var(--nb-pink)',
+  },
+  CAPSTONE: {
+    softBg: 'var(--ww-violet-soft)',
+    softText: 'var(--ww-violet-ink)',
+    accent: 'var(--nb-violet)',
+  },
+  CRAFT: {
+    softBg: 'var(--ww-sky-soft)',
+    softText: 'var(--ww-sky-ink)',
+    accent: 'var(--nb-cyan)',
+  },
+};
 
 export interface RangeControl {
   type: 'range';
@@ -75,24 +107,37 @@ export interface StageContext {
   onUpdate(handler: (state: StageState) => void): void;
 }
 
-export interface RealWorldExample {
-  product: string;
-  where: string;
+export interface TechniqueStep {
+  label: string;
   detail: string;
-  url?: string;
+}
+
+export interface HowItWorksGuide {
+  /** Memorable one-line mental model headline */
+  ideaHeadline: string;
+  /** Deeper explanation of the underlying intuition / why the naive approach fails */
+  ideaBody: string;
+  /** Name of the core mechanism / technique */
+  techniqueTitle: string;
+  /** Optional concise mathematical formula or CSS/DOM rule */
+  formula?: string;
+  /** Ordered mechanical breakdown of how the browser executes the core technique */
+  steps: TechniqueStep[];
+  /** Caption explaining what to notice in the accompanying technical illustration */
+  illustrationCaption: string;
+  /** Subtle edge cases, browser quirks, or physics tradeoffs */
+  pitfalls: string[];
 }
 
 export interface TrickDefinition {
   id: string;
   number: number;
-  track: TrackId;
   title: string;
   subtitle: string;
   badge: TrickBadge;
   summary: string;
   whyItWorks: string;
   keyTakeaways: string[];
-  realWorldExamples?: RealWorldExample[];
   tags: string[];
   controls: ControlSpec[];
   hasNaiveMode?: boolean;
@@ -103,54 +148,6 @@ export interface TrickDefinition {
   code: TrickCode;
   mountStage(ctx: StageContext): void;
 }
-
-export interface TrackMeta {
-  id: TrackId;
-  number: string;
-  title: string;
-  shortTitle: string;
-  tagline: string;
-  accent: string;
-  accentText: string;
-  softBg: string;
-  softText: string;
-}
-
-export const TRACKS: TrackMeta[] = [
-  {
-    id: 'particles',
-    number: '01',
-    title: 'Particles & Motion Foundations',
-    shortTitle: 'Particles',
-    tagline: 'DOM lifecycles, transforms, Bézier curves, polar trig, normalization & juice.',
-    accent: 'var(--nb-yellow)',
-    accentText: '#261605',
-    softBg: 'var(--ww-amber-soft)',
-    softText: 'var(--ww-amber-ink)',
-  },
-  {
-    id: 'svg',
-    number: '02',
-    title: 'The Magic of SVG & Springs',
-    shortTitle: 'SVG & Springs',
-    tagline: 'Paths, viewBox, self-drawing strokes, real spring physics, CSS linear() & masks.',
-    accent: 'var(--nb-cyan)',
-    accentText: '#072236',
-    softBg: 'var(--ww-sky-soft)',
-    softText: 'var(--ww-sky-ink)',
-  },
-  {
-    id: 'design',
-    number: '03',
-    title: 'Animation Design Craft & Sound',
-    shortTitle: 'Design & Sound',
-    tagline: 'Boops, button scaling, squash & stretch, nested transforms, staggers & tactile audio.',
-    accent: 'var(--nb-pink)',
-    accentText: '#ffffff',
-    softBg: 'var(--ww-coral-soft)',
-    softText: 'var(--ww-coral-ink)',
-  },
-];
 
 export function getDefaultParams(controls: ControlSpec[]): ControlValues {
   const out: ControlValues = {};
