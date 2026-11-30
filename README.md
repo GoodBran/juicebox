@@ -2,6 +2,8 @@
 
 An interactive web animation workbench to explore, break, and remix **34 JS, CSS, SVG, spring physics, and sound design tricks** — 100% client-side with zero backend.
 
+**Live:** https://juicebox.goodbran.com
+
 ![Juicebox Interactive Animation Workbench](docs/screenshot.png)
 
 ## What's Inside

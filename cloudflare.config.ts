@@ -6,5 +6,8 @@ export default defineConfig({
 		compatibilityDate: "2026-11-01",
 		workersDev: true,
 		assets: { notFoundHandling: "single-page-application" },
+		domains: [
+			"juicebox.goodbran.com",
+		],
 	},
 });
