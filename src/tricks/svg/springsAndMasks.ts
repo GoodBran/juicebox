@@ -1,0 +1,769 @@
+import type { TrickDefinition } from '../../core/types';
+import { bakeLinearSpring, generateSpringCssToken, simulateSpring } from '../../core/springs';
+import { clamp } from '../../core/math';
+
+export const svgSpringsAndMasksTricks: TrickDefinition[] = [
+  // 19. Reusable Path Data & Unique IDs
+  {
+    id: 'reusable-path-data',
+    number: 19,
+    track: 'svg',
+    title: 'Reusable Paths & IDs',
+    subtitle: 'Share one `<path>` across multiple dashed rainbow layers using `<defs>`/`<use>`—without ID collisions.',
+    badge: 'QUICK WIN',
+    summary:
+      'Instead of duplicating a huge `d="..."` string across 5 animated strokes, declare it once inside `<defs>` and instantiate it with `<use href="#id">`. Just remember: SVG IDs are document-global, so duplicate components must generate unique IDs!',
+    whyItWorks:
+      'Each `<use>` inherits the geometry while applying its own `stroke`, `stroke-dasharray`, and `--cycle-duration`. In React or multi-instance components, scope IDs with `useId()` or a counter so two icons don’t hijack each other’s `<defs>` or `<mask>`.',
+    keyTakeaways: [
+      'Define complex geometry once in `<defs><path id="arc" .../></defs>` and reuse with `<use href="#arc"/>`.',
+      'Staggering `stroke-dasharray` and `stroke-dashoffset` animation speeds creates hypnotic rainbow bands.',
+      'Warning: SVG `id` attributes are global across the entire page—always namespace or use `useId()`.',
+    ],
+    tags: ['svg', 'defs', 'use', 'unique-ids', 'react', 'quick-win'],
+    hasAutoMotion: true,
+    controls: [
+      { type: 'range', key: 'speed', label: 'Cycle Speed', min: 0.4, max: 3, step: 0.2, defaultValue: 1.2, unit: '×' },
+      { type: 'range', key: 'strokeWidth', label: 'Stroke Width', min: 4, max: 18, step: 1, defaultValue: 10, unit: 'px' },
+    ],
+    code: {
+      html: `<svg viewBox="0 0 240 160" width="260" height="175" fill="none">
+  <defs>
+    <path id="rainbow-arc" d="M 30 130 A 90 90 0 0 1 210 130" />
+  </defs>
+  <use href="#rainbow-arc" class="band" stroke="#FF3D8B" stroke-dasharray="70 220" style="--dur: 2.2s"/>
+  <use href="#rainbow-arc" class="band" stroke="#FFE500" stroke-dasharray="55 235" style="--dur: 2.9s"/>
+  <use href="#rainbow-arc" class="band" stroke="#00E5FF" stroke-dasharray="65 225" style="--dur: 3.6s"/>
+  <use href="#rainbow-arc" class="band" stroke="#00E676" stroke-dasharray="45 245" style="--dur: 4.3s"/>
+</svg>`,
+      css: `.band {
+  stroke-width: 12;
+  stroke-linecap: round;
+  animation: cycle var(--dur) linear infinite;
+}
+@keyframes cycle {
+  to { stroke-dashoffset: -290; }
+}`,
+      js: `console.log('All 4 bands share a single <path id="rainbow-arc"> inside <defs>!');`,
+      react: `import { useId } from 'react';
+
+export function RainbowArc() {
+  const id = useId(); // Prevents SVG ID collision when rendered multiple times!
+  return (
+    <svg viewBox="0 0 240 160" fill="none">
+      <defs>
+        <path id={id} d="M 30 130 A 90 90 0 0 1 210 130" />
+      </defs>
+      <use href={\`#\${id}\`} stroke="#FF3D8B" strokeDasharray="70 220" />
+      <use href={\`#\${id}\`} stroke="#00E5FF" strokeDasharray="55 235" />
+    </svg>
+  );
+}`,
+    },
+    mountStage(ctx) {
+      const uid = `arc-${Math.random().toString(36).slice(2, 7)}`;
+      const bands = [
+        { color: '#FF3D8B', dash: '85 245', dur: 2400 },
+        { color: '#FFE500', dash: '65 265', dur: 3100 },
+        { color: '#00E5FF', dash: '75 255', dur: 3800 },
+        { color: '#00E676', dash: '50 280', dur: 4500 },
+      ];
+      ctx.container.innerHTML = `
+        <div class="flex flex-col items-center gap-4">
+          <svg viewBox="0 0 260 175" class="w-72 h-48 overflow-visible" fill="none">
+            <defs>
+              <path id="${uid}" d="M 30 140 A 100 100 0 0 1 230 140"/>
+            </defs>
+            <use href="#${uid}" stroke="rgba(255,255,255,0.12)" stroke-width="14" stroke-linecap="round"/>
+            ${bands
+              .map(
+                (b, i) =>
+                  `<use href="#${uid}" data-band="${i}" stroke="${b.color}" stroke-dasharray="${b.dash}" stroke-linecap="round"/>`,
+              )
+              .join('')}
+          </svg>
+          <span class="font-mono text-xs text-white/75">Single <code>&lt;path id="${uid}"&gt;</code> instanced 5 times via <code>&lt;use&gt;</code></span>
+        </div>
+      `;
+
+      const els = Array.from(ctx.container.querySelectorAll<SVGUseElement>('[data-band]'));
+      const anims = els.map((el, i) =>
+        el.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -330 }], {
+          duration: bands[i].dur,
+          iterations: Infinity,
+          easing: 'linear',
+        }),
+      );
+
+      const sync = () => {
+        const st = ctx.getState();
+        const sw = Number(st.params.strokeWidth);
+        const speed = Number(st.params.speed);
+        els.forEach((el) => el.setAttribute('stroke-width', String(sw)));
+        anims.forEach((a) => {
+          a.playbackRate = speed * st.timeScale;
+          if (st.paused || st.reducedMotion) a.pause();
+          else a.play();
+        });
+        ctx.setMetric('Unique Def ID', `#${uid}`);
+        ctx.setMetric('Active Layers', '4 animated + 1 track');
+      };
+
+      ctx.onUpdate(sync);
+      ctx.onCleanup(() => anims.forEach((a) => a.cancel()));
+      sync();
+    },
+  },
+
+  // 20. Self-Drawing Path Trick
+  {
+    id: 'self-drawing-trick',
+    number: 20,
+    track: 'svg',
+    title: 'Self-Drawing Paths',
+    subtitle: 'Make signatures, swoops, progress rings, and neon wires draw themselves using `pathLength="1"`.',
+    badge: 'CORE',
+    summary:
+      'Arguably the most iconic SVG animation trick: set a single giant dash equal to the path’s length (`stroke-dasharray`), offset it completely out of sight (`stroke-dashoffset`), then animate `stroke-dashoffset` down to `0`.',
+    whyItWorks:
+      'Instead of calling `path.getTotalLength()` in JavaScript for every shape, adding `pathLength="1"` tells the browser to normalize the path’s length to `1`—so `stroke-dasharray: 1` and `stroke-dashoffset: 1 → 0` works identically for *every* path!',
+    keyTakeaways: [
+      'Add `pathLength="1"` directly on `<path>` or `<circle>` to skip measuring pixel length in JS.',
+      'Use `stroke-dasharray: 1.05` (slightly > 1) to prevent subpixel tip peeking at 0%.',
+      'Works for handwritten swoops, circular progress gauges, and electrical current pulses.',
+    ],
+    tags: ['svg', 'self-drawing', 'stroke-dasharray', 'stroke-dashoffset', 'pathLength'],
+    controls: [
+      {
+        type: 'select',
+        key: 'demo',
+        label: 'Scene Preset',
+        defaultValue: 'swoop',
+        options: [
+          { value: 'swoop', label: 'Signature Swoop' },
+          { value: 'progress', label: 'Circular Progress Gauge' },
+          { value: 'wiring', label: 'Electrical Wiring Pulse' },
+        ],
+      },
+      { type: 'range', key: 'progress', label: 'Manual Scrub', min: 0, max: 100, step: 1, defaultValue: 100, unit: '%' },
+      { type: 'range', key: 'duration', label: 'Draw Duration', min: 400, max: 2600, step: 100, defaultValue: 1200, unit: 'ms' },
+      { type: 'action', key: 'redraw', label: '✎ Re-Draw Path' },
+    ],
+    code: {
+      html: `<svg viewBox="0 0 280 120" width="280" height="120" fill="none">
+  <!-- Background track -->
+  <path d="M 20 90 C 60 15, 110 15, 130 65 S 195 105, 260 25"
+        stroke="rgba(17,17,17,0.16)" stroke-width="10" stroke-linecap="round"/>
+  <!-- Self-drawing foreground using pathLength="1" -->
+  <path id="draw" pathLength="1"
+        d="M 20 90 C 60 15, 110 15, 130 65 S 195 105, 260 25"
+        stroke="#FF3D8B" stroke-width="10" stroke-linecap="round"/>
+</svg>
+<button id="go" style="margin-top:12px">✎ Draw Again</button>`,
+      css: `#draw {
+  stroke-dasharray: 1.04;
+  stroke-dashoffset: 1.04;
+  animation: drawIn 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes drawIn {
+  to { stroke-dashoffset: 0; }
+}`,
+      js: `const path = document.getElementById('draw');
+document.getElementById('go').addEventListener('click', () => {
+  path.style.animation = 'none';
+  void path.getBoundingClientRect();
+  path.style.animation = '';
+});`,
+    },
+    mountStage(ctx) {
+      ctx.container.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full">
+          <svg viewBox="0 0 340 160" class="w-full max-w-md h-48 overflow-visible" fill="none" data-svg></svg>
+          <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm" data-replay>✎ Replay Self-Draw</button>
+        </div>
+      `;
+      const svg = ctx.container.querySelector<SVGSVGElement>('[data-svg]')!;
+      const btn = ctx.container.querySelector<HTMLButtonElement>('[data-replay]')!;
+      let activeAnim: Animation | null = null;
+      let lastDemo = '';
+
+      const renderScene = (shouldAnimate: boolean) => {
+        const st = ctx.getState();
+        const demo = String(st.params.demo);
+        const pct = Number(st.params.progress);
+        const dur = Math.round(Number(st.params.duration) / st.timeScale);
+
+        if (demo !== lastDemo) {
+          lastDemo = demo;
+          if (demo === 'swoop') {
+            svg.innerHTML = `
+              <path d="M 24 122 C 62 18, 112 22, 132 82 C 150 135, 185 18, 224 72 C 254 115, 286 68, 318 28"
+                    stroke="rgba(255,255,255,0.14)" stroke-width="11" stroke-linecap="round"/>
+              <path data-fg pathLength="1"
+                    d="M 24 122 C 62 18, 112 22, 132 82 C 150 135, 185 18, 224 72 C 254 115, 286 68, 318 28"
+                    stroke="#FFE500" stroke-width="11" stroke-linecap="round"/>
+            `;
+          } else if (demo === 'progress') {
+            svg.innerHTML = `
+              <circle cx="170" cy="80" r="58" stroke="rgba(255,255,255,0.14)" stroke-width="14"/>
+              <circle data-fg pathLength="1" cx="170" cy="80" r="58" stroke="#00E676" stroke-width="14"
+                      stroke-linecap="round" transform="rotate(-90 170 80)"/>
+              <text data-pct x="170" y="88" text-anchor="middle" fill="#FAF7EE" font-family="monospace" font-size="26" font-weight="700">${pct}%</text>
+            `;
+          } else {
+            svg.innerHTML = `
+              <path d="M 20 80 L 90 80 L 115 35 L 155 125 L 195 35 L 235 125 L 260 80 L 320 80"
+                    stroke="rgba(255,255,255,0.16)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+              <path data-fg pathLength="1"
+                    d="M 20 80 L 90 80 L 115 35 L 155 125 L 195 35 L 235 125 L 260 80 L 320 80"
+                    stroke="#00E5FF" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+            `;
+          }
+        }
+
+        const fg = svg.querySelector<SVGGeometryElement>('[data-fg]')!;
+        const pctTxt = svg.querySelector<SVGTextElement>('[data-pct]');
+        if (pctTxt) pctTxt.textContent = `${pct}%`;
+
+        activeAnim?.cancel();
+        fg.style.strokeDasharray = '1.03';
+
+        const targetOffset = 1.03 * (1 - pct / 100);
+        if (shouldAnimate && !st.reducedMotion) {
+          ctx.sound.playWhoosh(1.2);
+          activeAnim = fg.animate(
+            [{ strokeDashoffset: 1.03 }, { strokeDashoffset: targetOffset }],
+            { duration: dur, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+          );
+        } else {
+          fg.style.strokeDashoffset = String(targetOffset);
+        }
+
+        const realPx = Math.round(fg.getTotalLength());
+        ctx.setMetric('Real Length', `${realPx}px`);
+        ctx.setMetric('Normalized pathLength', '1 (offset ' + targetOffset.toFixed(2) + ')');
+      };
+
+      btn.addEventListener('click', () => renderScene(true));
+      ctx.onAction('redraw', () => renderScene(true));
+      ctx.onUpdate(() => renderScene(false));
+      ctx.onCleanup(() => activeAnim?.cancel());
+      renderScene(true);
+    },
+  },
+
+  // 21. Spring Physics Intuition (Stiffness, Damping, Mass)
+  {
+    id: 'spring-physics-intuition',
+    number: 21,
+    track: 'svg',
+    title: 'Spring Physics Intuition',
+    subtitle: 'Feel how `stiffness`, `damping`, and `mass` replace rigid durations with organic, interruptible physics.',
+    badge: 'CORE',
+    summary:
+      'Unlike Bézier curves, real springs have no fixed duration—their motion emerges from Hooke’s law: `stiffness` (tension pulling toward target), `damping` (friction slowing wobble), and `mass` (inertia).',
+    whyItWorks:
+      'Higher stiffness snaps faster; lower damping bounces longer; heavier mass adds momentum and larger overshoot. Click or drag the target block repeatedly to feel true velocity-preserving interrupts!',
+    keyTakeaways: [
+      'Stiffness ↑ = snappier acceleration & higher bounce frequency.',
+      'Damping ↑ = less oscillation (damping ratio ≥ 1 = zero overshoot).',
+      'Mass ↑ = sluggish start, heavier overshoot, longer settle time.',
+    ],
+    tags: ['springs', 'physics', 'stiffness', 'damping', 'mass', 'rk4'],
+    controls: [
+      { type: 'range', key: 'stiffness', label: 'Stiffness (k)', min: 40, max: 600, step: 10, defaultValue: 220 },
+      { type: 'range', key: 'damping', label: 'Damping (c)', min: 2, max: 50, step: 1, defaultValue: 12 },
+      { type: 'range', key: 'mass', label: 'Mass (m)', min: 0.3, max: 3.5, step: 0.1, defaultValue: 1.0 },
+      { type: 'action', key: 'flip', label: '⇄ Launch Spring' },
+    ],
+    code: {
+      html: `<div class="track"><div class="mass" id="mass"></div></div>
+<button id="go" style="margin-top:16px">Launch Real Physics Spring</button>`,
+      css: `.track { width: 280px; height: 64px; border: 3px solid #111; background: #fff; position: relative; padding: 10px; }
+.mass { width: 40px; height: 40px; background: #FFE500; border: 3px solid #111; box-shadow: 3px 3px 0 #111; }`,
+      js: `const el = document.getElementById('mass');
+let x = 0, v = 0, target = 0;
+const stiffness = 220, damping = 12, mass = 1;
+
+document.getElementById('go').addEventListener('click', () => {
+  target = target === 0 ? 210 : 0; // Interrupt mid-flight — velocity is preserved!
+});
+
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min((now - last) / 1000, 0.032);
+  last = now;
+  const force = -stiffness * (x - target) - damping * v;
+  v += (force / mass) * dt;
+  x += v * dt;
+  el.style.transform = \`translateX(\${x.toFixed(2)}px)\`;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);`,
+    },
+    mountStage(ctx) {
+      ctx.container.innerHTML = `
+        <div class="w-full max-w-lg flex flex-col gap-5 items-center">
+          <div class="w-full h-20 border-2 border-white/30 bg-black/40 relative flex items-center px-5" data-track>
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" data-coil-svg>
+              <path data-coil fill="none" stroke="#00E5FF" stroke-width="2.5"/>
+            </svg>
+            <button type="button" class="w-12 h-12 border-3 border-black font-mono font-bold text-xs text-black relative z-10 cursor-pointer"
+                    style="background:#FFE500; box-shadow: 4px 4px 0 #000;" data-mass>
+              GO
+            </button>
+          </div>
+          <svg viewBox="0 0 320 110" class="w-full h-28 border-2 border-white/25 bg-black/35" data-plot>
+            <line x1="0" y1="35" x2="320" y2="35" stroke="rgba(255,255,255,0.22)" stroke-dasharray="4 4"/>
+            <text x="6" y="30" fill="rgba(255,255,255,0.55)" font-size="10" font-family="monospace">target (1.0)</text>
+            <path data-curve fill="none" stroke="#FF3D8B" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="font-mono text-xs text-white/75">Spam-click the yellow mass mid-flight — notice how momentum reverses smoothly!</span>
+        </div>
+      `;
+
+      const track = ctx.container.querySelector<HTMLElement>('[data-track]')!;
+      const massEl = ctx.container.querySelector<HTMLButtonElement>('[data-mass]')!;
+      const coil = ctx.container.querySelector<SVGPathElement>('[data-coil]')!;
+      const curve = ctx.container.querySelector<SVGPathElement>('[data-curve]')!;
+
+      let pos = 0;
+      let vel = 0;
+      let target = 0;
+      let raf = 0;
+      let lastTs = performance.now();
+
+      const updatePlot = () => {
+        const st = ctx.getState();
+        const sim = simulateSpring({
+          stiffness: Number(st.params.stiffness),
+          damping: Number(st.params.damping),
+          mass: Number(st.params.mass),
+        });
+        const d = sim.samples
+          .filter((_, i) => i % 2 === 0 || i === sim.samples.length - 1)
+          .map((pt, idx) => {
+            const px = pt.t * 320;
+            const py = 95 - pt.y * 60;
+            return `${idx === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${clamp(py, 4, 106).toFixed(1)}`;
+          })
+          .join(' ');
+        curve.setAttribute('d', d);
+        ctx.setMetric('Settle Time', `${sim.durationMs}ms`);
+        ctx.setMetric('Overshoot', `${sim.overshoot}%`);
+        ctx.setMetric('Regime', `${sim.regime} (ζ=${sim.dampingRatio})`);
+      };
+
+      const flip = () => {
+        const maxTravel = Math.max(140, track.clientWidth - 96);
+        target = target > 10 ? 0 : maxTravel;
+        ctx.sound.playBoop();
+      };
+
+      const tick = (now: number) => {
+        const dtRaw = Math.min((now - lastTs) / 1000, 0.032);
+        lastTs = now;
+        const st = ctx.getState();
+        const dt = dtRaw * st.timeScale;
+
+        if (st.reducedMotion) {
+          pos = target;
+          vel = 0;
+        } else {
+          const k = Number(st.params.stiffness);
+          const c = Number(st.params.damping);
+          const m = Number(st.params.mass);
+          // 2 substeps for stability at high stiffness
+          const sub = dt / 2;
+          for (let s = 0; s < 2; s++) {
+            const a = (-k * (pos - target) - c * vel) / m;
+            vel += a * sub;
+            pos += vel * sub;
+          }
+        }
+
+        massEl.style.transform = `translateX(${pos.toFixed(2)}px)`;
+        // Draw zigzag spring coil from left anchor to mass
+        const endX = 44 + pos;
+        const segs = 12;
+        let pathD = 'M 18 40';
+        for (let i = 1; i < segs; i++) {
+          const sx = 18 + ((endX - 18) * i) / segs;
+          const sy = i % 2 === 0 ? 28 : 52;
+          pathD += ` L ${sx.toFixed(1)} ${sy}`;
+        }
+        pathD += ` L ${endX.toFixed(1)} 40`;
+        coil.setAttribute('d', pathD);
+
+        raf = requestAnimationFrame(tick);
+      };
+
+      massEl.addEventListener('click', flip);
+      ctx.onAction('flip', flip);
+      ctx.onUpdate(updatePlot);
+      updatePlot();
+      raf = requestAnimationFrame(tick);
+      ctx.onCleanup(() => cancelAnimationFrame(raf));
+    },
+  },
+
+  // 22. CSS linear() Springs & @supports Pattern
+  {
+    id: 'css-linear-springs',
+    number: 22,
+    track: 'svg',
+    title: 'CSS linear() Springs',
+    subtitle: 'Bake real spring physics into pure CSS with `@supports`, `--spring-*-time`, and understand its interrupt limit.',
+    badge: 'QUICK WIN',
+    summary:
+      'CSS `linear()` approximates any spring curve using piecewise points—letting pure CSS transitions bounce organically! Pair each spring with its matching duration token (`--spring-*-time`) and a `cubic-bezier()` fallback inside `@supports`.',
+    whyItWorks:
+      'Because CSS `linear()` is still time-based, interrupting it mid-bounce snaps awkwardly compared to a true JS physics spring. Use CSS `linear()` for quick fire-and-forget toasts and entrances; use JS springs for continuously interruptible drag/hover motion.',
+    keyTakeaways: [
+      'Always store BOTH `--spring-name` and `--spring-name-time` together—duration is baked into the curve!',
+      'Provide a `cubic-bezier()` fallback before `@supports (animation-timing-function: linear(0, 1))`.',
+      'Never apply bouncy `linear()` to `opacity` (values > 1 or < 0 cause abrupt clamping).',
+    ],
+    tags: ['linear()', 'springs', 'css', '@supports', 'toast', 'quick-win'],
+    controls: [
+      { type: 'range', key: 'stiffness', label: 'Stiffness', min: 100, max: 480, step: 15, defaultValue: 235 },
+      { type: 'range', key: 'damping', label: 'Damping', min: 6, max: 32, step: 1, defaultValue: 11 },
+      { type: 'action', key: 'toast', label: '🔔 Pop Spring Toast' },
+    ],
+    code: {
+      html: `<button id="pop">🔔 Trigger Spring Toast</button>
+<div class="toast" id="toast">✓ Saved with CSS linear()!</div>`,
+      css: `:root {
+  --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-bouncy-time: 360ms;
+
+  @supports (animation-timing-function: linear(0, 1)) {
+    --spring-bouncy: linear(0, 0.02 1%, 0.25 4.5%, 1.08 13.5%, 1.24 19%, 1.18 24%, 0.96 36%, 0.95 43%, 1.01 58%, 1);
+    --spring-bouncy-time: 760ms;
+  }
+}
+.toast {
+  position: fixed; bottom: 16px; right: 16px;
+  padding: 12px 18px; background: #00E676; color: #111;
+  border: 3px solid #111; box-shadow: 4px 4px 0 #111; font-weight: 700;
+  transform: translateY(120px);
+  transition: transform var(--spring-bouncy-time) var(--spring-bouncy);
+}
+.toast.show { transform: translateY(0); }`,
+      js: `const toast = document.getElementById('toast');
+document.getElementById('pop').addEventListener('click', () => {
+  toast.classList.toggle('show');
+});`,
+    },
+    mountStage(ctx) {
+      ctx.container.innerHTML = `
+        <div class="w-full max-w-lg flex flex-col gap-4 items-center">
+          <div class="w-full flex items-center justify-between gap-3">
+            <button type="button" class="nb-btn nb-btn-mint" data-toast-btn>🔔 Slide Toast In/Out</button>
+            <span class="font-mono text-xs text-white/75" data-stops></span>
+          </div>
+          <div class="w-full h-24 border-2 border-white/25 bg-black/40 relative overflow-hidden flex items-center justify-center">
+            <div class="px-5 py-3 border-3 border-black font-bold text-black text-sm"
+                 style="background:#FFE500; box-shadow:4px 4px 0 #000; transform: translateY(110px);" data-toast-box>
+              ⚡ Baked CSS linear() Spring Notification!
+            </div>
+          </div>
+          <pre class="w-full text-[11px] font-mono p-3 border-2 border-white/25 bg-black/50 text-[#00E5FF] overflow-x-auto m-0 max-h-32" data-snippet></pre>
+        </div>
+      `;
+
+      const btn = ctx.container.querySelector<HTMLButtonElement>('[data-toast-btn]')!;
+      const toastBox = ctx.container.querySelector<HTMLElement>('[data-toast-box]')!;
+      const stopsEl = ctx.container.querySelector<HTMLElement>('[data-stops]')!;
+      const snippetEl = ctx.container.querySelector<HTMLElement>('[data-snippet]')!;
+      let visible = false;
+
+      const sync = () => {
+        const st = ctx.getState();
+        const cfg = {
+          stiffness: Number(st.params.stiffness),
+          damping: Number(st.params.damping),
+          mass: 1,
+        };
+        const baked = bakeLinearSpring(cfg);
+        stopsEl.textContent = `${baked.stopCount} linear() stops · ${baked.durationMs}ms`;
+        snippetEl.textContent = generateSpringCssToken('toast', cfg);
+
+        const dur = Math.round(baked.durationMs / st.timeScale);
+        toastBox.style.transition = st.reducedMotion
+          ? 'opacity 180ms ease'
+          : `transform ${dur}ms ${baked.linearFunction}`;
+
+        ctx.setMetric('Baked Duration', `${baked.durationMs}ms`);
+        ctx.setMetric('CSS Stops', String(baked.stopCount));
+      };
+
+      const toggleToast = () => {
+        visible = !visible;
+        ctx.sound.playPop(visible ? 1.15 : 0.85);
+        sync();
+        if (ctx.getState().reducedMotion) {
+          toastBox.style.transform = 'translateY(0)';
+          toastBox.style.opacity = visible ? '1' : '0';
+        } else {
+          toastBox.style.opacity = '1';
+          toastBox.style.transform = visible ? 'translateY(0px)' : 'translateY(110px)';
+        }
+      };
+
+      btn.addEventListener('click', toggleToast);
+      ctx.onAction('toast', toggleToast);
+      ctx.onUpdate(sync);
+      sync();
+      toggleToast();
+    },
+  },
+
+  // 23. Transforms in SVG (transform-box: fill-box)
+  {
+    id: 'svg-transforms-origin',
+    number: 23,
+    track: 'svg',
+    title: 'SVG Transform Origin',
+    subtitle: 'Fix the infamous SVG origin bug where `rotate()` orbits the top-left corner `(0, 0)` instead of spinning in place.',
+    badge: 'GOTCHA',
+    summary:
+      'In HTML, `transform-origin: center` refers to the element’s own center. In SVG, `transform-origin` defaults to the entire SVG’s top-left `(0, 0)` viewBox corner—making shapes swing wildly out of frame!',
+    whyItWorks:
+      'Adding `transform-box: fill-box; transform-origin: center;` switches the coordinate reference from the SVG’s `view-box` to the shape’s (or `<g>` group’s) own bounding box.',
+    keyTakeaways: [
+      'Always pair `transform-box: fill-box;` with `transform-origin: center;` on animated SVG children.',
+      'Wrap multi-shape icons in `<g>` and apply `transform-box: fill-box` to the group to rotate them together.',
+      'Toggle Naive vs. Fixed below and watch the yellow origin crosshair!',
+    ],
+    tags: ['svg', 'transform-box', 'fill-box', 'transform-origin', 'gotcha'],
+    hasNaiveMode: true,
+    naiveLabel: 'Default (view-box 0,0!)',
+    trickLabel: 'transform-box: fill-box ✓',
+    controls: [
+      { type: 'range', key: 'angle', label: 'Rotation Angle', min: -180, max: 180, step: 5, defaultValue: 45, unit: '°' },
+      { type: 'range', key: 'scale', label: 'Scale', min: 0.5, max: 1.6, step: 0.05, defaultValue: 1.15, unit: '×' },
+      { type: 'action', key: 'spin', label: '↻ Spin 360°' },
+    ],
+    code: {
+      html: `<svg viewBox="0 0 220 160" width="240" height="175">
+  <rect class="star" x="80" y="50" width="60" height="60" fill="#FFE500" stroke="#111" stroke-width="4"/>
+</svg>`,
+      css: `svg { border: 3px solid #111; background: #151929; }
+.star {
+  /* Without fill-box, this orbits the top-left (0,0) corner! */
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 2.4s ease-in-out infinite alternate;
+}
+@keyframes spin {
+  from { transform: rotate(-45deg) scale(0.9); }
+  to   { transform: rotate(135deg) scale(1.2); }
+}`,
+      js: `console.log('Comment out transform-box: fill-box to witness the classic SVG origin bug!');`,
+    },
+    mountStage(ctx) {
+      ctx.container.innerHTML = `
+        <div class="flex flex-col items-center gap-4">
+          <svg viewBox="0 0 280 200" class="w-72 h-52 border-2 border-white/30 bg-black/40 overflow-visible">
+            <g data-shape>
+              <rect x="115" y="70" width="60" height="60" rx="6" fill="#00E5FF" stroke="#111" stroke-width="4"/>
+              <path d="M 145 80 L 163 116 L 127 116 Z" fill="#FF3D8B" stroke="#111" stroke-width="3"/>
+            </g>
+            <!-- Origin crosshair -->
+            <g data-crosshair>
+              <circle r="7" fill="#FFE500" stroke="#111" stroke-width="2"/>
+              <line x1="-14" y1="0" x2="14" y2="0" stroke="#FFE500" stroke-width="2"/>
+              <line x1="0" y1="-14" x2="0" y2="14" stroke="#FFE500" stroke-width="2"/>
+            </g>
+          </svg>
+          <p class="font-mono text-xs text-white/75 m-0 text-center" data-note></p>
+        </div>
+      `;
+      const shape = ctx.container.querySelector<SVGGElement>('[data-shape]')!;
+      const crosshair = ctx.container.querySelector<SVGGElement>('[data-crosshair]')!;
+      const note = ctx.container.querySelector<HTMLElement>('[data-note]')!;
+
+      const draw = () => {
+        const st = ctx.getState();
+        const angle = Number(st.params.angle);
+        const scale = Number(st.params.scale);
+        const naive = st.mode === 'naive';
+
+        shape.style.transformBox = naive ? 'view-box' : 'fill-box';
+        shape.style.transformOrigin = naive ? '0px 0px' : 'center';
+        shape.style.transition = st.reducedMotion ? 'none' : `transform ${Math.round(280 / st.timeScale)}ms cubic-bezier(0.34,1.56,0.64,1)`;
+        shape.style.transform = `rotate(${angle}deg) scale(${scale})`;
+
+        crosshair.setAttribute('transform', naive ? 'translate(0, 0)' : 'translate(145, 100)');
+        note.textContent = naive
+          ? 'Yellow crosshair = (0, 0)! Without fill-box, the shape swings around the SVG corner!'
+          : 'Yellow crosshair = shape center! transform-box: fill-box rotates cleanly in place.';
+        ctx.setMetric('transform-box', naive ? 'view-box (buggy)' : 'fill-box');
+        ctx.setMetric('Origin', naive ? '(0, 0)' : 'center of <g>');
+      };
+
+      ctx.onAction('spin', () => {
+        ctx.sound.playWhoosh(1.25);
+        const st = ctx.getState();
+        if (st.reducedMotion) return;
+        shape.animate(
+          [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
+          { duration: Math.round(900 / st.timeScale), easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' },
+        );
+      });
+      ctx.onUpdate(draw);
+      draw();
+    },
+  },
+
+  // 24. SVG Masks Magic, Gotchas & Wide World Sampler
+  {
+    id: 'svg-masks-gotchas',
+    number: 24,
+    track: 'svg',
+    title: 'SVG Masks & Filters',
+    subtitle: 'Luminance masks (white reveals, black hides), Filling Heart, Popping Ring, `maskUnits` gotcha, and SVG filters.',
+    badge: 'CORE',
+    summary:
+      'An SVG `<mask>` paints grayscale luminance over any shape: pure white shows 100%, black punches a transparent hole! This unlocks liquid-filling hearts, crisp hollow popping rings, and smooth mask-reveal self-drawing.',
+    whyItWorks:
+      'Avoid the 3 classic mask gotchas: (1) don’t transform the masked element itself—transform shapes *inside* the `<mask>` or wrap in a parent `<g>`, (2) strokes extend outside shapes, and (3) zero-height `<line>` elements have a 0-height bounding box unless you set `maskUnits="userSpaceOnUse"`.',
+    keyTakeaways: [
+      'Inside `<mask>`: `fill="white"` = visible, `fill="black"` = punched out (invisible).',
+      'For Popping Circle Revisited: a white outer circle with a growing black inner circle creates a shrinking-stroke ring without animating `border-width`!',
+      'Zero-height `<line>` disappears under default `objectBoundingBox` masks — use `maskUnits="userSpaceOnUse"`.',
+    ],
+    tags: ['svg', 'mask', 'maskUnits', 'filter', 'textPath', 'gotcha'],
+    controls: [
+      {
+        type: 'select',
+        key: 'scene',
+        label: 'SVG Magic Scene',
+        defaultValue: 'heart',
+        options: [
+          { value: 'heart', label: 'Mask #1: Liquid Filling Heart' },
+          { value: 'ring', label: 'Mask #2: Popping Circle Ring' },
+          { value: 'lineGotcha', label: 'Gotcha: Horizontal Line maskUnits' },
+          { value: 'curvedText', label: 'Wide World: Curved <textPath> + Glow' },
+        ],
+      },
+      { type: 'range', key: 'progress', label: 'Fill / Reveal Progress', min: 0, max: 100, step: 1, defaultValue: 62, unit: '%' },
+      { type: 'toggle', key: 'userSpace', label: 'Fix Line with userSpaceOnUse', defaultValue: true },
+    ],
+    code: {
+      html: `<svg viewBox="0 0 120 120" width="170" height="170">
+  <defs>
+    <mask id="heart-fill">
+      <!-- White reveals; slide the white rect up to fill the heart! -->
+      <rect id="level" x="0" y="45" width="120" height="120" fill="white" />
+    </mask>
+  </defs>
+  <!-- Outline behind -->
+  <path d="M60 104 C20 78 10 50 18 32 C26 14 48 16 60 34 C72 16 94 14 102 32 C110 50 100 78 60 104 Z"
+        fill="none" stroke="#111" stroke-width="6"/>
+  <!-- Masked liquid fill -->
+  <path d="M60 104 C20 78 10 50 18 32 C26 14 48 16 60 34 C72 16 94 14 102 32 C110 50 100 78 60 104 Z"
+        fill="#FF3D8B" mask="url(#heart-fill)"/>
+</svg>`,
+      css: `#level { transition: y 300ms ease-out; }`,
+      js: `const rect = document.getElementById('level');
+let y = 100;
+setInterval(() => {
+  y = y <= 10 ? 105 : y - 22;
+  rect.setAttribute('y', y);
+}, 550);`,
+    },
+    mountStage(ctx) {
+      const uid = `msk-${Math.random().toString(36).slice(2, 7)}`;
+      ctx.container.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full">
+          <svg viewBox="0 0 260 180" class="w-full max-w-sm h-52 overflow-visible" data-svg></svg>
+          <p class="font-mono text-xs text-white/75 m-0 text-center max-w-md" data-note></p>
+        </div>
+      `;
+      const svg = ctx.container.querySelector<SVGSVGElement>('[data-svg]')!;
+      const note = ctx.container.querySelector<HTMLElement>('[data-note]')!;
+
+      const draw = () => {
+        const st = ctx.getState();
+        const scene = String(st.params.scene);
+        const pct = Number(st.params.progress);
+        const userSpace = Boolean(st.params.userSpace);
+
+        if (scene === 'heart') {
+          const fillY = 152 - (pct / 100) * 124;
+          svg.innerHTML = `
+            <defs>
+              <mask id="${uid}-h">
+                <rect x="0" y="${fillY.toFixed(1)}" width="260" height="180" fill="white"/>
+              </mask>
+            </defs>
+            <g transform="translate(70, 26)">
+              <path d="M60 116 C14 86 2 52 12 30 C22 8 46 10 60 32 C74 10 98 8 108 30 C118 52 106 86 60 116 Z"
+                    fill="#22283D" stroke="#FAF7EE" stroke-width="5"/>
+              <path d="M60 116 C14 86 2 52 12 30 C22 8 46 10 60 32 C74 10 98 8 108 30 C118 52 106 86 60 116 Z"
+                    fill="#FF3D8B" mask="url(#${uid}-h)"/>
+            </g>
+          `;
+          note.textContent = 'White <rect> inside <mask> rises upward — filling the heart with crisp zero-overflow edges!';
+          ctx.setMetric('Mask Y', `${Math.round(fillY)}px`);
+        } else if (scene === 'ring') {
+          const outerR = 16 + (pct / 100) * 62;
+          const innerR = Math.max(0, (pct / 100) * 76 - 2);
+          svg.innerHTML = `
+            <defs>
+              <mask id="${uid}-r">
+                <rect x="0" y="0" width="260" height="180" fill="white"/>
+                <circle cx="130" cy="90" r="${innerR.toFixed(1)}" fill="black"/>
+              </mask>
+            </defs>
+            <circle cx="130" cy="90" r="${outerR.toFixed(1)}" fill="#FFE500" mask="url(#${uid}-r)"/>
+          `;
+          note.textContent = 'Popping Circle Revisited: a black circle punches a growing hole through a yellow disc!';
+          ctx.setMetric('Outer / Hole R', `${Math.round(outerR)} / ${Math.round(innerR)}`);
+        } else if (scene === 'lineGotcha') {
+          const revealW = (pct / 100) * 220;
+          svg.innerHTML = `
+            <defs>
+              <mask id="${uid}-l" maskUnits="${userSpace ? 'userSpaceOnUse' : 'objectBoundingBox'}">
+                <rect x="20" y="0" width="${revealW.toFixed(1)}" height="180" fill="white"/>
+              </mask>
+            </defs>
+            <line x1="20" y1="90" x2="240" y2="90" stroke="rgba(255,255,255,0.2)" stroke-width="14" stroke-linecap="round"/>
+            <line x1="20" y1="90" x2="240" y2="90" stroke="#00E676" stroke-width="14" stroke-linecap="round" mask="url(#${uid}-l)"/>
+          `;
+          note.textContent = userSpace
+            ? 'Fixed! maskUnits="userSpaceOnUse" rescues horizontal <line> elements whose bounding box height is 0.'
+            : 'GOTCHA! A horizontal <line> has height 0, so default objectBoundingBox mask hides it completely!';
+          ctx.setMetric('maskUnits', userSpace ? 'userSpaceOnUse ✓' : 'objectBoundingBox (0px bug!)');
+        } else {
+          const offset = `${Math.round(pct * 0.45)}%`;
+          svg.innerHTML = `
+            <defs>
+              <path id="${uid}-curve" d="M 22 125 Q 130 25 238 125"/>
+              <filter id="${uid}-glow">
+                <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <linearGradient id="${uid}-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFE500"/>
+                <stop offset="50%" stop-color="#FF3D8B"/>
+                <stop offset="100%" stop-color="#00E5FF"/>
+              </linearGradient>
+            </defs>
+            <path d="M 22 125 Q 130 25 238 125" fill="none" stroke="rgba(255,255,255,0.22)" stroke-dasharray="5 5"/>
+            <text font-size="24" font-weight="800" fill="url(#${uid}-grad)" filter="url(#${uid}-glow)">
+              <textPath href="#${uid}-curve" startOffset="${offset}">SVG MAGIC!</textPath>
+            </text>
+          `;
+          note.textContent = 'Wide World of SVG: <textPath> + <linearGradient> + <filter> Gaussian glow combined!';
+          ctx.setMetric('startOffset', offset);
+        }
+      };
+
+      ctx.onUpdate(draw);
+      draw();
+    },
+  },
+];

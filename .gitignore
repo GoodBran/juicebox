@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules/
+dist/
+.cloudflare/
+
+# Raw source course materials (never commit or deploy)
+Josh W. Comeau Whimsical Animations/
+
+# OS & editor files
+.DS_Store
+*.log
+.env
+.env.*
