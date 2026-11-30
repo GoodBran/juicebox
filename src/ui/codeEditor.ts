@@ -22,25 +22,25 @@ import { getRenderedScheme, subscribeTheme } from '../core/theme';
 export type CodeTab = 'html' | 'css' | 'js' | 'react';
 
 const lightHighlight = HighlightStyle.define([
-  { tag: [t.keyword, t.modifier, t.operatorKeyword], color: '#C81E6E', fontWeight: '700' },
-  { tag: [t.string, t.special(t.string), t.attributeValue], color: '#0A7A42' },
-  { tag: [t.number, t.bool, t.null, t.atom], color: '#C74A00', fontWeight: '700' },
-  { tag: [t.tagName, t.typeName, t.className], color: '#1D3AE5', fontWeight: '700' },
-  { tag: [t.attributeName, t.propertyName], color: '#6E28D9' },
-  { tag: [t.function(t.variableName), t.function(t.propertyName)], color: '#006E8A', fontWeight: '700' },
-  { tag: [t.comment], color: '#6B7088', fontStyle: 'italic' },
-  { tag: [t.punctuation, t.bracket], color: '#33364A' },
+  { tag: [t.keyword, t.modifier, t.operatorKeyword], color: '#BE123C', fontWeight: '600' },
+  { tag: [t.string, t.special(t.string), t.attributeValue], color: '#047857' },
+  { tag: [t.number, t.bool, t.null, t.atom], color: '#B45309', fontWeight: '600' },
+  { tag: [t.tagName, t.typeName, t.className], color: '#0369A1', fontWeight: '600' },
+  { tag: [t.attributeName, t.propertyName], color: '#6D28D9' },
+  { tag: [t.function(t.variableName), t.function(t.propertyName)], color: '#0F766E', fontWeight: '600' },
+  { tag: [t.comment], color: '#847A94', fontStyle: 'italic' },
+  { tag: [t.punctuation, t.bracket], color: '#4B4358' },
 ]);
 
 const darkHighlight = HighlightStyle.define([
-  { tag: [t.keyword, t.modifier, t.operatorKeyword], color: '#FF5FA2', fontWeight: '700' },
-  { tag: [t.string, t.special(t.string), t.attributeValue], color: '#38F296' },
-  { tag: [t.number, t.bool, t.null, t.atom], color: '#FFE500', fontWeight: '700' },
-  { tag: [t.tagName, t.typeName, t.className], color: '#00E5FF', fontWeight: '700' },
-  { tag: [t.attributeName, t.propertyName], color: '#C4A1FF' },
-  { tag: [t.function(t.variableName), t.function(t.propertyName)], color: '#FF9852', fontWeight: '700' },
-  { tag: [t.comment], color: '#828AA8', fontStyle: 'italic' },
-  { tag: [t.punctuation, t.bracket], color: '#D0D5EA' },
+  { tag: [t.keyword, t.modifier, t.operatorKeyword], color: '#FB7185', fontWeight: '600' },
+  { tag: [t.string, t.special(t.string), t.attributeValue], color: '#6EE7B7' },
+  { tag: [t.number, t.bool, t.null, t.atom], color: '#FCD34D', fontWeight: '600' },
+  { tag: [t.tagName, t.typeName, t.className], color: '#7DD3FC', fontWeight: '600' },
+  { tag: [t.attributeName, t.propertyName], color: '#C4B5FD' },
+  { tag: [t.function(t.variableName), t.function(t.propertyName)], color: '#FDBA74', fontWeight: '600' },
+  { tag: [t.comment], color: '#8E84A8', fontStyle: 'italic' },
+  { tag: [t.punctuation, t.bracket], color: '#D7D0E8' },
 ]);
 
 function makeThemeExtension(dark: boolean) {
@@ -48,32 +48,32 @@ function makeThemeExtension(dark: boolean) {
     EditorView.theme(
       {
         '&': {
-          backgroundColor: dark ? '#141826' : '#FFFDF8',
-          color: dark ? '#FAF7EE' : '#111111',
+          backgroundColor: dark ? '#181426' : '#FFFDF9',
+          color: dark ? '#FAF6EE' : '#241E2E',
         },
         '.cm-content': {
-          caretColor: dark ? '#FFE500' : '#FF3D8B',
+          caretColor: dark ? '#FB7185' : '#E11D48',
           padding: '10px 0',
         },
         '.cm-cursor, .cm-dropCursor': {
-          borderLeftColor: dark ? '#FFE500' : '#FF3D8B',
-          borderLeftWidth: '2.5px',
+          borderLeftColor: dark ? '#FB7185' : '#E11D48',
+          borderLeftWidth: '2px',
         },
         '.cm-gutters': {
-          backgroundColor: dark ? '#1B2033' : '#F3EEDB',
-          color: dark ? '#8C95B5' : '#575B70',
-          borderRight: dark ? '2px solid #394060' : '2px solid #111111',
+          backgroundColor: dark ? '#201B32' : '#F4EFE4',
+          color: dark ? '#8E84A8' : '#7A7088',
+          borderRight: dark ? '1px solid rgba(216, 196, 255, 0.14)' : '1px solid rgba(96, 72, 48, 0.14)',
         },
         '.cm-activeLineGutter': {
-          backgroundColor: dark ? '#2A3150' : '#FFE500',
-          color: dark ? '#FFE500' : '#111111',
-          fontWeight: '700',
+          backgroundColor: dark ? 'rgba(251, 113, 133, 0.16)' : '#FFE4E6',
+          color: dark ? '#FDA4AF' : '#9F1239',
+          fontWeight: '600',
         },
         '.cm-activeLine': {
-          backgroundColor: dark ? 'rgba(0, 229, 255, 0.08)' : 'rgba(255, 229, 0, 0.18)',
+          backgroundColor: dark ? 'rgba(251, 113, 133, 0.07)' : 'rgba(245, 158, 11, 0.09)',
         },
         '&.cm-focused .cm-selectionBackground, ::selection': {
-          backgroundColor: dark ? 'rgba(255, 61, 139, 0.35)' : 'rgba(0, 229, 255, 0.35)',
+          backgroundColor: dark ? 'rgba(251, 113, 133, 0.3)' : 'rgba(244, 63, 94, 0.18)',
         },
       },
       { dark },

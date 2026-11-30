@@ -20,6 +20,29 @@ export const designInteractionTricks: TrickDefinition[] = [
       '3. Attention-focusing — gentle notification badge pulse (never spam!).',
       '4. Joyful — celebratory particle burst reserved for meaningful milestones.',
     ],
+    realWorldExamples: [
+      {
+        product: 'Stripe',
+        where: 'Checkout Validation & Hero Mesh',
+        detail:
+          'Pairs fast tangible button presses and horizontal card-error headshakes with a barely perceptible ambient mesh gradient that never steals focus.',
+        url: 'https://stripe.com',
+      },
+      {
+        product: 'Linear',
+        where: 'Issue Workflows & Modal Transitions',
+        detail:
+          'Prioritizes snappy 120ms tangible and informative transitions for daily navigation while deliberately omitting decorative loops that slow power users down.',
+        url: 'https://linear.app',
+      },
+      {
+        product: 'Khan Academy',
+        where: 'Exercise Mastery Celebrations',
+        detail:
+          'Reserves joyful confetti bursts and chimes strictly for completing a lesson or reaching a mastery milestone, keeping routine quiz steps calm.',
+        url: 'https://www.khanacademy.org',
+      },
+    ],
     tags: ['design', 'principles', 'tangible', 'informative', 'ux'],
     hasNaiveMode: true,
     naiveLabel: 'Noisy Portfolio (Mistake)',
@@ -46,13 +69,15 @@ export const designInteractionTricks: TrickDefinition[] = [
 </div>`,
       css: `.demo { display: flex; gap: 16px; align-items: center; }
 .tangible {
-  transition: transform 110ms ease-out, box-shadow 110ms ease-out;
+  border-radius: 999px;
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 130ms ease-out;
 }
-.tangible:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; }
-.tangible:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #111; }
+.tangible:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22); }
+.tangible:active { transform: translateY(0) scale(0.97); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16); }
 .badge {
-  padding: 6px 12px; background: #FF3D8B; color: #fff;
-  border: 2.5px solid #111; font: 700 13px monospace;
+  padding: 6px 14px; background: #F43F5E; color: #fff;
+  border-radius: 999px; font: 700 12px monospace;
+  box-shadow: 0 6px 16px rgba(244, 63, 94, 0.35);
   animation: gentlePing 2.4s ease-in-out infinite;
 }
 @keyframes gentlePing {
@@ -64,28 +89,37 @@ export const designInteractionTricks: TrickDefinition[] = [
     mountStage(ctx) {
       let activeTab = 0;
       ctx.container.innerHTML = `
-        <div class="w-full max-w-lg grid grid-cols-2 gap-3" data-grid>
-          <div class="p-3 border-2 border-white/30 bg-black/35 flex flex-col gap-2" data-cat="tangible">
-            <span class="font-mono text-[11px] text-[#FFE500]">1 · TANGIBLE</span>
-            <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm" data-tangible-btn>Press Me</button>
+        <div class="w-full max-w-lg grid grid-cols-2 gap-3.5" data-grid>
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200"
+               style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);" data-cat="tangible">
+            <span class="font-mono text-[11px] font-semibold tracking-wide text-[#FBBF24]">1 · TANGIBLE</span>
+            <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm nb-btn-pill" data-tangible-btn>Press Me</button>
           </div>
-          <div class="p-3 border-2 border-white/30 bg-black/35 flex flex-col gap-2" data-cat="informative">
-            <span class="font-mono text-[11px] text-[#00E5FF]">2 · INFORMATIVE</span>
-            <div class="relative flex border-2 border-white bg-black/50 p-0.5" data-tabs>
-              <div class="absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] bg-[#00E5FF]" data-indicator></div>
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200"
+               style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);" data-cat="informative">
+            <span class="font-mono text-[11px] font-semibold tracking-wide text-[#38BDF8]">2 · INFORMATIVE</span>
+            <div class="ww-stage-track relative flex rounded-full p-1" data-tabs>
+              <div class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#38BDF8]"
+                   style="box-shadow: 0 4px 12px rgba(56,189,248,0.4);" data-indicator></div>
               <button type="button" class="relative z-10 flex-1 py-1 font-mono text-xs font-bold cursor-pointer bg-transparent border-0" data-tab="0">Specs</button>
               <button type="button" class="relative z-10 flex-1 py-1 font-mono text-xs font-bold cursor-pointer bg-transparent border-0" data-tab="1">Logs</button>
             </div>
           </div>
-          <div class="p-3 border-2 border-white/30 bg-black/35 flex flex-col gap-2" data-cat="attention">
-            <span class="font-mono text-[11px] text-[#FF3D8B]">3 · ATTENTION</span>
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200"
+               style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);" data-cat="attention">
+            <span class="font-mono text-[11px] font-semibold tracking-wide text-[#FB7185]">3 · ATTENTION</span>
             <div class="flex items-center gap-2">
-              <span class="nb-badge nb-badge-pink" data-alert-pill>● 1 NEW DEPLOY</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] font-semibold"
+                    style="background: rgba(244,63,94,0.22); color: #FDA4AF; border: 1px solid rgba(251,113,133,0.45); box-shadow: 0 0 16px rgba(244,63,94,0.25);" data-alert-pill>
+                <span class="w-2 h-2 rounded-full bg-[#FB7185] inline-block"></span>1 NEW DEPLOY
+              </span>
             </div>
           </div>
-          <div class="p-3 border-2 border-white/30 bg-black/35 flex flex-col gap-2" data-cat="joyful">
-            <span class="font-mono text-[11px] text-[#00E676]">4 · JOYFUL</span>
-            <button type="button" class="nb-btn nb-btn-mint nb-btn-sm" data-joy-btn>★ Ship Release</button>
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col gap-3 transition-opacity duration-200 relative overflow-visible"
+               style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);" data-cat="joyful">
+            <span class="font-mono text-[11px] font-semibold tracking-wide text-[#34D399]">4 · JOYFUL</span>
+            <button type="button" class="nb-btn nb-btn-sm nb-btn-pill relative"
+                    style="background: #34D399; color: #06261A; border-color: transparent; box-shadow: 0 6px 16px -4px rgba(52,211,153,0.45);" data-joy-btn>★ Ship Release</button>
           </div>
         </div>
       `;
@@ -103,7 +137,7 @@ export const designInteractionTricks: TrickDefinition[] = [
         const dur = ctx.getState().reducedMotion ? 0 : Math.round(240 / ctx.getState().timeScale);
         indicator.style.transition = `transform ${dur}ms cubic-bezier(0.16, 1, 0.3, 1)`;
         indicator.style.transform = `translateX(${activeTab * 100}%)`;
-        tabs.forEach((t, i) => (t.style.color = i === activeTab ? '#111111' : '#FAF7EE'));
+        tabs.forEach((t, i) => (t.style.color = i === activeTab ? '#072236' : '#FAF7F0'));
       };
 
       const sync = () => {
@@ -162,12 +196,36 @@ export const designInteractionTricks: TrickDefinition[] = [
       );
       tangibleBtn.addEventListener('click', () => ctx.sound.playClick(true));
       joyBtn.addEventListener('click', () => {
+        const st = ctx.getState();
         ctx.sound.playSuccess();
-        if (!ctx.getState().reducedMotion) {
+        if (!st.reducedMotion) {
           joyBtn.animate(
-            [{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }],
-            { duration: Math.round(320 / ctx.getState().timeScale), easing: 'cubic-bezier(0.34,1.56,0.64,1)' },
+            [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }],
+            { duration: Math.round(320 / st.timeScale), easing: 'cubic-bezier(0.34,1.56,0.64,1)' },
           );
+          const sparkleColors = ['#FBBF24', '#38BDF8', '#FB7185', '#34D399', '#C084FC', '#FB923C'];
+          sparkleColors.forEach((color, idx) => {
+            const dot = document.createElement('span');
+            const angle = (idx / sparkleColors.length) * Math.PI * 2 - Math.PI / 4;
+            const dist = 34 + (idx % 2) * 14;
+            dot.style.cssText = `
+              position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
+              border-radius: 999px; background: ${color}; pointer-events: none; z-index: 30;
+              box-shadow: 0 0 8px ${color};
+            `;
+            joyBtn.appendChild(dot);
+            const anim = dot.animate(
+              [
+                { opacity: 1, transform: 'translate(-50%, -50%) scale(0.5)' },
+                {
+                  opacity: 0,
+                  transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) scale(1.1)`,
+                },
+              ],
+              { duration: Math.round(520 / st.timeScale), easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' },
+            );
+            anim.onfinish = () => dot.remove();
+          });
         }
       });
 
@@ -194,6 +252,29 @@ export const designInteractionTricks: TrickDefinition[] = [
       'Expanding a `::before` background layer with `inset: -5px` grows every edge by an exact 5px.',
       'Text stays 100% pixel-sharp with zero subpixel wobble or layout shift.',
     ],
+    realWorldExamples: [
+      {
+        product: 'Josh W. Comeau',
+        where: 'Category Pills & Subscribe Buttons',
+        detail:
+          'Expands an inset background pseudo-element on hover so wide pill buttons grow evenly in pixels on every edge while typography stays pixel-locked.',
+        url: 'https://www.joshwcomeau.com',
+      },
+      {
+        product: 'Vercel',
+        where: 'Hero & Deploy CTA Buttons',
+        detail:
+          'Isolates hover expansion and subtle surface glow to a background layer behind the label so text never blurs or shifts baseline on hover.',
+        url: 'https://vercel.com',
+      },
+      {
+        product: 'Clerk',
+        where: 'Interactive Auth & Action Buttons',
+        detail:
+          'Applies micro-expansion and surface sheen strictly to the button backdrop, keeping label kerning and icons razor-sharp across standard DPI displays.',
+        url: 'https://clerk.com',
+      },
+    ],
     tags: ['button', 'hover', 'scale', 'pseudo-element', 'quick-win'],
     hasNaiveMode: true,
     naiveLabel: 'Naive scale(1.12)',
@@ -214,16 +295,17 @@ export const designInteractionTricks: TrickDefinition[] = [
   box-shadow: none;
   padding: 14px 36px;
   font-size: 16px;
+  border-radius: 999px;
 }
 .crisp-btn .bg {
   position: absolute;
   inset: 0;
-  background: #FFE500;
-  border: 3px solid #111;
-  box-shadow: 5px 5px 0 #111;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FBBF24, #FB923C);
+  box-shadow: 0 10px 24px -4px rgba(251, 191, 36, 0.45);
   transition: inset 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.crisp-btn .label { position: relative; z-index: 1; color: #111; }
+.crisp-btn .label { position: relative; z-index: 1; color: #261605; font-weight: 700; }
 /* Equal +6px growth on top, right, bottom, left — and text stays razor sharp! */
 .crisp-btn:hover .bg { inset: -6px; }`,
       js: `console.log('Hover the button: background grows evenly on all 4 sides while text stays locked!');`,
@@ -231,13 +313,14 @@ export const designInteractionTricks: TrickDefinition[] = [
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-6">
-          <div class="p-8 border-2 border-dashed border-white/25 relative flex items-center justify-center">
-            <button type="button" class="relative bg-transparent border-0 px-10 py-4 cursor-pointer" data-btn>
-              <span class="absolute border-3 border-black" style="inset:0; background:#FFE500; box-shadow:5px 5px 0 #000;" data-bg></span>
-              <span class="relative z-10 font-bold text-lg text-[#111] tracking-tight" data-label>Get Instant Access Now</span>
+          <div class="p-9 rounded-2xl border border-dashed border-white/20 bg-[#1E1A30]/55 relative flex items-center justify-center shadow-lg">
+            <button type="button" class="relative bg-transparent border-0 px-9 py-4 rounded-full cursor-pointer" data-btn>
+              <span class="absolute rounded-full border border-white/25"
+                    style="inset:0; background: linear-gradient(135deg, #FBBF24 0%, #FB923C 100%); box-shadow: 0 10px 24px -4px rgba(251,191,36,0.42), inset 0 1px 0 rgba(255,255,255,0.4);" data-bg></span>
+              <span class="relative z-10 font-bold text-base sm:text-lg text-[#261605] tracking-tight" data-label>Get Instant Access Now</span>
             </button>
           </div>
-          <p class="font-mono text-xs text-white/75 m-0 text-center max-w-md" data-note></p>
+          <p class="ww-stage-pill m-0 text-center max-w-md" style="white-space: normal; line-height: 1.45;" data-note></p>
         </div>
       `;
       const btn = ctx.container.querySelector<HTMLButtonElement>('[data-btn]')!;
@@ -301,6 +384,29 @@ export const designInteractionTricks: TrickDefinition[] = [
       'Always clear the timeout on unmount and skip the boop when `prefers-reduced-motion: reduce` is active.',
       'Compare Naive sticky `:hover` vs. Spring Boop across all 4 icons below.',
     ],
+    realWorldExamples: [
+      {
+        product: 'Josh W. Comeau',
+        where: 'Navigation Icons & Social Links',
+        detail:
+          'Pioneered the useBoop hook: pointerenter applies a brief 150ms spring impulse to icons and SVG sub-parts that immediately snaps back to rest.',
+        url: 'https://www.joshwcomeau.com/react/boop/',
+      },
+      {
+        product: 'Discord',
+        where: 'Emoji Picker & Reaction Triggers',
+        detail:
+          'Triggers brief spring nudges on server action icons and reaction buttons so controls feel playful without staying lopsided under the cursor.',
+        url: 'https://discord.com',
+      },
+      {
+        product: 'Notion',
+        where: 'Sidebar & Page Header Icons',
+        detail:
+          'Uses subtle transient icon micro-rotations and scale pops on hover so dense workspace navigation feels tactile yet composed.',
+        url: 'https://www.notion.so',
+      },
+    ],
     tags: ['boop', 'hover', 'spring', 'micro-interaction', 'react', 'quick-win'],
     hasNaiveMode: true,
     naiveLabel: 'Sticky :hover',
@@ -319,6 +425,7 @@ export const designInteractionTricks: TrickDefinition[] = [
       css: `.icons { display: flex; gap: 16px; }
 .icon-btn {
   width: 68px; height: 68px; font-size: 28px;
+  border-radius: 18px;
   display: grid; place-items: center;
   transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }`,
@@ -357,10 +464,42 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
     },
     mountStage(ctx) {
       const items = [
-        { id: 'star', icon: '★', label: 'Rotate', bg: '#FFE500', kind: 'rotate' },
-        { id: 'bell', icon: '🔔', label: 'Ring', bg: '#00E5FF', kind: 'ring' },
-        { id: 'arrow', icon: '↗', label: 'Nudge', bg: '#00E676', kind: 'nudge' },
-        { id: 'heart', icon: '♥', label: 'Pop', bg: '#FF3D8B', kind: 'pop' },
+        {
+          id: 'star',
+          label: 'Rotate',
+          bg: 'linear-gradient(145deg, #FCD34D 0%, #FBBF24 100%)',
+          ink: '#261605',
+          shadow: '0 10px 24px -4px rgba(251,191,36,0.38)',
+          kind: 'rotate',
+          svg: `<svg viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor" aria-hidden="true"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg>`,
+        },
+        {
+          id: 'bell',
+          label: 'Ring',
+          bg: 'linear-gradient(145deg, #7DD3FC 0%, #38BDF8 100%)',
+          ink: '#072236',
+          shadow: '0 10px 24px -4px rgba(56,189,248,0.38)',
+          kind: 'ring',
+          svg: `<svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+        },
+        {
+          id: 'arrow',
+          label: 'Nudge',
+          bg: 'linear-gradient(145deg, #6EE7B7 0%, #34D399 100%)',
+          ink: '#06261A',
+          shadow: '0 10px 24px -4px rgba(52,211,153,0.38)',
+          kind: 'nudge',
+          svg: `<svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>`,
+        },
+        {
+          id: 'heart',
+          label: 'Pop',
+          bg: 'linear-gradient(145deg, #FB7185 0%, #F43F5E 100%)',
+          ink: '#FFFFFF',
+          shadow: '0 10px 24px -4px rgba(244,63,94,0.42)',
+          kind: 'pop',
+          svg: `<svg viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor" aria-hidden="true"><path d="M12 20.6l-1.45-1.32C5.4 14.6 2 11.5 2 7.75 2 4.7 4.42 2.4 7.5 2.4c1.74 0 3.41.81 4.5 2.09A5.99 5.99 0 0 1 16.5 2.4c3.08 0 5.5 2.3 5.5 5.35 0 3.75-3.4 6.85-8.55 11.54L12 20.6z"/></svg>`,
+        },
       ];
       const spring = bakeLinearSpring({ stiffness: 300, damping: 11, mass: 1 });
       ctx.container.innerHTML = `
@@ -369,16 +508,16 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
             ${items
               .map(
                 (it) => `
-              <button type="button" class="nb-card-sm w-24 h-24 flex flex-col items-center justify-center gap-1 cursor-pointer"
-                      style="background:${it.bg}; color:${it.bg === '#FF3D8B' ? '#fff' : '#111'};" data-boop-item="${it.kind}">
-                <span class="text-3xl inline-block" data-glyph>${it.icon}</span>
-                <span class="font-mono text-[11px] font-bold uppercase">${it.label}</span>
+              <button type="button" class="w-24 h-24 rounded-2xl border border-white/25 flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+                      style="background:${it.bg}; color:${it.ink}; box-shadow:${it.shadow}, inset 0 1px 0 rgba(255,255,255,0.35);" data-boop-item="${it.kind}">
+                <span class="inline-flex items-center justify-center" data-glyph>${it.svg}</span>
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wide">${it.label}</span>
               </button>
             `,
               )
               .join('')}
           </div>
-          <span class="font-mono text-xs text-white/75">Hover (or tap) any icon — keep your cursor on it to feel Boop vs Sticky :hover!</span>
+          <span class="ww-stage-pill text-center">Hover (or tap) any icon — keep your cursor on it to feel Boop vs Sticky :hover!</span>
         </div>
       `;
 
@@ -455,6 +594,28 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
       'Set `transform-origin: bottom center` so the ball squashes *against* the floor instead of floating.',
       'Even subtle 10–15% stretch transforms plain UI arrows into memorable details.',
     ],
+    realWorldExamples: [
+      {
+        product: 'macOS Dock',
+        where: 'Application Launch Icon Bounce',
+        detail:
+          'Applies subtle vertical stretch during liftoff and horizontal squash on impact so launching apps feel elastic and weighty rather than rigid.',
+        url: 'https://www.apple.com/macos/',
+      },
+      {
+        product: 'Duolingo',
+        where: 'Duo Owl & Streak Flame Jumps',
+        detail:
+          'Uses volume-preserving squash-and-stretch curves on Duo and milestone streak flames to give learning rewards expressive cartoon charm.',
+        url: 'https://www.duolingo.com',
+      },
+      {
+        product: 'iOS Pull-to-Refresh',
+        where: 'Elastic Overscroll Droplet & Spinners',
+        detail:
+          'Applies Disney’s squash-and-stretch principle to mobile overscroll indicators, stretching the droplet proportional to pull distance before snapping back.',
+      },
+    ],
     tags: ['disney', 'squash-and-stretch', 'arrows', 'bounce', 'craft'],
     hasAutoMotion: true,
     controls: [
@@ -476,11 +637,12 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
       css: `.stage { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
 .ball {
   width: 46px; height: 46px; border-radius: 50%;
-  background: #FF3D8B; border: 3px solid #111;
+  background: radial-gradient(circle at 35% 30%, #FDA4AF, #F43F5E);
+  box-shadow: 0 10px 22px rgba(244, 63, 94, 0.4);
   transform-origin: bottom center;
   animation: bounce 680ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite alternate;
 }
-.floor { width: 120px; height: 4px; background: #111; }
+.floor { width: 120px; height: 4px; border-radius: 999px; background: rgba(36, 30, 46, 0.25); }
 @keyframes bounce {
   0%   { transform: translateY(0) scaleX(1.28) scaleY(0.72); }
   25%  { transform: translateY(-28px) scaleX(0.86) scaleY(1.16); }
@@ -496,19 +658,22 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="w-full max-w-lg grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-          <div class="h-52 border-2 border-white/25 bg-black/35 flex flex-col items-center justify-end p-4 relative">
-            <div class="w-12 h-12 rounded-full border-3 border-black"
-                 style="background:#FF3D8B; transform-origin: bottom center;" data-ball></div>
-            <div class="w-28 h-1 bg-white/60 mt-0.5"></div>
+          <div class="h-52 rounded-2xl border border-white/15 bg-[#1E1A30]/85 shadow-lg flex flex-col items-center justify-end p-4 relative overflow-hidden"
+               style="box-shadow: 0 12px 28px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.06);">
+            <div class="w-12 h-12 rounded-full border border-white/25 relative z-10"
+                 style="background: radial-gradient(circle at 35% 30%, #FDA4AF 0%, #FB7185 45%, #E11D48 100%); box-shadow: 0 10px 24px rgba(244,63,94,0.42), inset 0 -3px 6px rgba(136,19,55,0.35); transform-origin: bottom center;" data-ball></div>
+            <div class="w-14 h-2 rounded-full -mt-1 mb-0.5"
+                 style="background: rgba(0,0,0,0.45); filter: blur(3px);" data-shadow></div>
+            <div class="w-32 h-1 rounded-full bg-white/20"></div>
           </div>
           <div class="flex flex-col items-center gap-4">
-            <span class="font-mono text-xs text-white/70">DYNAMIC STRETCHY ARROW (HOVER ME!)</span>
-            <button type="button" class="nb-btn nb-btn-yellow text-base px-5 py-3 group" data-arrow-btn>
+            <span class="ww-stage-pill">STRETCHY ARROW · HOVER ME</span>
+            <button type="button" class="nb-btn nb-btn-yellow nb-btn-pill text-base px-6 py-3 group" data-arrow-btn>
               <span>Explore Motion</span>
               <svg viewBox="0 0 44 18" class="w-11 h-5 overflow-visible" fill="none">
-                <line data-shaft x1="2" y1="9" x2="24" y2="9" stroke="#111" stroke-width="3.5" stroke-linecap="round"
+                <line data-shaft x1="2" y1="9" x2="24" y2="9" stroke="#261605" stroke-width="3.2" stroke-linecap="round"
                       style="transform-box:fill-box;transform-origin:left center;transition:transform 260ms cubic-bezier(0.34,1.56,0.64,1);"/>
-                <path data-head d="M 20 3 L 28 9 L 20 15" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
+                <path data-head d="M 20 3 L 28 9 L 20 15" stroke="#261605" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"
                       style="transition:transform 260ms cubic-bezier(0.34,1.56,0.64,1);"/>
               </svg>
             </button>
@@ -517,16 +682,19 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
       `;
 
       const ball = ctx.container.querySelector<HTMLElement>('[data-ball]')!;
+      const shadow = ctx.container.querySelector<HTMLElement>('[data-shadow]')!;
       const arrowBtn = ctx.container.querySelector<HTMLButtonElement>('[data-arrow-btn]')!;
       const shaft = ctx.container.querySelector<SVGLineElement>('[data-shaft]')!;
       const head = ctx.container.querySelector<SVGPathElement>('[data-head]')!;
 
       let anim: Animation | null = null;
+      let shadowAnim: Animation | null = null;
       const rebuild = () => {
         const st = ctx.getState();
         const s = Number(st.params.squash) / 100;
         const h = Number(st.params.height);
         anim?.cancel();
+        shadowAnim?.cancel();
 
         anim = ball.animate(
           [
@@ -544,8 +712,24 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
             easing: 'cubic-bezier(0.28, 0.84, 0.42, 1)',
           },
         );
+        shadowAnim = shadow.animate(
+          [
+            { transform: `scaleX(${(1 + s * 0.85).toFixed(2)})`, opacity: 0.85 },
+            { transform: 'scaleX(0.45)', opacity: 0.22 },
+          ],
+          {
+            duration: 620,
+            direction: 'alternate',
+            iterations: Infinity,
+            easing: 'cubic-bezier(0.28, 0.84, 0.42, 1)',
+          },
+        );
         anim.playbackRate = st.timeScale;
-        if (st.paused || st.reducedMotion) anim.pause();
+        shadowAnim.playbackRate = st.timeScale;
+        if (st.paused || st.reducedMotion) {
+          anim.pause();
+          shadowAnim.pause();
+        }
         ctx.setMetric('Impact Scale', `X ${(1 + s).toFixed(2)} / Y ${(1 - s).toFixed(2)}`);
       };
 
@@ -563,7 +747,10 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
       });
 
       ctx.onUpdate(rebuild);
-      ctx.onCleanup(() => anim?.cancel());
+      ctx.onCleanup(() => {
+        anim?.cancel();
+        shadowAnim?.cancel();
+      });
       rebuild();
     },
   },
@@ -585,6 +772,29 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
       'Base rule = exit speed (450–650ms); `:hover` rule = enter speed (80–130ms).',
       'Sweep your pointer swiftly across the nav bar below to feel the comet-trail difference!',
     ],
+    realWorldExamples: [
+      {
+        product: 'Linear',
+        where: 'Customer Cards & Navigation Hover Glow',
+        detail:
+          'Snaps hover highlights in over ~80ms for instant tactile feedback, then lets surfaces linger and fade out over ~400ms as your pointer sweeps across.',
+        url: 'https://linear.app',
+      },
+      {
+        product: 'Josh W. Comeau',
+        where: 'Dot-Grid & Popular-Content Hover Trails',
+        detail:
+          'Places the slow exit transition on the base rule and a snappy enter override inside :hover so fast pointer sweeps paint a soft comet trail.',
+        url: 'https://www.joshwcomeau.com',
+      },
+      {
+        product: 'Stripe',
+        where: 'Top Navigation & Mega-Menu Links',
+        detail:
+          'Pairs near-instant hover activation with a gentler fade-out duration so sweeping diagonally across navigation links feels fluid instead of choppy.',
+        url: 'https://stripe.com',
+      },
+    ],
     tags: ['asymmetrical', 'hover', 'transitions', 'nav', 'quick-win'],
     hasNaiveMode: true,
     naiveLabel: 'Symmetrical (300ms / 300ms)',
@@ -603,15 +813,14 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
       css: `.nav { display: flex; gap: 6px; }
 .nav a {
   position: relative; padding: 10px 16px; font-weight: 700;
-  text-decoration: none; color: inherit;
-  border: 2.5px solid transparent;
+  text-decoration: none; color: inherit; border-radius: 12px;
   /* EXIT transition lives on the base state: slow & silky */
-  transition: background-color 550ms ease-out, border-color 550ms ease-out;
+  transition: background-color 550ms ease-out, color 550ms ease-out;
 }
 .nav a:hover {
-  background: #FFE500; color: #111; border-color: #111;
+  background: #F43F5E; color: #FFFFFF;
   /* ENTER transition lives on :hover: instant & snappy! */
-  transition: background-color 75ms ease-out, border-color 75ms ease-out;
+  transition: background-color 75ms ease-out, color 75ms ease-out;
 }`,
       js: `console.log('Sweep your cursor quickly across the 4 links to see the trailing glow!');`,
     },
@@ -619,19 +828,19 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
       const links = ['Particles', 'SVG Paths', 'Springs', 'Boops', 'Sound'];
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-6 w-full">
-          <nav class="flex flex-wrap justify-center gap-2 p-3 border-3 border-white bg-black/40" data-nav>
+          <nav class="ww-stage-track flex flex-wrap justify-center gap-1.5 p-2 rounded-2xl shadow-lg" data-nav>
             ${links
               .map(
                 (label) => `
-              <button type="button" class="relative px-4 py-2.5 font-bold text-sm text-white border-2 border-transparent cursor-pointer bg-transparent overflow-hidden" data-link>
+              <button type="button" class="relative px-4 py-2.5 rounded-xl font-semibold text-sm text-[#FAF7F0] border border-transparent cursor-pointer bg-transparent overflow-hidden" data-link>
                 <span class="relative z-10">${label}</span>
-                <span class="absolute left-0 right-0 bottom-0 h-1 bg-[#FFE500]" style="transform:scaleX(0);" data-bar></span>
+                <span class="absolute left-2.5 right-2.5 bottom-1 h-1 rounded-full bg-[#FBBF24]" style="transform:scaleX(0);" data-bar></span>
               </button>
             `,
               )
               .join('')}
           </nav>
-          <p class="font-mono text-xs text-white/75 m-0 text-center">
+          <p class="ww-stage-pill m-0 text-center">
             Sweep your mouse rapidly left ↔ right across all 5 links!
           </p>
         </div>
@@ -645,18 +854,20 @@ export function useBoop({ x = 0, y = 0, rotation = 0, scale = 1, timing = 150 })
           const enterMs = st.mode === 'naive' ? 320 : Number(st.params.enterMs);
           const dur = st.reducedMotion ? 0 : Math.round(enterMs / st.timeScale);
           ctx.sound.playTick(0.9 + i * 0.08);
-          btn.style.transition = `background-color ${dur}ms ease-out, color ${dur}ms ease-out`;
+          btn.style.transition = `background-color ${dur}ms ease-out, color ${dur}ms ease-out, box-shadow ${dur}ms ease-out`;
           bar.style.transition = `transform ${dur}ms ease-out`;
-          btn.style.backgroundColor = '#FF3D8B';
+          btn.style.backgroundColor = '#F43F5E';
+          btn.style.boxShadow = '0 6px 18px rgba(244, 63, 94, 0.35)';
           bar.style.transform = 'scaleX(1)';
         });
         btn.addEventListener('pointerleave', () => {
           const st = ctx.getState();
           const exitMs = st.mode === 'naive' ? 320 : Number(st.params.exitMs);
           const dur = st.reducedMotion ? 0 : Math.round(exitMs / st.timeScale);
-          btn.style.transition = `background-color ${dur}ms ease-out, color ${dur}ms ease-out`;
+          btn.style.transition = `background-color ${dur}ms ease-out, color ${dur}ms ease-out, box-shadow ${dur}ms ease-out`;
           bar.style.transition = `transform ${dur}ms ease-out`;
           btn.style.backgroundColor = 'transparent';
+          btn.style.boxShadow = 'none';
           bar.style.transform = 'scaleX(0)';
         });
       });

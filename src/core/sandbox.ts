@@ -10,9 +10,10 @@ export function buildSandboxSrcdoc(
 ): string {
   const safeCss = code.css.replace(/<\/style/gi, '<\\/style');
   const safeJs = code.js.replace(/<\/script/gi, '<\\/script');
-  const bg = opts.dark ? '#161822' : '#FFFDF5';
-  const fg = opts.dark ? '#FAF7EE' : '#111111';
-  const border = opts.dark ? '#FAF7EE' : '#111111';
+  const bg = opts.dark ? '#181426' : '#FAF7F0';
+  const fg = opts.dark ? '#FAF6EE' : '#241E2E';
+  const btnBg = opts.dark ? '#FB7185' : '#E11D48';
+  const btnFg = opts.dark ? '#1C0C14' : '#FFFFFF';
 
   return `<!doctype html>
 <html lang="en">
@@ -27,7 +28,7 @@ export function buildSandboxSrcdoc(
     height: 100%;
     background: ${bg};
     color: ${fg};
-    font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   }
   body {
     display: grid;
@@ -39,16 +40,20 @@ export function buildSandboxSrcdoc(
     font-family: inherit;
     font-weight: 700;
     cursor: pointer;
-    border: 2.5px solid ${border};
-    background: #FFE500;
-    color: #111111;
+    border: 0;
+    border-radius: 12px;
+    background: ${btnBg};
+    color: ${btnFg};
     padding: 10px 18px;
-    box-shadow: 4px 4px 0 ${border};
+    box-shadow: 0 6px 18px -4px rgba(225, 29, 72, 0.35);
     font-size: 15px;
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+  button:hover {
+    transform: translateY(-1px);
   }
   button:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 ${border};
+    transform: scale(0.97);
   }
   ${safeCss}
 </style>

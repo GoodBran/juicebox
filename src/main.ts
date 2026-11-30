@@ -26,7 +26,7 @@ appRoot.innerHTML = `
   <div class="min-h-svh flex flex-col">
     <header class="nb-masthead" data-masthead></header>
     <main id="main-content" class="flex-1" tabindex="-1" data-main></main>
-    <footer class="border-t-3 py-5 mt-12" style="border-color: var(--nb-border); background: var(--nb-surface);" data-footer></footer>
+    <footer class="border-t py-6 mt-14" style="border-color: var(--nb-border); background: var(--nb-surface);" data-footer></footer>
   </div>
 `;
 
@@ -55,8 +55,8 @@ function renderChrome(route: Route): void {
               router.navigate({ view: 'home' });
             }}
           >
-            ${renderJuiceboxLogo(38)}
-            <span class="font-mono font-bold tracking-tighter">JUICEBOX</span>
+            ${renderJuiceboxLogo(36)}
+            <span class="ww-display font-bold text-[1.2rem] tracking-tight">Juicebox</span>
           </a>
 
           <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
@@ -113,7 +113,7 @@ function renderChrome(route: Route): void {
             }}
           >
             <span>Search</span>
-            <kbd class="text-[10px] px-1 border border-current opacity-80">⌘K</kbd>
+            <kbd class="text-[10px] px-1.5 py-0.5 rounded-md border" style="border-color: var(--nb-border-strong); background: var(--nb-surface-alt);">⌘K</kbd>
           </button>
 
           <button
@@ -149,8 +149,8 @@ function renderChrome(route: Route): void {
 
       <!-- Compact mobile nav strip -->
       <nav
-        class="flex md:hidden items-center gap-1 overflow-x-auto px-3 pb-2.5 border-t-2 pt-2"
-        style="border-color: color-mix(in srgb, var(--nb-border) 20%, transparent);"
+        class="flex md:hidden items-center gap-1.5 overflow-x-auto px-3 pb-2.5 border-t pt-2"
+        style="border-color: var(--nb-border);"
         aria-label="Mobile navigation"
       >
         ${TRACKS.map(
@@ -197,23 +197,24 @@ function renderChrome(route: Route): void {
 
   render(
     html`
-      <div class="nb-shell flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+      <div class="nb-shell flex flex-wrap items-center justify-between gap-3 text-xs" style="color: var(--nb-muted);">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="nb-badge nb-badge-yellow">JUICEBOX</span>
+          <span class="nb-badge nb-badge-pink">JUICEBOX</span>
           <span>
             Built by
             <a
               href="https://goodbran.com/"
               target="_blank"
               rel="noopener noreferrer"
-              class="font-bold underline decoration-2 underline-offset-4 hover:text-[var(--nb-pink)] transition-colors"
+              class="font-semibold underline decoration-1 underline-offset-4 hover:text-[var(--nb-pink)] transition-colors"
+              style="color: var(--nb-ink);"
             >goodbran.com ↗</a>
           </span>
           <span aria-hidden="true" class="opacity-40">·</span>
           <span>100% client-side · Zero backend</span>
         </div>
-        <div>
-          Progress saved locally: <strong>${studied} / ${ALL_TRICKS.length}</strong> tricks practiced
+        <div class="font-mono">
+          Progress saved locally: <strong style="color: var(--nb-ink);">${studied} / ${ALL_TRICKS.length}</strong> tricks practiced
         </div>
       </div>
     `,

@@ -21,6 +21,7 @@ describe('34-trick curriculum registry', () => {
       expect(trick.title.length).toBeGreaterThan(2);
       expect(trick.code.html.trim().length).toBeGreaterThan(0);
       expect(trick.keyTakeaways.length).toBeGreaterThanOrEqual(2);
+      expect(trick.realWorldExamples?.length ?? 0).toBeGreaterThanOrEqual(2);
       const defaults = getDefaultParams(trick.controls);
       expect(typeof defaults).toBe('object');
     }

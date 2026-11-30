@@ -66,25 +66,24 @@ export function mountSearchDialog(
     render(
       html`
         <div
-          class="flex items-center justify-between px-4 py-3 border-b-3"
-          style="background: var(--nb-yellow); color: #111111; border-color: var(--nb-border);"
+          class="flex items-center justify-between px-5 py-3.5 border-b"
+          style="background: var(--ww-hero-bg); border-color: var(--nb-border);"
         >
-          <h1 id="quick-search-title" class="text-base font-bold font-mono uppercase m-0">
-            Quick Jump // 34 Tricks & 5 Tools
+          <h1 id="quick-search-title" class="ww-display text-lg font-bold m-0">
+            Quick Jump <span class="font-mono text-xs font-normal opacity-70 ml-1">34 tricks &amp; 5 tools</span>
           </h1>
           <form method="dialog">
             <button
               type="submit"
-              class="nb-btn nb-btn-sm"
+              class="nb-btn nb-btn-sm nb-btn-pill"
               aria-label="Close search"
-              style="background: #ffffff; color: #111111;"
             >
               ✕ ESC
             </button>
           </form>
         </div>
 
-        <div class="p-4 border-b-2" style="border-color: var(--nb-border);">
+        <div class="p-4 border-b" style="border-color: var(--nb-border);">
           <input
             type="search"
             class="nb-input"
@@ -161,7 +160,7 @@ export function mountSearchDialog(
                           </div>
                           <span
                             class="nb-badge shrink-0"
-                            style=${`background: ${track.accent}; color: ${track.accentText};`}
+                            style=${`background: ${track.softBg}; color: ${track.softText}; border-color: transparent;`}
                           >
                             ${track.shortTitle}
                           </span>

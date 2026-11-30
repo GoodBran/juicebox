@@ -1,11 +1,11 @@
 import { html, type TemplateResult } from 'lit-html';
 
 /**
- * Interactive Neo-Brutalist Juicebox SVG mark with nested transform groups:
+ * Interactive Warm-Whimsy Juicebox SVG mark with nested transform groups:
  * hovering the parent `.jb-logo-trigger` boops the carton while the straw wiggles
  * with delayed follow-through and the center sparkle pops.
  */
-export function renderJuiceboxLogo(size = 38): TemplateResult {
+export function renderJuiceboxLogo(size = 36): TemplateResult {
   return html`
     <svg
       viewBox="0 0 64 64"
@@ -13,75 +13,73 @@ export function renderJuiceboxLogo(size = 38): TemplateResult {
       height=${size}
       fill="none"
       class="jb-logo-svg overflow-visible shrink-0"
+      style="filter: drop-shadow(0 3px 6px rgba(92, 54, 28, 0.18));"
       aria-hidden="true"
     >
       <g class="jb-carton">
-        <!-- Offset shadow -->
-        <path d="M 15 24 L 46 24 L 51 19 L 51 54 L 45 60 L 15 60 Z" fill="#111111" />
         <!-- Nested straw with independent origin for follow-through wiggle -->
         <g class="jb-straw">
           <path
             d="M 34 19 L 38 7 L 53 6"
-            stroke="#111111"
-            stroke-width="9"
+            stroke="#241E2E"
+            stroke-width="7.5"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
           <path
             d="M 34 19 L 38 7 L 53 6"
-            stroke="#FF3D8B"
-            stroke-width="4.2"
+            stroke="#FB7185"
+            stroke-width="4"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
         </g>
         <!-- Top lid -->
         <polygon
-          points="10,21 17,15 47,15 40,21"
-          fill="#00E676"
-          stroke="#111111"
-          stroke-width="3.4"
+          points="11,22 18,16 48,16 41,22"
+          fill="#34D399"
+          stroke="#241E2E"
+          stroke-width="2.4"
           stroke-linejoin="round"
         />
-        <ellipse cx="34" cy="18" rx="3.4" ry="1.6" fill="#111111" />
+        <ellipse cx="34" cy="19" rx="3.2" ry="1.5" fill="#241E2E" />
         <!-- Right 3D side panel -->
         <polygon
-          points="40,21 47,15 47,50 40,56"
-          fill="#00E5FF"
-          stroke="#111111"
-          stroke-width="3.4"
+          points="41,22 48,16 48,50 41,56"
+          fill="#38BDF8"
+          stroke="#241E2E"
+          stroke-width="2.4"
           stroke-linejoin="round"
         />
         <!-- Main front carton -->
         <rect
-          x="10"
-          y="21"
+          x="11"
+          y="22"
           width="30"
-          height="35"
-          fill="#FFE500"
-          stroke="#111111"
-          stroke-width="3.4"
+          height="34"
+          rx="4"
+          fill="#FBBF24"
+          stroke="#241E2E"
+          stroke-width="2.4"
           stroke-linejoin="round"
         />
-        <!-- Label -->
+        <!-- Soft label -->
         <rect
-          x="14.5"
-          y="28.5"
+          x="15.5"
+          y="29"
           width="21"
           height="20"
-          fill="#FFFDF4"
-          stroke="#111111"
-          stroke-width="2.6"
+          rx="4"
+          fill="#FFFDF8"
+          stroke="#241E2E"
+          stroke-width="1.8"
           stroke-linejoin="round"
         />
         <!-- Center sparkle -->
         <path
           class="jb-spark"
-          d="M 25 32 L 27.1 36.4 L 31.5 38.5 L 27.1 40.6 L 25 45 L 22.9 40.6 L 18.5 38.5 L 22.9 36.4 Z"
-          fill="#FF3D8B"
-          stroke="#111111"
-          stroke-width="1.8"
-          stroke-linejoin="round"
+          d="M 26 32.5 L 28.1 36.9 L 32.5 39 L 28.1 41.1 L 26 45.5 L 23.9 41.1 L 19.5 39 L 23.9 36.9 Z"
+          fill="#F43F5E"
         />
       </g>
     </svg>

@@ -20,6 +20,29 @@ export const designChoreographyAndSoundTricks: TrickDefinition[] = [
       'Confirm floats upward with green confirmation; Cancel drops downward quietly.',
       'Re-open mid-exit to verify clean interrupt recovery!',
     ],
+    realWorldExamples: [
+      {
+        product: 'Apple Mail (iOS)',
+        where: 'Send vs. Delete Draft Exit',
+        detail:
+          'Sending a message lifts it cleanly upward toward the outbox, whereas trashing it shrinks and drops downward—two distinct exits for the same closed state.',
+        url: 'https://www.apple.com/ios/',
+      },
+      {
+        product: 'Things 3',
+        where: 'Task Confirm vs. Quick-Entry Cancel',
+        detail:
+          'Submitting a new to-do animates forward with crisp confirmation momentum, while canceling settles softly back down to where the sheet opened.',
+        url: 'https://culturedcode.com/things/',
+      },
+      {
+        product: 'Linear & Stripe',
+        where: 'Confirmation & Command Modals',
+        detail:
+          'Differentiate primary submission exits (upward lift with success feedback) from Escape or backdrop dismissals (quiet downward fade-out).',
+        url: 'https://linear.app',
+      },
+    ],
     tags: ['action-driven', 'dialog', 'confirm', 'cancel', 'ux', 'craft'],
     controls: [
       { type: 'action', key: 'open', label: 'Open Confirmation Card' },
@@ -30,12 +53,13 @@ export const designChoreographyAndSoundTricks: TrickDefinition[] = [
   <p>Apply changes to production?</p>
   <div class="row">
     <button id="cancel">Cancel</button>
-    <button id="confirm" style="background:#00E676">Confirm ✓</button>
+    <button id="confirm" style="background:#34D399;color:#06261A">Confirm ✓</button>
   </div>
 </div>`,
       css: `.card {
-  margin-top: 16px; padding: 16px; width: 250px;
-  border: 3px solid #111; background: #fff; box-shadow: 5px 5px 0 #111;
+  margin-top: 16px; padding: 18px; width: 260px; border-radius: 18px;
+  border: 1px solid rgba(36, 30, 46, 0.14); background: #FAF7F0; color: #241E2E;
+  box-shadow: 0 18px 36px -8px rgba(10, 6, 24, 0.35);
   transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
 }
 .row { display: flex; gap: 10px; justify-content: flex-end; }
@@ -59,17 +83,24 @@ document.getElementById('confirm').addEventListener('click', () => {
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-5 w-full">
-          <button type="button" class="nb-btn nb-btn-yellow" data-open>💾 Save Changes</button>
-          <div class="h-44 w-full flex items-center justify-center relative">
-            <div class="nb-card p-5 w-72 flex flex-col gap-3" style="background:#FFFDF5; color:#111; opacity:0; pointer-events:none;" data-dialog>
-              <div class="font-bold text-base">Deploy new animation build?</div>
-              <p class="text-xs m-0" style="color:#444;">Watch how Confirm lifts upward while Cancel drops back down.</p>
-              <div class="flex justify-end gap-2">
-                <button type="button" class="nb-btn nb-btn-sm" data-cancel>Cancel</button>
-                <button type="button" class="nb-btn nb-btn-sm nb-btn-mint" data-confirm>Confirm ✓</button>
+          <button type="button" class="nb-btn nb-btn-yellow nb-btn-pill" data-open>💾 Save Changes</button>
+          <div class="h-48 w-full flex items-center justify-center relative">
+            <div class="rounded-2xl p-5 w-76 flex flex-col gap-3.5 border border-white/25"
+                 style="background:#FAF7F0; color:#241E2E; box-shadow: 0 18px 40px -8px rgba(10,6,24,0.55), 0 2px 6px rgba(0,0,0,0.25); opacity:0; pointer-events:none;" data-dialog>
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full inline-flex items-center justify-center text-xs font-bold"
+                      style="background:#D1FAE5; color:#065F46;">✓</span>
+                <div class="font-bold text-base tracking-tight">Deploy new animation build?</div>
+              </div>
+              <p class="text-xs m-0 leading-relaxed" style="color:#635A70;">Watch how Confirm lifts upward while Cancel drops quietly back down.</p>
+              <div class="flex justify-end gap-2 pt-1">
+                <button type="button" class="nb-btn nb-btn-sm nb-btn-pill"
+                        style="background:#EFE9DC; color:#241E2E; border-color:rgba(36,30,46,0.16); box-shadow:none;" data-cancel>Cancel</button>
+                <button type="button" class="nb-btn nb-btn-sm nb-btn-pill"
+                        style="background:#34D399; color:#06261A; border-color:transparent; box-shadow:0 6px 16px -4px rgba(52,211,153,0.45);" data-confirm>Confirm ✓</button>
               </div>
             </div>
-            <div class="absolute bottom-0 font-mono text-xs text-white/75" data-log>Click "Save Changes" to open.</div>
+            <div class="ww-stage-pill absolute bottom-0" data-log>Click "Save Changes" to open.</div>
           </div>
         </div>
       `;
@@ -132,6 +163,28 @@ document.getElementById('confirm').addEventListener('click', () => {
       'Child `<g class="fuse">` pivots where the cord exits the cap with extra overshoot & delay.',
       'Crank up the Magnitude slider and switch to 0.2× Slow-Mo to see the secondary whip!',
     ],
+    realWorldExamples: [
+      {
+        product: 'Juicebox',
+        where: 'Carton & Straw Hover Logo',
+        detail:
+          'Nests the drinking straw and sparkle inside the tilting carton with independent transform-origins and a 45ms delay so the straw whips with organic follow-through.',
+      },
+      {
+        product: 'Duolingo',
+        where: 'Character & Achievement Badge Motion',
+        detail:
+          'Layers head, wing, and accessory transforms inside parent body groups so celebratory jumps propagate with overlapping secondary action.',
+        url: 'https://www.duolingo.com',
+      },
+      {
+        product: 'Apple iOS & macOS',
+        where: 'Interactive Weather & App Badges',
+        detail:
+          'Composes parent container tilt with delayed inner child elements (clouds, sun rays, compass needles) for tactile layered depth.',
+        url: 'https://www.apple.com',
+      },
+    ],
     tags: ['nested-transforms', 'follow-through', 'transform-origin', 'svg', 'craft'],
     hasNaiveMode: true,
     naiveLabel: 'Flat (Single Transform)',
@@ -145,16 +198,16 @@ document.getElementById('confirm').addEventListener('click', () => {
       html: `<button class="bomb-btn" id="bomb">
   <svg viewBox="0 0 100 100" width="90" height="90">
     <g class="bomb-body">
-      <circle cx="48" cy="62" r="28" fill="#181C2E" stroke="#111" stroke-width="4"/>
-      <rect x="40" y="29" width="16" height="10" rx="2" fill="#434659" stroke="#111" stroke-width="3"/>
+      <circle cx="48" cy="62" r="28" fill="#282242" stroke="#FAF7F0" stroke-width="3"/>
+      <rect x="40" y="29" width="16" height="10" rx="3" fill="#6366F1" stroke="#FAF7F0" stroke-width="2.5"/>
       <g class="fuse">
-        <path d="M 48 29 Q 54 12 72 15" fill="none" stroke="#FFE500" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="74" cy="15" r="7" fill="#FF3D8B"/>
+        <path d="M 48 29 Q 54 12 72 15" fill="none" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="74" cy="15" r="7" fill="#FB7185"/>
       </g>
     </g>
   </svg>
 </button>`,
-      css: `.bomb-btn { background: #FFFDF5; padding: 14px; }
+      css: `.bomb-btn { background: #1E1A30; padding: 14px; border-radius: 20px; }
 .bomb-body {
   transform-box: fill-box; transform-origin: 50% 90%;
   transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -169,24 +222,41 @@ document.getElementById('confirm').addEventListener('click', () => {
     },
     mountStage(ctx) {
       ctx.container.innerHTML = `
-        <div class="flex flex-col items-center gap-4">
-          <button type="button" class="w-40 h-40 border-3 border-white bg-[#1D2238] flex items-center justify-center cursor-pointer overflow-visible"
-                  style="box-shadow:6px 6px 0 #000;" data-bomb-btn aria-label="Shake bomb icon">
+        <div class="flex flex-col items-center gap-5">
+          <button type="button" class="w-44 h-44 rounded-3xl border border-white/15 flex items-center justify-center cursor-pointer overflow-visible"
+                  style="background: linear-gradient(145deg, #282242 0%, #1E1A30 100%); box-shadow: 0 16px 36px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12);" data-bomb-btn aria-label="Shake bomb icon">
             <svg viewBox="0 0 120 120" class="w-32 h-32 overflow-visible">
+              <defs>
+                <radialGradient id="ww-bomb-grad" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#4A4173"/>
+                  <stop offset="55%" stop-color="#282242"/>
+                  <stop offset="100%" stop-color="#141026"/>
+                </radialGradient>
+                <radialGradient id="ww-spark-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.75"/>
+                  <stop offset="60%" stop-color="#FB7185" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
               <g data-body style="transform-box:fill-box; transform-origin: 50% 88%;">
-                <circle cx="56" cy="74" r="32" fill="#11131D" stroke="#FAF7EE" stroke-width="4"/>
-                <circle cx="44" cy="63" r="7" fill="rgba(255,255,255,0.22)"/>
-                <rect x="46" y="36" width="20" height="11" rx="2" fill="#6B728E" stroke="#FAF7EE" stroke-width="3"/>
+                <ellipse cx="56" cy="107" rx="22" ry="4.5" fill="rgba(0,0,0,0.35)"/>
+                <circle cx="56" cy="74" r="32" fill="url(#ww-bomb-grad)" stroke="rgba(255,255,255,0.22)" stroke-width="2.5"/>
+                <path d="M 36 60 A 22 22 0 0 1 52 48" fill="none" stroke="rgba(250,247,240,0.3)" stroke-width="4" stroke-linecap="round"/>
+                <rect x="45" y="36" width="22" height="12" rx="4" fill="#6366F1" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+                <rect x="49" y="39" width="14" height="2.5" rx="1.25" fill="rgba(255,255,255,0.3)"/>
                 <g data-fuse style="transform-box:fill-box; transform-origin: 12% 95%;">
-                  <path d="M 56 36 C 58 18, 72 14, 88 20" fill="none" stroke="#FFE500" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M 56 36 C 58 18, 72 14, 88 20" fill="none" stroke="#FB923C" stroke-width="6.5" stroke-linecap="round"/>
+                  <path d="M 56 36 C 58 18, 72 14, 88 20" fill="none" stroke="#FBBF24" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 4"/>
                   <g data-spark style="transform-box:fill-box; transform-origin: center;">
-                    <path d="M 90 10 L 93 17 L 100 20 L 93 23 L 90 30 L 87 23 L 80 20 L 87 17 Z" fill="#FF3D8B" stroke="#FFE500" stroke-width="1.5"/>
+                    <circle cx="90" cy="20" r="15" fill="url(#ww-spark-glow)"/>
+                    <path d="M 90 9 L 93.2 16.8 L 101 20 L 93.2 23.2 L 90 31 L 86.8 23.2 L 79 20 L 86.8 16.8 Z" fill="#FB7185" stroke="#FBBF24" stroke-width="1.5" stroke-linejoin="round"/>
+                    <circle cx="90" cy="20" r="3.2" fill="#FAF7F0"/>
                   </g>
                 </g>
               </g>
             </svg>
           </button>
-          <span class="font-mono text-xs text-white/75">Hover or click the bomb — watch the fuse whip independently!</span>
+          <span class="ww-stage-pill text-center">Hover or click the bomb — watch the fuse whip independently!</span>
         </div>
       `;
 
@@ -268,6 +338,29 @@ document.getElementById('confirm').addEventListener('click', () => {
       'Always use `animation-fill-mode: backwards` (or `both`) so items don’t flash visible before their delay.',
       'Try **0.2× Slow-Mo** above to inspect the container → list → badge choreography!',
     ],
+    realWorldExamples: [
+      {
+        product: 'Apple.com',
+        where: 'Global Search Dropdown Results',
+        detail:
+          'Reveals quick-link suggestions in a tight ~25ms cascade right after the search panel opens, guiding the eye downward without feeling sluggish.',
+        url: 'https://www.apple.com',
+      },
+      {
+        product: 'Linear',
+        where: 'Feature Grids & Roadmap Lists',
+        detail:
+          'Staggers entering cards with tight 25–40ms steps capped to a small max delay so long lists feel orchestrated instead of delayed.',
+        url: 'https://linear.app',
+      },
+      {
+        product: 'Clerk',
+        where: 'Menu Popovers & Component Showcases',
+        detail:
+          'Choreographs container scale, row arrival, and footer accents using backwards fill-mode so delayed elements stay invisible until their cue.',
+        url: 'https://clerk.com',
+      },
+    ],
     tags: ['stagger', 'choreography', 'dropdown', 'css-variables', 'quick-win'],
     hasNaiveMode: true,
     naiveLabel: 'All At Once (0ms)',
@@ -285,11 +378,12 @@ document.getElementById('confirm').addEventListener('click', () => {
   <li style="--i: 3">04 · Boops & Sound</li>
 </ul>`,
       css: `.menu {
-  list-style: none; padding: 12px; margin-top: 12px; width: 240px;
-  border: 3px solid #111; background: #fff; box-shadow: 5px 5px 0 #111;
+  list-style: none; padding: 12px; margin-top: 12px; width: 250px;
+  border-radius: 18px; border: 1px solid rgba(36, 30, 46, 0.12);
+  background: #FAF7F0; color: #241E2E; box-shadow: 0 16px 32px -8px rgba(10, 6, 24, 0.3);
 }
 .menu li {
-  padding: 8px 10px; font-weight: 700; border-bottom: 2px solid #eee;
+  padding: 9px 12px; font-weight: 600; border-radius: 10px;
 }
 .menu.open li {
   animation: slideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
@@ -308,31 +402,31 @@ menu.classList.add('open');`,
     },
     mountStage(ctx) {
       const items = [
-        { title: 'Particles & Polar Math', tag: 'TRK 01', color: '#FFE500' },
-        { title: 'SVG Self-Drawing Paths', tag: 'TRK 02', color: '#00E5FF' },
-        { title: 'Spring Physics & linear()', tag: 'TRK 02', color: '#00E676' },
-        { title: 'Boops & Nested Motion', tag: 'TRK 03', color: '#FF3D8B' },
+        { title: 'Particles & Polar Math', tag: 'TRK 01', bg: '#FBBF24', ink: '#261605' },
+        { title: 'SVG Self-Drawing Paths', tag: 'TRK 02', bg: '#38BDF8', ink: '#072236' },
+        { title: 'Spring Physics & linear()', tag: 'TRK 02', bg: '#34D399', ink: '#06261A' },
+        { title: 'Boops & Nested Motion', tag: 'TRK 03', bg: '#FB7185', ink: '#FFFFFF' },
       ];
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-4 w-full max-w-sm">
-          <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm self-start" data-open>▾ Open Choreographed Menu</button>
-          <div class="w-full border-3 border-black bg-[#FFFDF5] text-[#111] p-4 relative overflow-hidden"
-               style="box-shadow:6px 6px 0 #000;" data-panel>
+          <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm nb-btn-pill self-start" data-open>▾ Open Choreographed Menu</button>
+          <div class="w-full rounded-2xl border border-white/25 bg-[#FAF7F0] text-[#241E2E] p-3.5 relative overflow-hidden"
+               style="box-shadow: 0 18px 40px -10px rgba(8,5,20,0.55), 0 2px 6px rgba(0,0,0,0.22);" data-panel>
             <div class="flex flex-col gap-2" data-list>
               ${items
                 .map(
                   (it, i) => `
-                <div class="flex items-center justify-between px-3 py-2 border-2 border-black font-bold text-sm"
-                     style="background:#fff;" data-row="${i}">
+                <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm"
+                     style="background:#FFFFFF; border: 1px solid rgba(36,30,46,0.09); box-shadow: 0 1px 2px rgba(36,30,46,0.05);" data-row="${i}">
                   <span>${it.title}</span>
-                  <span class="font-mono text-[10px] px-1.5 py-0.5 border border-black" style="background:${it.color};">${it.tag}</span>
+                  <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:${it.bg}; color:${it.ink};">${it.tag}</span>
                 </div>
               `,
                 )
                 .join('')}
             </div>
-            <div class="mt-3 px-3 py-1.5 border-2 border-black font-mono text-xs font-bold flex items-center justify-between"
-                 style="background:#FFE500;" data-mascot>
+            <div class="mt-3 px-3.5 py-2 rounded-xl font-mono text-xs font-semibold flex items-center justify-between"
+                 style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); color: #78350F; border: 1px solid rgba(245,158,11,0.32);" data-mascot>
               <span>★ Box-Model Mascot Arrives Last!</span>
               <span>✨</span>
             </div>
@@ -409,6 +503,29 @@ menu.classList.add('open');`,
       'Use `clampedNormalize(count, 1, 8, 750, 140)` to compress duration smoothly.',
       'Click "Open Command Palette" 8 times below and feel it adapt to your mastery!',
     ],
+    realWorldExamples: [
+      {
+        product: 'Path of Exile 2',
+        where: 'Repeated Crafting & Orb Animations',
+        detail:
+          'Speeds up crafting visual feedback on consecutive rapid clicks so first-time reveals feel weighty while experienced players can craft quickly without waiting.',
+        url: 'https://pathofexile2.com',
+      },
+      {
+        product: 'Tinkersynth',
+        where: 'Rapid Generative Parameter Controls',
+        detail:
+          'Balances expressive first-interaction transitions with brisk repeat velocity as users rapidly iterate through creative variations.',
+        url: 'https://tinkersynth.com',
+      },
+      {
+        product: 'Raycast & Command Palettes',
+        where: 'Power-User Shortcut Invocations',
+        detail:
+          'Compresses entrance flourishes for frequent keyboard invocations so high-frequency daily commands feel instantaneous.',
+        url: 'https://www.raycast.com',
+      },
+    ],
     tags: ['personalized', 'adaptive', 'localStorage', 'normalize', 'ux'],
     controls: [
       { type: 'action', key: 'trigger', label: '⚡ Trigger Repeat Action' },
@@ -419,9 +536,9 @@ menu.classList.add('open');`,
 <div id="info" style="margin-top:12px;font:700 13px monospace;"></div>
 <div class="drawer" id="drawer">✨ Adaptive Panel</div>`,
       css: `.drawer {
-  margin-top: 14px; padding: 18px 28px;
-  background: #00E5FF; color: #111; border: 3px solid #111;
-  box-shadow: 5px 5px 0 #111; font-weight: 700;
+  margin-top: 14px; padding: 18px 28px; border-radius: 16px;
+  background: linear-gradient(135deg, #FCD34D, #FBBF24); color: #261605;
+  box-shadow: 0 10px 24px -4px rgba(251, 191, 36, 0.45); font-weight: 700;
 }`,
       js: `const drawer = document.getElementById('drawer');
 const info = document.getElementById('info');
@@ -443,22 +560,24 @@ document.getElementById('go').addEventListener('click', () => {
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-5 w-full max-w-md">
           <div class="flex items-center gap-3">
-            <button type="button" class="nb-btn nb-btn-cyan" data-go>⚡ Trigger Action</button>
-            <button type="button" class="nb-btn nb-btn-sm" data-reset>↺ Reset Count</button>
+            <button type="button" class="nb-btn nb-btn-cyan nb-btn-pill" data-go>⚡ Trigger Action</button>
+            <button type="button" class="nb-btn nb-btn-sm nb-btn-pill" data-reset>↺ Reset Count</button>
           </div>
-          <div class="w-full h-32 border-2 border-white/25 bg-black/35 flex items-center justify-center overflow-hidden">
-            <div class="px-6 py-4 border-3 border-black font-bold text-black text-base"
-                 style="background:#FFE500; box-shadow:5px 5px 0 #000;" data-drawer>
-              🚀 Command Palette Opened
+          <div class="ww-stage-track w-full h-36 flex items-center justify-center overflow-hidden px-4">
+            <div class="px-6 py-3.5 rounded-2xl border border-white/25 font-bold text-[#261605] text-sm sm:text-base flex items-center gap-2.5"
+                 style="background: linear-gradient(135deg, #FCD34D 0%, #FBBF24 100%); box-shadow: 0 12px 28px -6px rgba(251,191,36,0.45), inset 0 1px 0 rgba(255,255,255,0.45);" data-drawer>
+              <span>🚀</span>
+              <span>Command Palette Opened</span>
             </div>
           </div>
-          <div class="w-full">
-            <div class="flex justify-between font-mono text-xs text-white/75 mb-1">
+          <div class="w-full flex flex-col gap-2">
+            <div class="flex justify-between font-mono text-[11px] text-white/75 px-0.5">
               <span>First-Time Delight (820ms)</span>
               <span>Power User (120ms)</span>
             </div>
-            <div class="h-3 border-2 border-white/40 bg-black/50">
-              <div class="h-full bg-[#00E676] transition-all duration-150" data-meter></div>
+            <div class="ww-stage-track h-3.5 rounded-full overflow-hidden p-0.5">
+              <div class="h-full rounded-full transition-all duration-200"
+                   style="background: linear-gradient(90deg, #FBBF24 0%, #34D399 55%, #38BDF8 100%); box-shadow: 0 0 12px rgba(52,211,153,0.45);" data-meter></div>
             </div>
           </div>
         </div>
@@ -526,6 +645,29 @@ document.getElementById('go').addEventListener('click', () => {
       'Tip #3: Pitch ramps — raise playback pitch as a user drags a slider or builds a combo streak!',
       'Tip #4: Always provide a clean mute toggle (see the masthead speaker icon).',
     ],
+    realWorldExamples: [
+      {
+        product: 'Duolingo',
+        where: 'Lesson Chimes & Streak Fanfare',
+        detail:
+          'Pairs consecutive correct answers with ascending harmonic chimes and soft tactile pops, turning repetitive exercises into musical momentum.',
+        url: 'https://www.duolingo.com',
+      },
+      {
+        product: 'Josh W. Comeau',
+        where: 'Interactive Blog Switches & Boop Audio',
+        detail:
+          'Uses pitch-varied pops, distinct rising/falling switch pairs, and a prominent global mute control built around his use-sound library.',
+        url: 'https://www.joshwcomeau.com/react/announcing-use-sound-react-hook/',
+      },
+      {
+        product: 'Apple iOS',
+        where: 'Keyboard Ticks & Picker Wheel Audio',
+        detail:
+          'Varies subtle click timbre between regular keys, delete, and return while synchronizing crisp micro-ticks to scroll wheel detents and haptics.',
+        url: 'https://www.apple.com/ios/',
+      },
+    ],
     tags: ['sound', 'web-audio', 'howler', 'pitch', 'tactile', 'craft'],
     hasNaiveMode: true,
     naiveLabel: 'Static Single Sample',
@@ -538,10 +680,10 @@ document.getElementById('go').addEventListener('click', () => {
     code: {
       html: `<div style="display:flex;flex-direction:column;gap:14px;align-items:center;">
   <button id="click">Click Rapidly (Organic Detune)</button>
-  <button id="toggle" style="background:#00E5FF">Switch: OFF</button>
+  <button id="toggle" style="background:#38BDF8;color:#072236">Switch: OFF</button>
   <input id="dial" type="range" min="0" max="16" value="4" style="width:220px"/>
 </div>`,
-      css: `button { min-width: 240px; }`,
+      css: `button { min-width: 240px; border-radius: 999px; }`,
       js: `const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let ctx;
 function tone(freq, endFreq, dur = 0.05) {
@@ -585,24 +727,27 @@ document.getElementById('dial').addEventListener('input', (e) => {
       let lastSlider = Number(ctx.getState().params.slider);
 
       ctx.container.innerHTML = `
-        <div class="w-full max-w-lg grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="p-4 border-2 border-white/30 bg-black/35 flex flex-col items-center gap-3">
-            <span class="font-mono text-[11px] text-[#FFE500]">TIP 1 · VARIATION</span>
-            <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm w-full" data-tap>Tap Fast!</button>
-            <span class="font-mono text-[11px] text-white/70" data-tap-info>Ready</span>
+        <div class="w-full max-w-lg grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col items-center gap-3"
+               style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);">
+            <span class="font-mono text-[11px] font-semibold tracking-wide text-[#FBBF24]">TIP 1 · VARIATION</span>
+            <button type="button" class="nb-btn nb-btn-yellow nb-btn-sm nb-btn-pill w-full" data-tap>Tap Fast!</button>
+            <span class="font-mono text-[11px] text-white/75" data-tap-info>Ready</span>
           </div>
-          <div class="p-4 border-2 border-white/30 bg-black/35 flex flex-col items-center gap-3">
-            <span class="font-mono text-[11px] text-[#00E5FF]">TIP 2 · ON / OFF</span>
-            <button type="button" class="nb-btn nb-btn-sm w-full" data-switch>OFF ○</button>
-            <span class="font-mono text-[11px] text-white/70">Rising vs Falling</span>
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col items-center gap-3"
+               style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);">
+            <span class="font-mono text-[11px] font-semibold tracking-wide text-[#38BDF8]">TIP 2 · ON / OFF</span>
+            <button type="button" class="nb-btn nb-btn-sm nb-btn-pill w-full" data-switch>OFF ○</button>
+            <span class="font-mono text-[11px] text-white/75">Rising vs Falling</span>
           </div>
-          <div class="p-4 border-2 border-white/30 bg-black/35 flex flex-col items-center gap-3">
-            <span class="font-mono text-[11px] text-[#FF3D8B]">TIP 3 · PITCH STREAK</span>
-            <button type="button" class="nb-btn nb-btn-pink nb-btn-sm w-full" data-streak>Combo ×0</button>
-            <span class="font-mono text-[11px] text-white/70">Climbs musical scale!</span>
+          <div class="p-4 rounded-2xl border border-white/15 bg-[#1E1A30]/90 shadow-lg flex flex-col items-center gap-3"
+               style="box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);">
+            <span class="font-mono text-[11px] font-semibold tracking-wide text-[#FB7185]">TIP 3 · PITCH STREAK</span>
+            <button type="button" class="nb-btn nb-btn-pink nb-btn-sm nb-btn-pill w-full" data-streak>Combo ×0</button>
+            <span class="font-mono text-[11px] text-white/75">Climbs musical scale!</span>
           </div>
         </div>
-        <div class="mt-5 font-mono text-xs text-white/75 text-center" data-mute-warn></div>
+        <div class="ww-stage-pill mt-5 text-center" style="white-space: normal; line-height: 1.45;" data-mute-warn></div>
       `;
 
       const tapBtn = ctx.container.querySelector<HTMLButtonElement>('[data-tap]')!;
@@ -627,7 +772,7 @@ document.getElementById('dial').addEventListener('input', (e) => {
       swBtn.addEventListener('click', () => {
         switchOn = !switchOn;
         swBtn.textContent = switchOn ? 'ON ●' : 'OFF ○';
-        swBtn.className = `nb-btn nb-btn-sm w-full ${switchOn ? 'nb-btn-mint' : ''}`;
+        swBtn.className = `nb-btn nb-btn-sm nb-btn-pill w-full ${switchOn ? 'nb-btn-mint' : ''}`;
         if (ctx.getState().mode === 'trick') ctx.sound.playSwitch(switchOn);
         else ctx.sound.playClick(false);
       });
@@ -636,8 +781,15 @@ document.getElementById('dial').addEventListener('input', (e) => {
       streakBtn.addEventListener('click', () => {
         combo = (combo % 10) + 1;
         streakBtn.textContent = `Combo ×${combo}`;
-        const pitch = ctx.getState().mode === 'trick' ? 0.8 + combo * 0.1 : 1;
+        const st = ctx.getState();
+        const pitch = st.mode === 'trick' ? 0.8 + combo * 0.1 : 1;
         ctx.sound.playPop(pitch);
+        if (!st.reducedMotion) {
+          streakBtn.animate(
+            [{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }],
+            { duration: 180, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' },
+          );
+        }
         if (streakReset) window.clearTimeout(streakReset);
         streakReset = window.setTimeout(() => {
           combo = 0;

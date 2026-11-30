@@ -56,28 +56,30 @@ export function mountArcadeView(container: HTMLElement, tool: string): () => voi
 
   render(
     html`
-      <div class="nb-shell py-6 sm:py-8">
+      <div class="nb-shell py-7 sm:py-9">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div class="flex items-center gap-3">
-            <span class="nb-badge nb-badge-pink">ARCADE</span>
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight m-0">Interactive Studios</h1>
+            <span class="nb-badge nb-badge-pink">Arcade</span>
+            <h1 class="ww-display text-3xl sm:text-4xl font-bold tracking-tight m-0">Interactive Studios</h1>
           </div>
         </div>
 
-        <nav class="flex flex-wrap gap-2.5 mb-6" aria-label="Arcade tools">
+        <nav class="flex flex-wrap gap-2 mb-6" aria-label="Arcade tools">
           ${TOOLS.map(
             (t) => html`
               <button
                 type="button"
-                class="nb-btn nb-btn-sm"
-                style=${tool === t.id ? `background: ${t.color}; color: #111111;` : ''}
+                class="nb-btn nb-btn-sm nb-btn-pill"
+                style=${tool === t.id
+                  ? 'background: var(--nb-pink); color: light-dark(#ffffff, #1c0c14); border-color: transparent;'
+                  : ''}
                 aria-current=${tool === t.id ? 'page' : 'false'}
                 @click=${() => {
                   soundEngine.playClick(true);
                   router.navigate({ view: 'arcade', tool: t.id });
                 }}
               >
-                <span class="font-mono text-[10px] px-1 border border-black bg-white text-black">${t.badge}</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-full" style="background: rgba(0,0,0,0.12);">${t.badge}</span>
                 ${t.label}
               </button>
             `,
@@ -156,15 +158,15 @@ function mountMatchCurveGame(host: HTMLElement): () => void {
 
             <div class="nb-stage p-5 gap-5 items-stretch" style="min-height: 220px;">
               <div>
-                <div class="font-mono text-xs text-[#FF3D8B] font-bold mb-1.5">MYSTERY TARGET CURVE</div>
-                <div class="h-14 border-2 border-white/30 bg-black/45 p-2 relative">
-                  <div class="w-9 h-9 border-2 border-black" style="background:#FF3D8B;" data-target-puck></div>
+                <div class="font-mono text-xs text-[#FB7185] font-semibold mb-1.5">MYSTERY TARGET CURVE</div>
+                <div class="h-14 rounded-xl border border-white/15 bg-black/30 p-2 relative">
+                  <div class="w-9 h-9 rounded-lg shadow-md" style="background:#FB7185;" data-target-puck></div>
                 </div>
               </div>
               <div>
-                <div class="font-mono text-xs text-[#FFE500] font-bold mb-1.5">YOUR GUESS: ${formatCubicBezier(guess)}</div>
-                <div class="h-14 border-2 border-white/30 bg-black/45 p-2 relative">
-                  <div class="w-9 h-9 border-2 border-black" style="background:#FFE500;" data-guess-puck></div>
+                <div class="font-mono text-xs text-[#FBBF24] font-semibold mb-1.5">YOUR GUESS: ${formatCubicBezier(guess)}</div>
+                <div class="h-14 rounded-xl border border-white/15 bg-black/30 p-2 relative">
+                  <div class="w-9 h-9 rounded-lg shadow-md" style="background:#FBBF24;" data-guess-puck></div>
                 </div>
               </div>
             </div>
@@ -202,32 +204,32 @@ function mountMatchCurveGame(host: HTMLElement): () => void {
             <h2 class="text-sm font-mono font-bold uppercase m-0 self-start">Drag Control Handles (P1 & P2)</h2>
             <svg
               viewBox="-25 -95 250 380"
-              class="w-full max-w-xs h-80 border-3 border-black bg-[#151929] select-none touch-none cursor-crosshair"
+              class="w-full max-w-xs h-80 rounded-2xl border border-white/10 bg-[#1E1A30] select-none touch-none cursor-crosshair"
               data-curve-svg
               @pointermove=${onPointerMove}
               @pointerup=${() => (dragging = null)}
               @pointerleave=${() => (dragging = null)}
             >
-              <rect x="0" y="0" width="200" height="200" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.28)" stroke-dasharray="4 4"/>
-              <text x="4" y="-6" fill="rgba(255,255,255,0.45)" font-size="10" font-family="monospace">y = 1.0 (overshoot above)</text>
-              <text x="4" y="216" fill="rgba(255,255,255,0.45)" font-size="10" font-family="monospace">y = 0.0 (anticipation below)</text>
+              <rect x="0" y="0" width="200" height="200" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.22)" stroke-dasharray="4 4"/>
+              <text x="4" y="-6" fill="rgba(255,255,255,0.5)" font-size="10" font-family="monospace">y = 1.0 (overshoot above)</text>
+              <text x="4" y="216" fill="rgba(255,255,255,0.5)" font-size="10" font-family="monospace">y = 0.0 (anticipation below)</text>
               ${revealed
                 ? svg`
                     <path
                       d=${`M 0 200 C ${t1.sx} ${t1.sy}, ${t2.sx} ${t2.sy}, 200 0`}
                       fill="none"
-                      stroke="#FF3D8B"
+                      stroke="#FB7185"
                       stroke-width="4"
                       stroke-dasharray="7 5"
                     />
                   `
                 : ''}
-              <line x1="0" y1="200" x2=${g1.sx} y2=${g1.sy} stroke="#00E5FF" stroke-width="2" stroke-dasharray="4 3"/>
-              <line x1="200" y1="0" x2=${g2.sx} y2=${g2.sy} stroke="#00E676" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="0" y1="200" x2=${g1.sx} y2=${g1.sy} stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="200" y1="0" x2=${g2.sx} y2=${g2.sy} stroke="#34D399" stroke-width="2" stroke-dasharray="4 3"/>
               <path
                 d=${`M 0 200 C ${g1.sx} ${g1.sy}, ${g2.sx} ${g2.sy}, 200 0`}
                 fill="none"
-                stroke="#FFE500"
+                stroke="#FBBF24"
                 stroke-width="4.5"
                 stroke-linecap="round"
               />
@@ -237,8 +239,8 @@ function mountMatchCurveGame(host: HTMLElement): () => void {
                 cx=${g1.sx}
                 cy=${g1.sy}
                 r="11"
-                fill="#00E5FF"
-                stroke="#111"
+                fill="#38BDF8"
+                stroke="#1E1A30"
                 stroke-width="2.5"
                 style="cursor: grab;"
                 @pointerdown=${(e: PointerEvent) => {
@@ -250,8 +252,8 @@ function mountMatchCurveGame(host: HTMLElement): () => void {
                 cx=${g2.sx}
                 cy=${g2.sy}
                 r="11"
-                fill="#00E676"
-                stroke="#111"
+                fill="#34D399"
+                stroke="#1E1A30"
                 stroke-width="2.5"
                 style="cursor: grab;"
                 @pointerdown=${(e: PointerEvent) => {
@@ -260,7 +262,7 @@ function mountMatchCurveGame(host: HTMLElement): () => void {
                 }}
               />
             </svg>
-            <code class="font-mono text-xs px-3 py-1.5 border-2 border-black bg-[#FFE500] text-[#111]">
+            <code class="nb-badge nb-badge-yellow font-mono text-xs px-3 py-1.5">
               ${formatCubicBezier(guess)}
             </code>
           </div>
@@ -359,7 +361,7 @@ function mountPathStepper(host: HTMLElement): () => void {
                       <path
                         d=${current.cumulativeD}
                         fill="none"
-                        stroke="#00E5FF"
+                        stroke="#38BDF8"
                         stroke-width=${strokeW * 1.4}
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -371,15 +373,15 @@ function mountPathStepper(host: HTMLElement): () => void {
                             y1=${idx === 0 ? current.from.y : current.to.y}
                             x2=${cp.x}
                             y2=${cp.y}
-                            stroke="#FFE500"
+                            stroke="#FBBF24"
                             stroke-width=${strokeW * 0.6}
                             stroke-dasharray=${`${strokeW} ${strokeW}`}
                           />
-                          <circle cx=${cp.x} cy=${cp.y} r=${dotR} fill="#FFE500" stroke="#111" stroke-width=${strokeW * 0.35}/>
+                          <circle cx=${cp.x} cy=${cp.y} r=${dotR} fill="#FBBF24" stroke="#1E1A30" stroke-width=${strokeW * 0.35}/>
                         `,
                       )}
-                      <circle cx=${current.from.x} cy=${current.from.y} r=${dotR * 0.85} fill="#00E676" stroke="#111" stroke-width=${strokeW * 0.3}/>
-                      <circle cx=${current.to.x} cy=${current.to.y} r=${dotR * 1.15} fill="#FF3D8B" stroke="#111" stroke-width=${strokeW * 0.35}/>
+                      <circle cx=${current.from.x} cy=${current.from.y} r=${dotR * 0.85} fill="#34D399" stroke="#1E1A30" stroke-width=${strokeW * 0.3}/>
+                      <circle cx=${current.to.x} cy=${current.to.y} r=${dotR * 1.15} fill="#FB7185" stroke="#1E1A30" stroke-width=${strokeW * 0.35}/>
                     `
                   : ''}
               </svg>
@@ -419,7 +421,7 @@ function mountPathStepper(host: HTMLElement): () => void {
 
             ${current
               ? html`
-                  <div class="p-3 border-2 border-black bg-[#FFE500] text-[#111] font-mono text-xs">
+                  <div class="p-3.5 rounded-xl font-mono text-xs" style="background: var(--ww-amber-soft); color: var(--ww-amber-ink);">
                     <strong>${current.command} (${current.name}):</strong> ${current.explanation}
                   </div>
                 `
@@ -556,16 +558,16 @@ function mountSpringBaker(host: HTMLElement): () => void {
               </button>
             </div>
 
-            <div class="h-16 border-3 border-black bg-[#151929] p-2.5 flex items-center">
-              <div class="w-10 h-10 border-2 border-black bg-[#00E676]" data-baked-puck></div>
+            <div class="h-16 rounded-2xl border border-white/10 bg-[#1E1A30] p-2.5 flex items-center">
+              <div class="w-10 h-10 rounded-xl bg-[#34D399] shadow-md" data-baked-puck></div>
             </div>
 
-            <svg viewBox="0 0 320 120" class="w-full h-32 border-3 border-black bg-[#151929]">
-              <line x1="0" y1="35" x2="320" y2="35" stroke="rgba(255,255,255,0.22)" stroke-dasharray="4 4"/>
-              <path d=${pathD} fill="none" stroke="#FFE500" stroke-width="3.5" stroke-linecap="round"/>
+            <svg viewBox="0 0 320 120" class="w-full h-32 rounded-2xl border border-white/10 bg-[#1E1A30]">
+              <line x1="0" y1="35" x2="320" y2="35" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 4"/>
+              <path d=${pathD} fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
             </svg>
 
-            <pre class="m-0 p-3 border-2 border-black bg-[#151929] text-[#00E5FF] font-mono text-xs overflow-x-auto max-h-48">${cssText}</pre>
+            <pre class="m-0 p-3.5 rounded-2xl border border-white/10 bg-[#181426] text-[#7DD3FC] font-mono text-xs overflow-x-auto max-h-48">${cssText}</pre>
           </div>
         </div>
       `,
@@ -664,7 +666,7 @@ function mountChaosLab(host: HTMLElement): () => void {
       p.style.cssText = `position:absolute;left:${x}px;top:${y}px;font-size:${opts.size ?? 20}px;pointer-events:none;z-index:20;`;
     } else {
       const s = opts.size ?? 10;
-      p.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;border:2px solid #111;background:${opts.color ?? '#FFE500'};pointer-events:none;z-index:20;`;
+      p.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:${opts.color ?? '#FBBF24'};box-shadow:0 2px 8px rgba(0,0,0,0.3);pointer-events:none;z-index:20;`;
     }
     stage.appendChild(p);
     if (progressStore.isReducedMotionSim()) {
@@ -712,7 +714,7 @@ function mountChaosLab(host: HTMLElement): () => void {
         const angle = normalize(i, 0, n, 0, 360) + random(-10, 10);
         const { x: dx, y: dy } = convertPolarToCartesian(angle, random(50, normalize(chaos, 10, 100, 90, 175)));
         spawnParticle(stage, x, y, dx, dy, {
-          color: sample(['#FFE500', '#00E5FF', '#FF3D8B', '#00E676']),
+          color: sample(['#FBBF24', '#38BDF8', '#FB7185', '#34D399', '#C084FC']),
           size: random(8, 15),
           dur: random(600, 1000),
         });
@@ -745,7 +747,7 @@ function mountChaosLab(host: HTMLElement): () => void {
         const angle = random(90 - cone / 2, 90 + cone / 2);
         const { x: dx, y: dy } = convertPolarToCartesian(angle, random(75, 150));
         spawnParticle(stage, cx, cy, dx, dy, {
-          color: sample(['#FFE500', '#FF6B2B', '#FF3D8B']),
+          color: sample(['#FBBF24', '#FB923C', '#FB7185']),
           size: random(8, 16),
           dur: random(420, 720),
         });
@@ -776,8 +778,8 @@ function mountSwoopBuilder(host: HTMLElement): () => void {
     const curveD = `M 0 90 C ${c1x} ${c1y}, ${c2x} ${c2y}, 400 50`;
     const fillD = `${curveD} L 400 140 L 0 140 Z`;
     const snippet = `<svg viewBox="0 0 400 140" preserveAspectRatio="none" style="width:100%;height:110px;display:block">
-  <path d="${fillD}" fill="#FFE500" />
-  <path d="${curveD}" fill="none" stroke="#111111" stroke-width="4"${nonScaling ? ' vector-effect="non-scaling-stroke"' : ''} />
+  <path d="${fillD}" fill="#FAF7F0" />
+  <path d="${curveD}" fill="none" stroke="#F43F5E" stroke-width="3.5"${nonScaling ? ' vector-effect="non-scaling-stroke"' : ''} />
 </svg>`;
 
     render(
@@ -826,27 +828,27 @@ function mountSwoopBuilder(host: HTMLElement): () => void {
             </div>
 
             <div class="nb-stage p-4" style="min-height: 240px;">
-              <div class="border-3 border-white overflow-hidden" style=${`width:${previewW}%; background:#2E4BFF; box-shadow:5px 5px 0 #000;`}>
+              <div class="rounded-2xl border border-white/15 overflow-hidden shadow-xl" style=${`width:${previewW}%; background:#4F46E5;`}>
                 <div class="p-4 text-white font-bold text-sm">Hero Section Above</div>
                 <svg viewBox="0 0 400 140" preserveAspectRatio="none" class="w-full h-28 block overflow-visible">
-                  <path d=${fillD} fill="#FFE500"/>
+                  <path d=${fillD} fill="#FAF7F0"/>
                   <path
                     d=${curveD}
                     fill="none"
-                    stroke="#111111"
-                    stroke-width="4"
+                    stroke="#F43F5E"
+                    stroke-width="3.5"
                     vector-effect=${nonScaling ? 'non-scaling-stroke' : 'none'}
                   />
-                  <line x1="0" y1="90" x2=${c1x} y2=${c1y} stroke="#FF3D8B" stroke-width="1.5" stroke-dasharray="4 4"/>
-                  <line x1="400" y1="50" x2=${c2x} y2=${c2y} stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="4 4"/>
-                  <circle cx=${c1x} cy=${c1y} r="6" fill="#FF3D8B" stroke="#111" stroke-width="2"/>
-                  <circle cx=${c2x} cy=${c2y} r="6" fill="#00E5FF" stroke="#111" stroke-width="2"/>
+                  <line x1="0" y1="90" x2=${c1x} y2=${c1y} stroke="#FB7185" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <line x1="400" y1="50" x2=${c2x} y2=${c2y} stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <circle cx=${c1x} cy=${c1y} r="6" fill="#FB7185" stroke="#1E1A30" stroke-width="2"/>
+                  <circle cx=${c2x} cy=${c2y} r="6" fill="#38BDF8" stroke="#1E1A30" stroke-width="2"/>
                 </svg>
-                <div class="p-4 bg-[#FFE500] text-[#111] font-bold text-sm">Next Section Below</div>
+                <div class="p-4 bg-[#FAF7F0] text-[#241E2E] font-bold text-sm">Next Section Below</div>
               </div>
             </div>
 
-            <pre class="m-0 p-3 border-2 border-black bg-[#151929] text-[#FFE500] font-mono text-xs overflow-x-auto">${snippet}</pre>
+            <pre class="m-0 p-3.5 rounded-2xl border border-white/10 bg-[#181426] text-[#FCD34D] font-mono text-xs overflow-x-auto">${snippet}</pre>
           </div>
         </div>
       `,

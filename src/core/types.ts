@@ -75,6 +75,13 @@ export interface StageContext {
   onUpdate(handler: (state: StageState) => void): void;
 }
 
+export interface RealWorldExample {
+  product: string;
+  where: string;
+  detail: string;
+  url?: string;
+}
+
 export interface TrickDefinition {
   id: string;
   number: number;
@@ -85,6 +92,7 @@ export interface TrickDefinition {
   summary: string;
   whyItWorks: string;
   keyTakeaways: string[];
+  realWorldExamples?: RealWorldExample[];
   tags: string[];
   controls: ControlSpec[];
   hasNaiveMode?: boolean;
@@ -104,6 +112,8 @@ export interface TrackMeta {
   tagline: string;
   accent: string;
   accentText: string;
+  softBg: string;
+  softText: string;
 }
 
 export const TRACKS: TrackMeta[] = [
@@ -114,7 +124,9 @@ export const TRACKS: TrackMeta[] = [
     shortTitle: 'Particles',
     tagline: 'DOM lifecycles, transforms, Bézier curves, polar trig, normalization & juice.',
     accent: 'var(--nb-yellow)',
-    accentText: '#111111',
+    accentText: '#261605',
+    softBg: 'var(--ww-amber-soft)',
+    softText: 'var(--ww-amber-ink)',
   },
   {
     id: 'svg',
@@ -123,7 +135,9 @@ export const TRACKS: TrackMeta[] = [
     shortTitle: 'SVG & Springs',
     tagline: 'Paths, viewBox, self-drawing strokes, real spring physics, CSS linear() & masks.',
     accent: 'var(--nb-cyan)',
-    accentText: '#111111',
+    accentText: '#072236',
+    softBg: 'var(--ww-sky-soft)',
+    softText: 'var(--ww-sky-ink)',
   },
   {
     id: 'design',
@@ -132,7 +146,9 @@ export const TRACKS: TrackMeta[] = [
     shortTitle: 'Design & Sound',
     tagline: 'Boops, button scaling, squash & stretch, nested transforms, staggers & tactile audio.',
     accent: 'var(--nb-pink)',
-    accentText: '#111111',
+    accentText: '#ffffff',
+    softBg: 'var(--ww-coral-soft)',
+    softText: 'var(--ww-coral-ink)',
   },
 ];
 

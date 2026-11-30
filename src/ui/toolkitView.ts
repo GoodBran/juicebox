@@ -119,36 +119,36 @@ export function mountToolkitView(container: HTMLElement): () => void {
 
     render(
       html`
-        <div class="nb-shell py-6 sm:py-8">
-          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div class="nb-shell py-7 sm:py-9">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
             <div>
-              <span class="nb-badge nb-badge-mint mb-2">CHEAT SHEET & PROGRESS</span>
-              <h1 class="text-3xl sm:text-4xl font-bold tracking-tight m-0">
+              <span class="nb-badge nb-badge-mint mb-2">Cheat Sheet &amp; Progress</span>
+              <h1 class="ww-display text-3xl sm:text-4xl font-bold tracking-tight m-0">
                 Animation Utility Toolkit
               </h1>
             </div>
-            <div class="nb-card-sm px-4 py-2 font-mono text-sm font-bold" style="background: var(--nb-yellow); color: #111;">
+            <div class="nb-badge nb-badge-yellow px-4 py-2 font-mono text-xs font-semibold">
               Progress: ${studiedTotal} / ${ALL_TRICKS.length} Tricks Practiced
             </div>
           </div>
 
           <!-- Progress by Track -->
-          <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-9">
             ${TRACKS.map((tr) => {
               const list = ALL_TRICKS.filter((t) => t.track === tr.id);
               const done = list.filter((t) => progressStore.isStudied(t.id)).length;
               const pct = Math.round((done / Math.max(1, list.length)) * 100);
               return html`
-                <div class="nb-card p-4 flex flex-col gap-2">
+                <div class="nb-card p-5 flex flex-col gap-3">
                   <div class="flex items-center justify-between">
-                    <span class="nb-badge" style=${`background:${tr.accent};color:${tr.accentText};`}>
-                      TRACK ${tr.number}
+                    <span class="nb-badge" style=${`background:${tr.softBg}; color:${tr.softText}; border-color: transparent;`}>
+                      Track ${tr.number}
                     </span>
-                    <span class="font-mono text-xs font-bold">${done} / ${list.length}</span>
+                    <span class="font-mono text-xs font-semibold" style="color: var(--nb-muted);">${done} / ${list.length}</span>
                   </div>
                   <div class="font-bold">${tr.title}</div>
-                  <div class="h-3 border-2 border-black bg-black/15">
-                    <div class="h-full" style=${`width:${pct}%; background:${tr.accent};`}></div>
+                  <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--nb-surface-alt);">
+                    <div class="h-full rounded-full" style=${`width:${pct}%; background:${tr.accent};`}></div>
                   </div>
                 </div>
               `;
@@ -157,15 +157,15 @@ export function mountToolkitView(container: HTMLElement): () => void {
 
           <!-- Bookmarks -->
           <section class="mb-10">
-            <h2 class="text-xl font-bold mb-3">★ Saved / Bookmarked Tricks (${bookmarks.length})</h2>
+            <h2 class="ww-display text-2xl font-bold mb-3.5">★ Saved Tricks (${bookmarks.length})</h2>
             ${bookmarks.length === 0
               ? html`
-                  <div class="nb-card-sm p-4 font-mono text-xs" style="color: var(--nb-muted);">
-                    No saved tricks yet — click <strong>☆ Save</strong> on any trick workbench to pin it here for quick reference.
+                  <div class="nb-card-sm p-4 text-sm" style="color: var(--nb-muted);">
+                    No saved tricks yet — click <strong style="color: var(--nb-ink);">☆</strong> on any trick workbench to pin it here for quick reference.
                   </div>
                 `
               : html`
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     ${bookmarks.map(
                       (t) => html`
                         <a
@@ -177,7 +177,7 @@ export function mountToolkitView(container: HTMLElement): () => void {
                           }}
                         >
                           <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs font-bold">#${String(t.number).padStart(2, '0')}</span>
+                            <span class="font-mono text-xs font-semibold" style="color: var(--nb-muted);">#${String(t.number).padStart(2, '0')}</span>
                             <span class="nb-badge nb-badge-yellow">${t.badge}</span>
                           </div>
                           <div class="font-bold text-base">${t.title}</div>
@@ -191,13 +191,13 @@ export function mountToolkitView(container: HTMLElement): () => void {
 
           <!-- Reusable Copy-Ready Snippets -->
           <section>
-            <h2 class="text-xl font-bold mb-4">Copy-Ready Production Snippets</h2>
+            <h2 class="ww-display text-2xl font-bold mb-4">Copy-Ready Production Snippets</h2>
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
               ${SNIPPETS.map(
                 (s) => html`
                   <article class="nb-card overflow-hidden flex flex-col">
                     <div
-                      class="px-4 py-3 border-b-2 flex items-center justify-between gap-2"
+                      class="px-4 py-3 border-b flex items-center justify-between gap-2"
                       style="background: var(--nb-surface-alt); border-color: var(--nb-border);"
                     >
                       <div class="flex items-center gap-2 min-w-0">
@@ -206,7 +206,7 @@ export function mountToolkitView(container: HTMLElement): () => void {
                       </div>
                       <button
                         type="button"
-                        class="nb-btn nb-btn-sm nb-btn-yellow shrink-0"
+                        class="nb-btn nb-btn-sm nb-btn-pill shrink-0"
                         @click=${async () => {
                           try {
                             await navigator.clipboard.writeText(s.code);
@@ -220,8 +220,8 @@ export function mountToolkitView(container: HTMLElement): () => void {
                         ${copiedId === s.id ? '✓ Copied!' : 'Copy'}
                       </button>
                     </div>
-                    <p class="px-4 pt-3 pb-2 text-xs m-0" style="color: var(--nb-muted);">${s.description}</p>
-                    <pre class="m-0 p-4 bg-[#141826] text-[#FAF7EE] font-mono text-xs overflow-x-auto flex-1">${s.code}</pre>
+                    <p class="px-4 pt-3 pb-2.5 text-xs m-0" style="color: var(--nb-muted);">${s.description}</p>
+                    <pre class="m-0 p-4 bg-[#1c172e] text-[#faf6ee] font-mono text-xs overflow-x-auto flex-1">${s.code}</pre>
                   </article>
                 `,
               )}

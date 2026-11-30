@@ -33,7 +33,7 @@ export function mountTrickWorkbench(opts: {
   let mode: 'trick' | 'naive' = 'trick';
   let paused = false;
   let activeCodeTab: CodeTab = trick.code.js.trim() ? 'js' : 'css';
-  let lowerPanel: 'sandbox' | 'notes' = 'sandbox';
+  let lowerPanel: 'sandbox' | 'notes' | 'examples' = 'sandbox';
   let copiedToast = false;
   let metrics: Array<{ label: string; value: string }> = [];
   let consoleEntries: ConsoleEntry[] = [];
@@ -118,10 +118,10 @@ export function mountTrickWorkbench(opts: {
             (e) => html`
               <div
                 style="color: ${e.level === 'error'
-                  ? '#FF5C8D'
+                  ? '#FB7185'
                   : e.level === 'warn'
-                    ? '#FFE500'
-                    : '#00E676'};"
+                    ? '#FBBF24'
+                    : '#34D399'};"
               >
                 [${e.level}] ${e.text}
               </div>
@@ -217,8 +217,10 @@ export function mountTrickWorkbench(opts: {
   function syncLowerPanels(): void {
     const sbPanel = container.querySelector<HTMLElement>('[data-panel-sandbox]');
     const notesPanel = container.querySelector<HTMLElement>('[data-panel-notes]');
+    const examplesPanel = container.querySelector<HTMLElement>('[data-panel-examples]');
     if (sbPanel) sbPanel.hidden = lowerPanel !== 'sandbox';
     if (notesPanel) notesPanel.hidden = lowerPanel !== 'notes';
+    if (examplesPanel) examplesPanel.hidden = lowerPanel !== 'examples';
   }
 
   function renderChrome(): void {
@@ -235,7 +237,7 @@ export function mountTrickWorkbench(opts: {
               <a
                 href=${`/track/${trick.track}`}
                 class="nb-badge shrink-0"
-                style=${`background: ${trackMeta.accent}; color: ${trackMeta.accentText};`}
+                style=${`background: ${trackMeta.softBg}; color: ${trackMeta.softText}; border-color: transparent;`}
                 @click=${(e: Event) => {
                   e.preventDefault();
                   router.navigate({ view: 'track', track: trick.track });
@@ -243,10 +245,10 @@ export function mountTrickWorkbench(opts: {
               >
                 ← ${trackMeta.shortTitle}
               </a>
-              <span class="font-mono text-sm font-bold opacity-65">
+              <span class="font-mono text-sm font-semibold opacity-60">
                 #${String(trick.number).padStart(2, '0')}
               </span>
-              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight m-0 truncate">
+              <h1 class="ww-display text-2xl sm:text-3xl font-bold tracking-tight m-0 truncate">
                 ${trick.title}
               </h1>
             </div>
@@ -254,7 +256,7 @@ export function mountTrickWorkbench(opts: {
             <div class="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                class=${`nb-btn nb-btn-sm ${studied ? 'nb-btn-mint' : ''}`}
+                class=${`nb-btn nb-btn-sm nb-btn-pill ${studied ? 'nb-btn-mint' : ''}`}
                 aria-pressed=${String(studied)}
                 @click=${() => {
                   const next = progressStore.toggleStudied(trick.id);
@@ -267,7 +269,7 @@ export function mountTrickWorkbench(opts: {
               </button>
               <button
                 type="button"
-                class=${`nb-btn nb-btn-sm ${bookmarked ? 'nb-btn-yellow' : ''}`}
+                class=${`nb-btn nb-btn-sm nb-btn-pill ${bookmarked ? 'nb-btn-yellow' : ''}`}
                 aria-pressed=${String(bookmarked)}
                 aria-label=${bookmarked ? 'Remove bookmark' : 'Bookmark trick'}
                 title=${bookmarked ? 'Saved' : 'Save trick'}
@@ -384,10 +386,11 @@ export function mountTrickWorkbench(opts: {
 
     const lowerTabsHost = container.querySelector<HTMLElement>('[data-lower-tabs]');
     if (lowerTabsHost) {
+      const examples = trick.realWorldExamples ?? [];
       render(
         html`
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <div class="nb-seg" role="tablist" aria-label="Code or notes">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="nb-seg" role="tablist" aria-label="Code, explanation, or real-world examples">
               <button
                 type="button"
                 role="tab"
@@ -414,7 +417,52 @@ export function mountTrickWorkbench(opts: {
               >
                 How It Works
               </button>
+              ${examples.length > 0
+                ? html`
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected=${String(lowerPanel === 'examples')}
+                      @click=${() => {
+                        lowerPanel = 'examples';
+                        soundEngine.playClick(true);
+                        renderChrome();
+                        syncLowerPanels();
+                      }}
+                    >
+                      In Production (${examples.length})
+                    </button>
+                  `
+                : ''}
             </div>
+
+            ${examples.length > 0 && lowerPanel !== 'examples'
+              ? html`
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-mono text-[11px] uppercase tracking-wide mr-1" style="color: var(--nb-muted);">
+                      Seen in:
+                    </span>
+                    ${examples.map(
+                      (ex) => html`
+                        <button
+                          type="button"
+                          class="ww-prod-chip"
+                          title=${`${ex.product}: ${ex.where}`}
+                          @click=${() => {
+                            lowerPanel = 'examples';
+                            soundEngine.playClick(true);
+                            renderChrome();
+                            syncLowerPanels();
+                          }}
+                        >
+                          <span style="color: var(--nb-pink);">✦</span>
+                          <span>${ex.product}</span>
+                        </button>
+                      `,
+                    )}
+                  </div>
+                `
+              : ''}
           </div>
         `,
         lowerTabsHost,
@@ -525,11 +573,11 @@ export function mountTrickWorkbench(opts: {
 
           <aside class="lg:col-span-4 flex flex-col">
             <div class="nb-card p-5 flex flex-col gap-4">
-              <div class="flex items-center justify-between border-b-2 pb-2" style="border-color: var(--nb-border);">
-                <h2 class="text-xs font-bold uppercase tracking-wider font-mono m-0">Controls</h2>
+              <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--nb-border);">
+                <h2 class="text-xs font-bold uppercase tracking-wider font-mono m-0" style="color: var(--nb-muted);">Controls</h2>
                 <button
                   type="button"
-                  class="text-xs font-mono font-bold underline cursor-pointer bg-transparent border-0"
+                  class="text-xs font-mono font-semibold underline underline-offset-4 cursor-pointer bg-transparent border-0 hover:opacity-80"
                   style="color: var(--nb-muted);"
                   @click=${() => {
                     params = getDefaultParams(trick.controls);
@@ -562,8 +610,8 @@ export function mountTrickWorkbench(opts: {
 
             <div class="lg:col-span-5 nb-card overflow-hidden flex flex-col">
               <div
-                class="flex items-center justify-between px-3 py-2 border-b-2 font-mono text-xs font-bold uppercase"
-                style="background: var(--nb-cyan); color: #111111; border-color: var(--nb-border);"
+                class="flex items-center justify-between px-4 py-2.5 border-b font-mono text-xs font-semibold uppercase"
+                style="background: var(--ww-sky-soft); color: var(--ww-sky-ink); border-color: var(--nb-border);"
               >
                 <span>Live Preview</span>
                 <span>Auto-Run</span>
@@ -577,8 +625,8 @@ export function mountTrickWorkbench(opts: {
               ></iframe>
               <div
                 data-console-host
-                class="px-3 py-2 font-mono text-xs border-t-2 max-h-24 overflow-y-auto"
-                style="background: #11131d; color: #faf7ee; border-color: var(--nb-border);"
+                class="px-3.5 py-2 font-mono text-xs border-t max-h-24 overflow-y-auto"
+                style="background: #171326; color: #faf6ee; border-color: var(--nb-border);"
               ></div>
             </div>
           </div>
@@ -590,11 +638,45 @@ export function mountTrickWorkbench(opts: {
               ${trick.keyTakeaways.map((item) => html`<li>${item}</li>`)}
             </ul>
           </div>
+
+          <div data-panel-examples hidden class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${(trick.realWorldExamples ?? []).map(
+              (ex) => html`
+                <article class="nb-card p-5 flex flex-col justify-between gap-3">
+                  <div class="flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span
+                        class="nb-badge"
+                        style=${`background: ${trackMeta.softBg}; color: ${trackMeta.softText}; border-color: transparent;`}
+                      >
+                        ${ex.product}
+                      </span>
+                      ${ex.url
+                        ? html`
+                            <a
+                              href=${ex.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="font-mono text-xs font-semibold hover:text-[var(--nb-pink)] transition-colors"
+                              style="color: var(--nb-muted);"
+                            >
+                              Visit ↗
+                            </a>
+                          `
+                        : ''}
+                    </div>
+                    <h3 class="text-base font-bold m-0 leading-snug">${ex.where}</h3>
+                    <p class="text-sm m-0 leading-relaxed" style="color: var(--nb-muted);">${ex.detail}</p>
+                  </div>
+                </article>
+              `,
+            )}
+          </div>
         </section>
 
         <!-- Prev / Next Navigation -->
         <nav
-          class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t-3"
+          class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t"
           style="border-color: var(--nb-border);"
           aria-label="Adjacent tricks"
         >
@@ -603,7 +685,7 @@ export function mountTrickWorkbench(opts: {
               ? html`
                   <a
                     href=${`/trick/${prevTrick.id}`}
-                    class="nb-btn nb-btn-sm"
+                    class="nb-btn nb-btn-sm nb-btn-pill"
                     @click=${(e: Event) => {
                       e.preventDefault();
                       router.navigate({ view: 'trick', id: prevTrick.id });
@@ -619,7 +701,7 @@ export function mountTrickWorkbench(opts: {
               ? html`
                   <a
                     href=${`/trick/${nextTrick.id}`}
-                    class="nb-btn nb-btn-sm nb-btn-yellow"
+                    class="nb-btn nb-btn-sm nb-btn-pill nb-btn-ink"
                     @click=${(e: Event) => {
                       e.preventDefault();
                       router.navigate({ view: 'trick', id: nextTrick.id });

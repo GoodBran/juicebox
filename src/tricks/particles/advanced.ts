@@ -27,6 +27,29 @@ export const particleAdvancedTricks: TrickDefinition[] = [
       'Clamp the angle window (e.g. `-110° to -70°`) for fountains, wands, and rocket thrusters.',
       'Compare Naive Cartesian vs. Polar Burst directly on the stage!',
     ],
+    realWorldExamples: [
+      {
+        product: 'X (Twitter)',
+        where: 'Radial heart-burst particle ring',
+        detail:
+          'Clicking Like launches paired dots outward along circular polar angles (`cos θ · r`, `sin θ · r`) rather than scattering particles inside an artificial bounding box.',
+        url: 'https://x.com',
+      },
+      {
+        product: 'Figma',
+        where: 'Radial quick-action & cursor-chat pie menus',
+        detail:
+          'Circular action palettes place each tool around the pointer via polar coordinates so every action sits at an equal flick distance from the cursor.',
+        url: 'https://www.figma.com',
+      },
+      {
+        product: 'Blender',
+        where: 'Viewport radial pie menus',
+        detail:
+          'Pie menu buttons arrange themselves cleanly around `0°–360°` using polar trig, enabling fast muscle-memory directional gestures.',
+        url: 'https://www.blender.org',
+      },
+    ],
     tags: ['polar', 'trigonometry', 'sin', 'cos', 'particles', 'magic-wand'],
     hasNaiveMode: true,
     naiveLabel: 'Cartesian Square',
@@ -43,7 +66,8 @@ export const particleAdvancedTricks: TrickDefinition[] = [
 .spark {
   position: absolute; top: 50%; left: 50%;
   width: 10px; height: 10px; border-radius: 50%;
-  background: #00E5FF; border: 2px solid #111;
+  background: #38BDF8; border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
   pointer-events: none;
   animation: fly 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards, fade 750ms ease-in forwards;
 }
@@ -70,13 +94,14 @@ btn.addEventListener('click', () => {
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="relative w-full h-72 flex items-center justify-center" data-arena>
-          <svg viewBox="-160 -160 320 320" class="absolute inset-0 m-auto w-72 h-72 pointer-events-none opacity-45">
-            <circle cx="0" cy="0" r="110" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="5 5" data-guide-circle/>
-            <rect x="-110" y="-110" width="220" height="220" fill="none" stroke="#FF6B2B" stroke-width="1.5" stroke-dasharray="5 5" data-guide-rect/>
-            <line x1="-140" y1="0" x2="140" y2="0" stroke="rgba(255,255,255,0.2)"/>
-            <line x1="0" y1="-140" x2="0" y2="140" stroke="rgba(255,255,255,0.2)"/>
+          <svg viewBox="-160 -160 320 320" class="absolute inset-0 m-auto w-72 h-72 pointer-events-none opacity-65">
+            <circle cx="0" cy="0" r="55" fill="none" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 4"/>
+            <circle cx="0" cy="0" r="110" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="5 5" data-guide-circle/>
+            <rect x="-110" y="-110" width="220" height="220" rx="8" fill="none" stroke="#FB923C" stroke-width="1.5" stroke-dasharray="5 5" data-guide-rect/>
+            <line x1="-140" y1="0" x2="140" y2="0" stroke="rgba(255,255,255,0.14)"/>
+            <line x1="0" y1="-140" x2="0" y2="140" stroke="rgba(255,255,255,0.14)"/>
           </svg>
-          <button type="button" class="nb-btn nb-btn-pink relative z-10" data-fire>★ Click or Hover-Drag</button>
+          <button type="button" class="nb-btn nb-btn-pink nb-btn-pill relative z-10" data-fire>★ Click to Fire Burst</button>
         </div>
       `;
       const arena = ctx.container.querySelector<HTMLElement>('[data-arena]')!;
@@ -92,8 +117,8 @@ btn.addEventListener('click', () => {
         guideRect.setAttribute('y', String(-r));
         guideRect.setAttribute('width', String(r * 2));
         guideRect.setAttribute('height', String(r * 2));
-        guideCircle.style.opacity = st.mode === 'trick' ? '1' : '0.15';
-        guideRect.style.opacity = st.mode === 'naive' ? '1' : '0.15';
+        guideCircle.style.opacity = st.mode === 'trick' ? '1' : '0.18';
+        guideRect.style.opacity = st.mode === 'naive' ? '1' : '0.18';
         ctx.setMetric('Coordinate Space', st.mode === 'trick' ? 'Polar (θ, r)' : 'Cartesian (x, y)');
         ctx.setMetric('Cone', `${st.params.spread}°`);
       };
@@ -104,11 +129,12 @@ btn.addEventListener('click', () => {
         const radius = Number(st.params.radius);
         const spread = Number(st.params.spread);
         const dur = Math.round(900 / st.timeScale);
-        const palette = ['#FFE500', '#00E5FF', '#FF3D8B', '#00E676'];
+        const palette = ['#FBBF24', '#38BDF8', '#FB7185', '#34D399', '#C084FC'];
         ctx.sound.playBurst(0.95);
 
         range(count).forEach(() => {
           const dot = document.createElement('span');
+          const color = sample(palette);
           let x: number;
           let y: number;
           if (st.mode === 'naive') {
@@ -123,7 +149,8 @@ btn.addEventListener('click', () => {
           dot.style.cssText = `
             position: absolute; left: 50%; top: 50%;
             width: 11px; height: 11px; border-radius: 50%;
-            border: 2px solid #111; background: ${sample(palette)};
+            border: 1.5px solid rgba(255, 255, 255, 0.6); background: ${color};
+            box-shadow: 0 0 12px ${color}88, 0 2px 6px rgba(0, 0, 0, 0.28);
             pointer-events: none; z-index: 20;
           `;
           arena.appendChild(dot);
@@ -169,6 +196,29 @@ btn.addEventListener('click', () => {
       'Wrap with `clampedNormalize()` whenever input values might overshoot the expected range.',
       'Toggle Pure Random vs. Normalized Buckets to see clumping vanish instantly.',
     ],
+    realWorldExamples: [
+      {
+        product: 'Duolingo',
+        where: 'Streak milestone starbursts',
+        detail:
+          'Celebration bursts divide `360°` into even angular slices with gentle jitter so every milestone rings out with balanced energy instead of awkward clumped gaps.',
+        url: 'https://www.duolingo.com',
+      },
+      {
+        product: 'Discord',
+        where: 'Super Reaction confetti bursts',
+        detail:
+          'Animated emoji bursts distribute particles across normalized angular buckets so every reaction looks full and intentional on each tap.',
+        url: 'https://discord.com',
+      },
+      {
+        product: 'GitHub',
+        where: 'Sponsor & release celebration particles',
+        detail:
+          'Range normalization maps loop indices and scroll progress cleanly into evenly spaced angles and clamped scale/opacity values.',
+        url: 'https://github.com',
+      },
+    ],
     tags: ['normalize', 'lerp', 'distribution', 'jitter', 'math'],
     hasNaiveMode: true,
     naiveLabel: 'Pure Random (Clumps)',
@@ -183,7 +233,7 @@ btn.addEventListener('click', () => {
     code: {
       html: `<svg id="ring" viewBox="-120 -120 240 240" width="220" height="220"></svg>
 <button id="roll" style="margin-top:12px">Re-Roll Even Spread</button>`,
-      css: `svg { border: 3px solid #111; background: #151929; box-shadow: 4px 4px 0 #111; }`,
+      css: `svg { border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.16); background: #1E1A30; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }`,
       js: `const svg = document.getElementById('ring');
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -198,9 +248,9 @@ function renderDots() {
     c.setAttribute('cx', x.toFixed(1));
     c.setAttribute('cy', y.toFixed(1));
     c.setAttribute('r', '8');
-    c.setAttribute('fill', '#FFE500');
-    c.setAttribute('stroke', '#111');
-    c.setAttribute('stroke-width', '2');
+    c.setAttribute('fill', '#FBBF24');
+    c.setAttribute('stroke', 'rgba(255, 255, 255, 0.65)');
+    c.setAttribute('stroke-width', '1.5');
     svg.appendChild(c);
   });
 }
@@ -210,18 +260,18 @@ renderDots();`,
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="flex flex-col sm:flex-row items-center gap-6 w-full justify-center">
-          <svg viewBox="-130 -130 260 260" class="w-56 h-56 border-2 border-white/30 bg-black/40" data-svg></svg>
+          <svg viewBox="-130 -130 260 260" class="w-56 h-56 rounded-2xl border border-white/15 bg-[#1E1A30]/85 shadow-lg" data-svg></svg>
           <div class="flex flex-col gap-3 max-w-xs w-full font-mono text-xs">
-            <div class="p-3 border-2 border-white/30 bg-black/35">
+            <div class="p-3.5 rounded-xl border border-white/15 bg-[#1E1A30]/75 shadow-md">
               <div class="text-white/60 mb-1">normalize(input, 0, 100, 0, 1)</div>
-              <div class="text-lg font-bold text-[#00E5FF]" data-norm-raw></div>
+              <div class="text-lg font-bold text-[#38BDF8]" data-norm-raw></div>
             </div>
-            <div class="p-3 border-2 border-white/30 bg-black/35">
+            <div class="p-3.5 rounded-xl border border-white/15 bg-[#1E1A30]/75 shadow-md">
               <div class="text-white/60 mb-1">clampedNormalize(input, 0, 100, 0, 1)</div>
-              <div class="text-lg font-bold text-[#00E676]" data-norm-clamped></div>
+              <div class="text-lg font-bold text-[#34D399]" data-norm-clamped></div>
             </div>
-            <div class="h-4 border-2 border-white/40 bg-black/50 overflow-hidden">
-              <div class="h-full transition-all duration-75" style="background:#FFE500;" data-bar></div>
+            <div class="ww-stage-track h-4 rounded-full overflow-hidden p-0.5">
+              <div class="h-full rounded-full transition-all duration-75" style="background: linear-gradient(90deg, #FBBF24, #FB923C);" data-bar></div>
             </div>
           </div>
         </div>
@@ -242,9 +292,14 @@ renderDots();`,
         const ring = document.createElementNS(NS, 'circle');
         ring.setAttribute('r', '88');
         ring.setAttribute('fill', 'none');
-        ring.setAttribute('stroke', 'rgba(255,255,255,0.2)');
+        ring.setAttribute('stroke', 'rgba(255,255,255,0.18)');
         ring.setAttribute('stroke-dasharray', '4 4');
         svg.appendChild(ring);
+
+        const center = document.createElementNS(NS, 'circle');
+        center.setAttribute('r', '3.5');
+        center.setAttribute('fill', 'rgba(255,255,255,0.35)');
+        svg.appendChild(center);
 
         const angles: number[] = [];
         range(count).forEach((i) => {
@@ -259,16 +314,16 @@ renderDots();`,
           line.setAttribute('y1', '0');
           line.setAttribute('x2', x.toFixed(1));
           line.setAttribute('y2', y.toFixed(1));
-          line.setAttribute('stroke', 'rgba(255,255,255,0.2)');
+          line.setAttribute('stroke', 'rgba(255,255,255,0.14)');
           svg.appendChild(line);
 
           const c = document.createElementNS(NS, 'circle');
           c.setAttribute('cx', x.toFixed(1));
           c.setAttribute('cy', y.toFixed(1));
           c.setAttribute('r', '9');
-          c.setAttribute('fill', st.mode === 'naive' ? '#FF6B2B' : '#00E676');
-          c.setAttribute('stroke', '#111');
-          c.setAttribute('stroke-width', '2');
+          c.setAttribute('fill', st.mode === 'naive' ? '#FB923C' : '#34D399');
+          c.setAttribute('stroke', 'rgba(255,255,255,0.65)');
+          c.setAttribute('stroke-width', '1.5');
           svg.appendChild(c);
         });
 
@@ -315,6 +370,29 @@ renderDots();`,
       'Replace flying particles with a gentle glow pulse or crisp color transition when reduced motion is active.',
       'Click the "Reduced Motion: ON/OFF" button in the stage toolbar above to feel both paths live!',
     ],
+    realWorldExamples: [
+      {
+        product: 'GitHub',
+        where: 'Reduced-motion UI transitions & celebratory states',
+        detail:
+          'When `prefers-reduced-motion: reduce` is active, GitHub replaces sliding panels, shimmer sweeps, and particle bursts with calm opacity and color transitions.',
+        url: 'https://github.com',
+      },
+      {
+        product: 'Apple',
+        where: 'Product showcase scroll & hero fallbacks',
+        detail:
+          'Apple product pages gate parallax sweeps and spatial zoom animations behind `@media (prefers-reduced-motion: no-preference)`, defaulting to crisp crossfades and static compositions.',
+        url: 'https://www.apple.com',
+      },
+      {
+        product: 'Linear',
+        where: 'Workspace reduced-motion mode',
+        detail:
+          'Dialogs, popovers, and view switches substitute spatial glides with subtle opacity crossfades so vestibular-sensitive users stay comfortable without losing state feedback.',
+        url: 'https://linear.app',
+      },
+    ],
     tags: ['accessibility', 'prefers-reduced-motion', 'a11y', 'media-query'],
     controls: [
       { type: 'action', key: 'trigger', label: 'Trigger Accessible Action' },
@@ -324,9 +402,9 @@ renderDots();`,
       css: `.shimmer-btn {
   position: relative;
   overflow: hidden;
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease;
 }
-.shimmer-btn:hover { background: #00E5FF; }
+.shimmer-btn:hover { background: #38BDF8; color: #072236; }
 
 /* Default: crisp static color change. Opt-in to spatial shimmer only when motion is allowed: */
 @media (prefers-reduced-motion: no-preference) {
@@ -349,8 +427,9 @@ console.log('prefers-reduced-motion:', prefersReduced);
 
 btn.addEventListener('click', () => {
   if (prefersReduced) {
-    btn.style.background = '#00E676';
-    setTimeout(() => (btn.style.background = ''), 350);
+    btn.style.background = '#34D399';
+    btn.style.color = '#06261A';
+    setTimeout(() => { btn.style.background = ''; btn.style.color = ''; }, 350);
     return;
   }
   btn.classList.remove('go');
@@ -361,10 +440,10 @@ btn.addEventListener('click', () => {
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="flex flex-col items-center gap-5 relative">
-          <button type="button" class="nb-btn nb-btn-yellow text-lg px-7 py-3 relative overflow-hidden" data-btn>
+          <button type="button" class="nb-btn nb-btn-yellow nb-btn-pill text-base px-7 py-3 relative overflow-hidden" data-btn>
             <span class="relative z-10" data-label>★ Trigger Feedback</span>
           </button>
-          <div class="font-mono text-xs px-3 py-2 border-2 border-white/30 bg-black/40 text-center max-w-md" data-status></div>
+          <div class="ww-stage-pill rounded-2xl text-xs px-4 py-2.5 text-center max-w-md leading-relaxed" data-status></div>
         </div>
       `;
       const btn = ctx.container.querySelector<HTMLButtonElement>('[data-btn]')!;
@@ -382,19 +461,29 @@ btn.addEventListener('click', () => {
         const st = ctx.getState();
         ctx.sound.playPop();
         if (st.reducedMotion) {
-          btn.animate([{ backgroundColor: '#00E676' }, { backgroundColor: '#FFE500' }], {
-            duration: 420,
-            easing: 'ease-out',
-          });
+          btn.animate(
+            [
+              { backgroundColor: '#34D399', boxShadow: '0 0 0 6px rgba(52, 211, 153, 0.32)' },
+              { backgroundColor: '#FBBF24', boxShadow: '0 6px 16px -4px rgba(251, 191, 36, 0.45)' },
+            ],
+            {
+              duration: 420,
+              easing: 'ease-out',
+            },
+          );
           return;
         }
         const dur = Math.round(700 / st.timeScale);
+        const palette = ['#38BDF8', '#FBBF24', '#FB7185', '#34D399'];
         range(12).forEach((i) => {
           const p = document.createElement('span');
+          const color = palette[i % palette.length];
           const { x, y } = convertPolarToCartesian(normalize(i, 0, 12, 0, 360), 90);
           p.style.cssText = `
             position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
-            border-radius: 50%; border: 2px solid #111; background: #00E5FF; pointer-events: none;
+            border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.6);
+            background: ${color}; box-shadow: 0 0 12px ${color}88, 0 2px 6px rgba(0, 0, 0, 0.28);
+            pointer-events: none;
           `;
           ctx.container.appendChild(p);
           const a = p.animate(
@@ -432,6 +521,29 @@ btn.addEventListener('click', () => {
       'Accessory #2: Heart briefly squashes (`0.75`) before swelling (`1.32`) and settling.',
       'Toggle each layer off and on to feel how much each detail contributes.',
     ],
+    realWorldExamples: [
+      {
+        product: 'X (Twitter)',
+        where: 'Expanding ring + elastic heart swell',
+        detail:
+          'Tapping Like layers three synchronized cues—a brief squash, a thinning shockwave ring, and radial spark dots—so a single click reads as one physical pop.',
+        url: 'https://x.com',
+      },
+      {
+        product: 'Josh W. Comeau',
+        where: 'Multi-layered blog Like button choreography',
+        detail:
+          'Pairs a popping halo circle, springy heart swell, and size/timing variance across particles to transform a simple counter button into a joyful signature interaction.',
+        url: 'https://www.joshwcomeau.com',
+      },
+      {
+        product: 'Ko-fi',
+        where: 'Supporter tip & heart celebration button',
+        detail:
+          'Combines an anticipating button press, expanding accent ring, and varied confetti sparks to give creator support moments genuine celebratory warmth.',
+        url: 'https://ko-fi.com',
+      },
+    ],
     tags: ['juice', 'accessories', 'popping-circle', 'like-button', 'dynamics'],
     controls: [
       { type: 'toggle', key: 'particles', label: 'Layer 1: Particles', defaultValue: true },
@@ -446,12 +558,13 @@ btn.addEventListener('click', () => {
 </button>`,
       css: `.like-btn {
   position: relative; width: 76px; height: 76px; border-radius: 50%;
-  background: #FFFDF5; font-size: 34px; color: #FF3D8B;
+  background: #FAF7F0; font-size: 34px; color: #F43F5E;
+  box-shadow: 0 8px 24px rgba(244, 63, 94, 0.25);
   display: grid; place-items: center; overflow: visible;
 }
 .ring {
   position: absolute; inset: 0; border-radius: 50%;
-  border: 8px solid #FF3D8B; pointer-events: none;
+  border: 8px solid #FB7185; pointer-events: none;
   animation: popRing 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .swell { animation: heartSwell 520ms cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -481,14 +594,14 @@ btn.addEventListener('click', () => {
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="relative flex flex-col items-center gap-6">
-          <button type="button" class="relative w-24 h-24 rounded-full border-3 border-white bg-[#1E233A] flex items-center justify-center cursor-pointer overflow-visible"
-                  style="box-shadow: 6px 6px 0 #000;" data-like-btn aria-label="Trigger juicy like button">
-            <svg viewBox="0 0 24 24" class="w-12 h-12" data-heart>
+          <button type="button" class="relative w-24 h-24 rounded-full border border-white/20 flex items-center justify-center cursor-pointer overflow-visible transition-transform active:scale-95"
+                  style="background: radial-gradient(circle at 35% 30%, #282242, #1E1A30); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);" data-like-btn aria-label="Trigger juicy like button">
+            <svg viewBox="0 0 24 24" class="w-12 h-12" style="filter: drop-shadow(0 4px 12px rgba(251, 113, 133, 0.45));" data-heart>
               <path d="M12 21s-7.5-4.8-9.5-9.2C.9 8.2 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.8 1.5-1.7 3.2-2.8 5.2-2.8 3.6 0 5.9 3.7 4.3 7.3C19.5 16.2 12 21 12 21Z"
-                    fill="#FF3D8B" stroke="#111" stroke-width="1.5"/>
+                    fill="#FB7185" stroke="rgba(255, 255, 255, 0.45)" stroke-width="1.2"/>
             </svg>
           </button>
-          <span class="font-mono text-xs text-white/75">Toggle individual juice layers on the right & click the heart!</span>
+          <span class="ww-stage-pill text-xs text-white/80">Toggle individual juice layers on the right & click the heart!</span>
         </div>
       `;
       const btn = ctx.container.querySelector<HTMLButtonElement>('[data-like-btn]')!;
@@ -527,7 +640,9 @@ btn.addEventListener('click', () => {
           const ring = document.createElement('span');
           ring.style.cssText = `
             position: absolute; inset: 0; border-radius: 50%;
-            border: 8px solid #FFE500; pointer-events: none;
+            border: 8px solid #FBBF24;
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+            pointer-events: none;
           `;
           btn.appendChild(ring);
           const a = ring.animate(
@@ -542,7 +657,7 @@ btn.addEventListener('click', () => {
 
         if (st.params.particles) {
           const n = 16;
-          const colors = ['#FFE500', '#00E5FF', '#FF3D8B', '#00E676'];
+          const colors = ['#FBBF24', '#38BDF8', '#FB7185', '#34D399', '#C084FC'];
           range(n).forEach((i) => {
             const variance = Boolean(st.params.variance);
             const angle = normalize(i, 0, n, 0, 360) + (variance ? random(-10, 10) : 0);
@@ -551,12 +666,14 @@ btn.addEventListener('click', () => {
             const delay = variance ? random(0, 80) / scale : 0;
             const dur = (variance ? random(560, 880) : 700) / scale;
             const { x, y } = convertPolarToCartesian(angle, dist);
+            const color = colors[i % colors.length];
 
             const dot = document.createElement('span');
             dot.style.cssText = `
               position: absolute; left: 50%; top: 50%;
               width: ${size}px; height: ${size}px; border-radius: 50%;
-              background: ${colors[i % colors.length]}; border: 2px solid #111;
+              background: ${color}; border: 1.5px solid rgba(255, 255, 255, 0.6);
+              box-shadow: 0 0 10px ${color}77, 0 2px 6px rgba(0, 0, 0, 0.28);
               pointer-events: none;
             `;
             btn.appendChild(dot);
@@ -597,6 +714,29 @@ btn.addEventListener('click', () => {
       'Fix high saturation/lightness in `hsl(hue 95% 60%)` or pick from a curated 4-color palette.',
       'Animate `filter: hue-rotate(var(--hue-shift))` during flight for living, iridescent sparks.',
     ],
+    realWorldExamples: [
+      {
+        product: 'Stripe',
+        where: 'Interactive homepage mesh gradients',
+        detail:
+          'Stripe curates high-luminance harmonic hues and rotates them smoothly around the color wheel so gradients stay vibrant and never pass through muddy grays.',
+        url: 'https://stripe.com',
+      },
+      {
+        product: 'Vercel',
+        where: 'Holographic conference passes & deploy badges',
+        detail:
+          'Interactive cards animate `filter: hue-rotate()` over vibrant HSL gradients to produce iridescent prism shimmers on pointer movement.',
+        url: 'https://vercel.com',
+      },
+      {
+        product: 'Netlify',
+        where: 'Live deploy celebration & hero accents',
+        detail:
+          'Constraining saturation and lightness in HSL while shifting hue dynamically keeps animated sparks luminous and high-contrast against dark surfaces.',
+        url: 'https://www.netlify.com',
+      },
+    ],
     tags: ['color', 'hsl', 'hue-rotate', 'css-filter', 'particles'],
     hasNaiveMode: true,
     naiveLabel: 'Muddy Random RGB',
@@ -613,8 +753,9 @@ btn.addEventListener('click', () => {
 .spark {
   position: absolute; left: 50%; top: 50%;
   width: 14px; height: 14px; border-radius: 50%;
-  border: 2px solid #111;
-  background: hsl(330deg 95% 60%);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: hsl(345deg 92% 65%);
+  box-shadow: 0 0 12px hsla(345deg, 92%, 65%, 0.5);
   pointer-events: none;
   animation: shiftFly 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -646,10 +787,10 @@ btn.addEventListener('click', () => {
     mountStage(ctx) {
       ctx.container.innerHTML = `
         <div class="relative flex flex-col items-center gap-5">
-          <button type="button" class="nb-btn nb-btn-pink text-lg px-6 py-3 relative z-10" data-fire>
+          <button type="button" class="nb-btn nb-btn-pink nb-btn-pill text-base px-6 py-3 relative z-10" data-fire>
             ✦ Burst Colors
           </button>
-          <div class="flex gap-2" data-swatches></div>
+          <div class="ww-stage-pill gap-2 px-3 py-2" data-swatches></div>
         </div>
       `;
       const btn = ctx.container.querySelector<HTMLButtonElement>('[data-fire]')!;
@@ -665,8 +806,8 @@ btn.addEventListener('click', () => {
           const bg =
             st.mode === 'naive'
               ? `rgb(${Math.round(random(30, 210))}, ${Math.round(random(30, 210))}, ${Math.round(random(30, 210))})`
-              : `hsl(${(base + (shift * i) / 4) % 360}deg 95% 60%)`;
-          s.style.cssText = `width:26px;height:26px;border:2px solid #fff;background:${bg};display:inline-block;`;
+              : `hsl(${(base + (shift * i) / 4) % 360}deg 92% 64%)`;
+          s.style.cssText = `width:24px;height:24px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.55);background:${bg};box-shadow:0 2px 8px rgba(0,0,0,0.3);display:inline-block;`;
           swatches.appendChild(s);
         });
         ctx.setMetric('Color Strategy', st.mode === 'naive' ? 'Random RGB (muddy)' : `HSL + hue-rotate(${shift}deg)`);
@@ -687,12 +828,14 @@ btn.addEventListener('click', () => {
           const bg =
             st.mode === 'naive'
               ? `rgb(${Math.round(random(0, 255))}, ${Math.round(random(0, 255))}, ${Math.round(random(0, 255))})`
-              : `hsl(${(base + random(-22, 22) + 360) % 360}deg 95% 60%)`;
+              : `hsl(${(base + random(-22, 22) + 360) % 360}deg 92% 64%)`;
 
           p.style.cssText = `
             position: absolute; left: 50%; top: 50%;
             width: 14px; height: 14px; border-radius: 50%;
-            border: 2px solid #111; background: ${bg}; pointer-events: none; z-index: 20;
+            border: 1.5px solid rgba(255, 255, 255, 0.55); background: ${bg};
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.2), 0 3px 8px rgba(0, 0, 0, 0.28);
+            pointer-events: none; z-index: 20;
           `;
           ctx.container.appendChild(p);
 
@@ -739,6 +882,29 @@ btn.addEventListener('click', () => {
       'Mixes stars, circles, and confetti squares with twinkling scale curves and staggered delays.',
       'Includes the React port reference right in the CodeMirror `React (Ref)` tab.',
     ],
+    realWorldExamples: [
+      {
+        product: 'X (Twitter)',
+        where: 'Signature heart reaction button',
+        detail:
+          'Combines an anticipating press, expanding ring, and multi-colored radial particle burst into one of the web’s most iconic micro-interactions.',
+        url: 'https://x.com',
+      },
+      {
+        product: 'Josh W. Comeau',
+        where: 'Escalating blog Like button',
+        detail:
+          'Scales particle count, burst distance, and chromatic energy as readers click repeatedly—the direct inspiration for this capstone’s Chaos dial.',
+        url: 'https://www.joshwcomeau.com',
+      },
+      {
+        product: 'Medium',
+        where: 'Multi-clap celebration button',
+        detail:
+          'Rewards rapid clicking with escalating spark bursts, floating count feedback, and elastic icon bounce from a subtle nod to a full ovation.',
+        url: 'https://medium.com',
+      },
+    ],
     tags: ['capstone', 'like-button', 'particles', 'chaos', 'react'],
     controls: [
       { type: 'range', key: 'chaos', label: 'Chaos Level', min: 0, max: 100, step: 5, defaultValue: 55, unit: '%' },
@@ -752,13 +918,15 @@ btn.addEventListener('click', () => {
 </button>`,
       css: `.ultimate-like {
   position: relative; display: inline-flex; align-items: center; gap: 10px;
-  padding: 14px 24px; font-size: 20px; background: #FF3D8B; color: #fff;
+  padding: 14px 24px; border-radius: 999px; font-size: 20px;
+  background: #F43F5E; color: #fff;
+  box-shadow: 0 8px 24px rgba(244, 63, 94, 0.35);
   overflow: visible;
 }
 .heart { display: inline-block; font-size: 26px; }
 .burst-ring {
   position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
-  border-radius: 50%; border: 6px solid #FFE500; pointer-events: none;
+  border-radius: 50%; border: 6px solid #FBBF24; pointer-events: none;
   animation: ringOut 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 @keyframes ringOut {
@@ -786,8 +954,8 @@ btn.addEventListener('click', () => {
     const size = random(7, 13);
     p.style.cssText = \`
       position:absolute;left:50%;top:50%;width:\${size}px;height:\${size}px;
-      border-radius:50%;border:2px solid #111;background:hsl(\${random(310,360)}deg 95% 60%);
-      pointer-events:none;
+      border-radius:50%;border:1.5px solid rgba(255,255,255,0.6);background:hsl(\${random(325,360)}deg 92% 64%);
+      box-shadow:0 2px 8px rgba(0,0,0,0.25);pointer-events:none;
     \`;
     btn.appendChild(p);
     const anim = p.animate([
@@ -831,12 +999,12 @@ export function LikeButton({ chaos = 50 }) {
       let likes = 128;
       ctx.container.innerHTML = `
         <div class="relative flex flex-col items-center gap-5">
-          <button type="button" class="nb-btn nb-btn-pink text-xl px-8 py-4 relative z-10 overflow-visible" data-like>
-            <span class="inline-block text-2xl" data-heart>♥</span>
+          <button type="button" class="nb-btn nb-btn-pink nb-btn-pill text-lg px-7 py-3.5 relative z-10 overflow-visible" data-like>
+            <span class="inline-block text-2xl leading-none" data-heart>♥</span>
             <span>Like this post</span>
             <span class="nb-badge nb-badge-yellow ml-1" data-count>${likes}</span>
           </button>
-          <span class="font-mono text-xs text-white/75">Crank Chaos to 100% and switch to 0.2× Slow-Mo!</span>
+          <span class="ww-stage-pill text-xs text-white/80">Crank Chaos to 100% and switch to 0.2× Slow-Mo!</span>
         </div>
       `;
       const btn = ctx.container.querySelector<HTMLButtonElement>('[data-like]')!;
@@ -858,7 +1026,7 @@ export function LikeButton({ chaos = 50 }) {
         ctx.sound.playBurst(normalize(chaos, 0, 100, 0.8, 1.35));
 
         if (st.reducedMotion) {
-          btn.animate([{ backgroundColor: '#00E676' }, { backgroundColor: '#FF3D8B' }], { duration: 300 });
+          btn.animate([{ backgroundColor: '#34D399' }, { backgroundColor: '#FB7185' }], { duration: 300 });
           return;
         }
 
@@ -875,7 +1043,9 @@ export function LikeButton({ chaos = 50 }) {
         const ring = document.createElement('span');
         ring.style.cssText = `
           position: absolute; left: 50%; top: 50%; width: 64px; height: 64px;
-          border-radius: 50%; border: 8px solid #FFE500; pointer-events: none; z-index: 5;
+          border-radius: 50%; border: 8px solid #FBBF24;
+          box-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
+          pointer-events: none; z-index: 5;
         `;
         ctx.container.appendChild(ring);
         const ringAnim = ring.animate(
@@ -902,18 +1072,20 @@ export function LikeButton({ chaos = 50 }) {
 
           const p = document.createElement('span');
           const shape = useConfetti ? sample(['circle', 'square', 'star'] as const) : 'circle';
-          const bg = `hsl(${(325 + random(-35, 35) + 360) % 360}deg 96% 60%)`;
+          const bg = `hsl(${(335 + random(-35, 35) + 360) % 360}deg 92% 64%)`;
           if (shape === 'star') {
             p.textContent = '★';
             p.style.cssText = `
               position: absolute; left: 50%; top: 50%; font-size: ${size + 6}px;
-              color: #FFE500; text-shadow: 2px 2px 0 #111; pointer-events: none; z-index: 20;
+              color: #FBBF24; text-shadow: 0 0 10px rgba(251, 191, 36, 0.6), 0 2px 6px rgba(0, 0, 0, 0.35);
+              pointer-events: none; z-index: 20;
             `;
           } else {
             p.style.cssText = `
               position: absolute; left: 50%; top: 50%; width: ${size}px; height: ${size}px;
-              border-radius: ${shape === 'circle' ? '50%' : '2px'};
-              background: ${bg}; border: 2px solid #111; pointer-events: none; z-index: 20;
+              border-radius: ${shape === 'circle' ? '50%' : '4px'};
+              background: ${bg}; border: 1.5px solid rgba(255, 255, 255, 0.6);
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28); pointer-events: none; z-index: 20;
             `;
           }
           ctx.container.appendChild(p);
